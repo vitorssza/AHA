@@ -13,7 +13,21 @@
   "files": [
     { "kind": "folder", "path": "Infrastructure", "target-membership": [ "AHA" ] },
     { "kind": "folder", "path": "App", "target-membership": [ "AHA" ] },
-    { "kind": "folder", "path": "AHA", "target-membership": [ "AHA" ] },
+    {
+      "kind": "folder",
+      "path": "AHA",
+      "target-membership": [
+        "AHA",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "AHA",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "AHATests", "target-membership": [ "AHATests" ] },
     { "kind": "folder", "path": "AHAUITests", "target-membership": [ "AHAUITests" ] },
     {
@@ -45,6 +59,8 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "AHA/Info.plist",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Precisamos acessar a rede local para conectar você aos jogadores próximos sem usar internet.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
