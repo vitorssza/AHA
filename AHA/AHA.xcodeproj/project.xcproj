@@ -25,6 +25,7 @@
         { "path": "<PRODUCTS>/AHAUITests.xctest", "id": "26D2CCE530BDF0620085B008", "type": "wrapper.cfbundle", "index": false },
       ],
     },
+    { "kind": "folder", "path": "Feature", "target-membership": [ "AHA" ] },
   ],
   "targets": [
     {
