@@ -11,6 +11,8 @@
     ],
   },
   "files": [
+    { "kind": "folder", "path": "Infrastructure", "target-membership": [ "AHA" ] },
+    { "kind": "folder", "path": "App", "target-membership": [ "AHA" ] },
     { "kind": "folder", "path": "AHA", "target-membership": [ "AHA" ] },
     { "kind": "folder", "path": "AHATests", "target-membership": [ "AHATests" ] },
     { "kind": "folder", "path": "AHAUITests", "target-membership": [ "AHAUITests" ] },
