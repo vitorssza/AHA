@@ -1,0 +1,13 @@
+//
+//  CoordinatorRoutes.swift
+//  AHA
+//
+//  Created by Pedro Henrique Hossaka Teruel on 30/11/26.
+//
+import Foundation
+
+enum AppRouter: Hashable{
+    case home
+    case createRoom
+    case searchRoom
+}
