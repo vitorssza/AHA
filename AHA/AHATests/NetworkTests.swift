@@ -1,5 +1,5 @@
 //
-//  AHATests.swift
+//  NetworkTests.swift
 //  AHATests
 //
 //  Created by Vitor Silva Souza on 30/11/26.
@@ -15,7 +15,7 @@ private nonisolated struct MessageTestNetwork: Codable, Equatable, Sendable {
 }
 
 @MainActor
-struct AHATests {
+struct NetworkTests {
     
     @Test("Verifica se o Bonjour e o modo Peer-to-Peer estão funcionando")
     func configurationNetwork() {
