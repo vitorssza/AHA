@@ -1,5 +1,5 @@
 //
-//  CoordinatorCore.swift
+//  CoordinatorPath.swift
 //  AHA
 //
 //  Created by Pedro Henrique Hossaka Teruel on 30/11/26.
@@ -10,7 +10,7 @@ import SwiftUI
 import Observation
 
 @Observable
-final class CoordinatorCore: CoordinatorProtocol{
+final class CoordinatorPath: CoordinatorProtocol{
     
     var path: [AppRouter] = []
     
