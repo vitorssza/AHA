@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 public final class GameRegistry {
     public static let shared = GameRegistry()
     private var modules: [GameID: any GameModule] = [:]
@@ -21,7 +22,7 @@ public final class GameRegistry {
         modules[id]
     }
     
-    public var avaialbleGames: [any GameModule] {
+    public var avaiableGames: [any GameModule] {
         GameID.allCases.compactMap { modules[$0] }
     }
 }
