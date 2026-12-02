@@ -33,8 +33,7 @@ public final class GuestNetworkService {
     private var hostConnection: PeerConnection?
     private let browserQueue = DispatchQueue(
         label: "com.partygame.network.guest.browser",
-        qos: .userInitiated
-    )
+        qos: .userInitiated)
     
     public var onRoomsUpdated: (([DiscoveredRoom]) -> Void)?
     public var onConnectionStateChanged: ((PeerConnection.State) -> Void)?
@@ -45,28 +44,26 @@ public final class GuestNetworkService {
     
     public func startBrowsing() {
         stopBrowsing()
-        
-        let parameters = NetworkConfiguration.makeParameters()
         let descriptor = NWBrowser.Descriptor.bonjour(
             type: NetworkConfiguration.bonjourServiceType,
-            domain: NetworkConfiguration.bonjourDomain
-        )
+            domain: NetworkConfiguration.bonjourDomain)
         
-        let newBrowser = NWBrowser(for: descriptor, using: parameters)
+        let newBrowser = NWBrowser(for: descriptor, using: NetworkConfiguration.makeParameters())
         
-        newBrowser.stateUpdateHandler = { [weak self] newState in
+        newBrowser.stateUpdateHandler = { [weak self] state in
             Task { @MainActor [weak self] in
-                self?.handleBrowserState(newState)
+                if case .failed(let error) = state {
+                    self?.onError?("Erro ao buscar salas: \(error.localizedDescription)")
+                    self?.stopBrowsing()
+                }
             }
         }
-        
         newBrowser.browseResultsChangedHandler = { [weak self] (results: Set<NWBrowser.Result>, _: Set<NWBrowser.Result.Change>) in
             Task { @MainActor [weak self] in
                 self?.handleBrowseResults(results)
             }
         }
-        
-        self.browser = newBrowser
+        browser = newBrowser
         newBrowser.start(queue: browserQueue)
     }
     
@@ -84,60 +81,44 @@ public final class GuestNetworkService {
         
         let nwConnection = NWConnection(
             to: room.endpoint,
-            using: NetworkConfiguration.makeParameters()
-        )
+            using: NetworkConfiguration.makeParameters())
+        
         let peer = PeerConnection(connection: nwConnection)
         
         peer.onStateChange = { [weak self] _, state in
             Task { @MainActor [weak self] in
                 guard let self else { return }
-                self.connectionState = state
-                self.onConnectionStateChanged?(state)
-                
+                self.updatedState(state)
                 if state == .ready {
                     self.stopBrowsing()
                 }
             }
         }
-        
         peer.onMessageReceived = { [weak self] _, envelope in
             Task { @MainActor [weak self] in
                 self?.onMessageReceived?(envelope)
             }
         }
-        
-        self.hostConnection = peer
+        hostConnection = peer
         peer.start()
-    }
-    
-    public func sendToHost(_ envelope: NetworkEnvelope) async throws {
-        guard let hostConnection else {
-            throw NetworkServiceError.notConnectedToHost
-        }
-        try await hostConnection.send(envelope)
     }
     
     public func disconnect() {
         stopBrowsing()
         hostConnection?.cancel()
         hostConnection = nil
-        connectionState = .cancelled
-        onConnectionStateChanged?(.cancelled)
+        updatedState(.cancelled)
     }
     
-    private func handleBrowserState(_ state: NWBrowser.State) {
-        if case .failed(let error) = state {
-            onError?("Erro ao buscar salas: \(error.localizedDescription)")
-            stopBrowsing()
-        }
+    private func updatedState(_ state: PeerConnection.State) {
+        connectionState = state
+        onConnectionStateChanged?(state)
     }
     
     private func handleBrowseResults(_ results: Set<NWBrowser.Result>) {
-        let rooms = results
+        discoveredRooms = results
             .map { DiscoveredRoom(endpoint: $0.endpoint) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-        
-        self.discoveredRooms = rooms
-        onRoomsUpdated?(rooms)
+        onRoomsUpdated?(discoveredRooms)
     }
 }

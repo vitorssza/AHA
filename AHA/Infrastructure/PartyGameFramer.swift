@@ -23,7 +23,6 @@ public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, 
     }
     
     public func wakeup(framer: NWProtocolFramer.Instance) {}
-    
     public func cleanup(framer: NWProtocolFramer.Instance) {}
     
     public func handleOutput(
@@ -32,12 +31,11 @@ public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, 
         messageLength: Int,
         isComplete: Bool
     ) {
-        var headerLength = UInt32(messageLength).bigEndian
         
-        withUnsafeBytes(of: &headerLength) { buffer in
-            framer.writeOutput(data: buffer)
+        var header = UInt32(messageLength).bigEndian
+        withUnsafeBytes(of: &header) {
+            framer.writeOutput(data: $0)
         }
-        
         do {
             try framer.writeOutputNoCopy(length: messageLength)
         } catch {
@@ -51,24 +49,23 @@ public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, 
         while true {
             var headerValue: UInt32 = 0
             
-            let parsedHeader = framer.parseInput(
+            let parsed = framer.parseInput(
                 minimumIncompleteLength: headerSize,
                 maximumLength: headerSize
-            ) { buffer, _ -> Int in
+            ) { buffer, _ in
                 guard let buffer, buffer.count >= headerSize else {
                     return 0
                 }
                 headerValue = buffer.loadUnaligned(as: UInt32.self).bigEndian
                 return headerSize
             }
-            guard parsedHeader else {
+            guard parsed else {
                 return headerSize
             }
             
-            let payloadLength = Int(headerValue)
             let message = NWProtocolFramer.Message(definition: Self.definition)
             
-            if !framer.deliverInputNoCopy(length: payloadLength, message: message, isComplete: true) {
+            if !framer.deliverInputNoCopy(length: Int(headerValue), message: message, isComplete: true) {
                 return 0
             }
         }
