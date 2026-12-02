@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct RoomSettingView: View {
+struct HostRoomSettingView: View {
 
     @State private var selectedTab: RoomTab = .configure
     @State private var isEnabled: Bool = false
@@ -52,5 +52,5 @@ struct RoomSettingView: View {
 }
 
 #Preview {
-    RoomSettingView()
+    HostRoomSettingView()
 }
