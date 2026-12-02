@@ -103,6 +103,12 @@ public final class GuestNetworkService {
         peer.start()
     }
     
+    public func sendToHost(_ envelope: NetworkEnvelope) async throws {
+        guard let hostConnection else { throw NetworkServiceError.notConnectedToHost
+        }
+        try await hostConnection.send(envelope)
+    }
+    
     public func disconnect() {
         stopBrowsing()
         hostConnection?.cancel()
