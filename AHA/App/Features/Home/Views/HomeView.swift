@@ -7,3 +7,16 @@
 
 import SwiftUI
 
+struct HomeView: View {
+    var body: some View {
+        
+        VStack {
+            Text("Tela inicial")
+        }
+    }
+}
+
+#Preview {
+    HomeView()
+}
+
