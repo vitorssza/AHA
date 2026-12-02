@@ -9,14 +9,8 @@ import Foundation
 
 public nonisolated struct NetworkEnvelope: Codable, Sendable, Identifiable {
     public enum MessageKind: String, Codable, Sendable {
-        case joinRequest       //convidado envia nome e avatar ao entrar
-        case roomSnapshot      //host envia lista atualizada de jogadores e cronograma
-        case scheduleUpdated   //host altera ordem ou regras dos jogos no lobby
-        case sessionStarted    //host inicia a partida e navega todos para o primeiro jogo
-        case gameEvent         //eventos internos do minigame ativo
-        case nextGame          //host avança para o próximo jogo do cronograma
-        case sessionEnded      //host encerra a sessão para todos
-        case playerLeft        //notificação de saída de um jogador
+        case joinRequest, roomSnapshot, scheduleUpdated, sessionStarted
+        case gameEvent, nextGame, sessionEnded, playerLeft
     }
     
     public let id: UUID
@@ -45,14 +39,12 @@ public nonisolated struct NetworkEnvelope: Codable, Sendable, Identifiable {
         content: T,
         encoder: JSONEncoder = JSONEncoder()
     ) throws -> NetworkEnvelope {
-        let data = try encoder.encode(content)
-        return NetworkEnvelope(senderID: senderID, kind: kind, payload: data)
+        NetworkEnvelope(senderID: senderID, kind: kind, payload: try encoder.encode(content))
     }
     
     public func decode<T: Decodable>(
         _ type: T.Type,
-        decoder: JSONDecoder = JSONDecoder()
-    ) throws -> T {
-        return try decoder.decode(type, from: payload)
-    }
+        decoder: JSONDecoder = JSONDecoder()) throws -> T {
+            try decoder.decode(type, from: payload)
+        }
 }

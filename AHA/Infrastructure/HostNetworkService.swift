@@ -9,8 +9,7 @@ import Foundation
 import Network
 
 public enum NetworkServiceError: LocalizedError, Sendable {
-    case peerNotFound
-    case notConnectedToHost
+    case peerNotFound, notConnectedToHost
     
     public var errorDescription: String? {
         switch self {
@@ -44,22 +43,17 @@ public final class HostNetworkService {
     
     public func startHosting(roomName: String) throws {
         stopHosting()
-        
-        let parameters = NetworkConfiguration.makeParameters()
-        let newListener = try NWListener(using: parameters)
-        
+        let newListener = try NWListener(using: NetworkConfiguration.makeParameters())
         newListener.service = NWListener.Service(
             name: roomName,
             type: NetworkConfiguration.bonjourServiceType,
             domain: NetworkConfiguration.bonjourDomain
         )
-        
-        newListener.stateUpdateHandler = { [weak self] newState in
+        newListener.stateUpdateHandler = { [weak self] state in
             Task { @MainActor [weak self] in
-                self?.handleListenerState(newState)
+                self?.handleListenerState(state)
             }
         }
-        
         newListener.newConnectionHandler = { [weak self] nwConnection in
             Task { @MainActor [weak self] in
                 self?.acceptConnection(nwConnection)
@@ -71,20 +65,17 @@ public final class HostNetworkService {
     }
     
     public func stopHosting() {
-        for peer in connections.values {
-            peer.cancel()
+        connections.values.forEach {
+            $0.cancel()
         }
         connections.removeAll()
-        connectedPeerIDs.removeAll()
-        
         listener?.stateUpdateHandler = nil
         listener?.newConnectionHandler = nil
         listener?.cancel()
         listener = nil
         
         if isHosting {
-            isHosting = false
-            onHostingStateChanged?(false)
+            setHosting(false)
         }
     }
     
@@ -97,7 +88,6 @@ public final class HostNetworkService {
     
     public func broadcast(_ envelope: NetworkEnvelope, excluding excludedPeerID: UUID? = nil) async {
         let targets = connections.filter { $0.key != excludedPeerID }.map(\.value)
-        
         await withTaskGroup(of: Void.self) { group in
             for peer in targets {
                 group.addTask {
@@ -108,25 +98,31 @@ public final class HostNetworkService {
     }
     
     public func disconnectPeer(_ peerID: UUID) {
+        removePeer(peerID, cancelSocket: true)
+    }
+    
+    private func setHosting(_ value: Bool) {
+        isHosting = value
+        onHostingStateChanged?(value)
+    }
+    
+    private func removePeer(_ peerID: UUID, cancelSocket: Bool) {
         guard let peer = connections.removeValue(forKey: peerID) else { return }
-        peer.cancel()
-        connectedPeerIDs.removeAll { $0 == peerID }
+        if cancelSocket { peer.cancel() }
+        connectedPeerIDs.removeAll() { $0 == peerID }
         onPeerDisconnected?(peerID)
     }
     
     private func handleListenerState(_ state: NWListener.State) {
         switch state {
         case .ready:
-            isHosting = true
-            onHostingStateChanged?(true)
+            setHosting(true)
         case .failed(let error):
-            isHosting = false
-            onHostingStateChanged?(false)
+            setHosting(false)
             onError?("Falha ao hospedar sala: \(error.localizedDescription)")
             stopHosting()
         case .cancelled:
-            isHosting = false
-            onHostingStateChanged?(false)
+            setHosting(false)
         default:
             break
         }
@@ -134,36 +130,30 @@ public final class HostNetworkService {
     
     private func acceptConnection(_ nwConnection: NWConnection) {
         let peer = PeerConnection(connection: nwConnection)
-        let peerID = peer.id
         
         peer.onStateChange = { [weak self] id, state in
             Task { @MainActor [weak self] in
                 self?.handlePeerStateChange(peerID: id, state: state)
             }
         }
-        
         peer.onMessageReceived = { [weak self] id, envelope in
             Task { @MainActor [weak self] in
                 self?.onMessageReceived?(id, envelope)
             }
         }
-        
-        connections[peerID] = peer
+        connections[peer.id] = peer
         peer.start()
     }
     
     private func handlePeerStateChange(peerID: UUID, state: PeerConnection.State) {
+        
         switch state {
-        case .ready:
-            if !connectedPeerIDs.contains(peerID) {
-                connectedPeerIDs.append(peerID)
-                onPeerConnected?(peerID)
-            }
+        case .ready where !connectedPeerIDs.contains(peerID):
+            connectedPeerIDs.append(peerID)
+            onPeerConnected?(peerID)
+            
         case .failed, .cancelled:
-            if connections.removeValue(forKey: peerID) != nil {
-                connectedPeerIDs.removeAll { $0 == peerID }
-                onPeerDisconnected?(peerID)
-            }
+            removePeer(peerID, cancelSocket: false)
         default:
             break
         }

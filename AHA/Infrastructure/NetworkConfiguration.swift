@@ -19,12 +19,10 @@ public enum NetworkConfiguration: Sendable {
         tcpOptions.keepaliveInterval = 2
         tcpOptions.keepaliveCount = 3
         
-        let parameters = NWParameters(tls: nil, tcp: tcpOptions)
-        parameters.includePeerToPeer = true
+        let params = NWParameters(tls: nil, tcp: tcpOptions)
+        params.includePeerToPeer = true
+        params.defaultProtocolStack.applicationProtocols.insert(NWProtocolFramer.Options(definition: PartyGameFramer.definition) , at: 0)
         
-        let framerOptions = NWProtocolFramer.Options(definition: PartyGameFramer.definition)
-        parameters.defaultProtocolStack.applicationProtocols.insert(framerOptions, at: 0)
-        
-        return parameters
+        return params
     }
 }
