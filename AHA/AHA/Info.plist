@@ -6,7 +6,6 @@
     <array>
         <string>SourGummy.ttf</string>
     </array>
-
     <key>NSBonjourServices</key>
     <array>
         <string>_partygame._tcp</string>
