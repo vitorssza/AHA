@@ -5,6 +5,9 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>SourGummy.ttf</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_partygame._tcp</string>
 	</array>
 </dict>
 </plist>

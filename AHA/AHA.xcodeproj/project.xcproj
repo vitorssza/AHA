@@ -11,7 +11,6 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Infrastructure", "target-membership": [ "AHA" ] },
     { "kind": "folder", "path": "App", "target-membership": [ "AHA" ] },
     {
       "kind": "folder",
@@ -39,7 +38,6 @@
         { "path": "<PRODUCTS>/AHAUITests.xctest", "id": "26D2CCE530BDF0620085B008", "type": "wrapper.cfbundle", "index": false },
       ],
     },
-    { "kind": "folder", "path": "Feature", "target-membership": [ "AHA" ] },
   ],
   "targets": [
     {
@@ -60,11 +58,13 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "AHA/Info.plist",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Precisamos acessar a rede local para conectar você aos jogadores próximos sem usar internet.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
-        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown",
+        "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
