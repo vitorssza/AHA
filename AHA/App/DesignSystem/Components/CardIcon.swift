@@ -8,14 +8,24 @@
 import SwiftUI
 
 struct CardIcon: View {
-    var icon: String
+    let iconName: String
+    let backgroundColor: Color
+    var isSelected: Bool = false
+    var size: CGFloat = 95
     var body: some View {
-        HStack{
-            Image(icon)
-        }
+        Image(iconName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .background(backgroundColor)
+            .overlay(
+                Rectangle()
+                    .stroke(.white, lineWidth: 5)
+            )
+            .padding(isSelected ? 4 : 0)
+            .overlay(
+                Rectangle()
+                    .stroke(isSelected ? .black : .clear, lineWidth: 3)
+            )
     }
-}
-
-#Preview {
-    CardIcon()
 }

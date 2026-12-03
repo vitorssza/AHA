@@ -5,8 +5,6 @@
 //  Created by Juan Gabriel Borsacchi Marques on 02/12/26.
 //
 
-
-// Arquivo: ProfileIcon.swift
 import Foundation
 
 enum ProfileIcon: String, CaseIterable, Identifiable, Codable {
