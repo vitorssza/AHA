@@ -8,7 +8,7 @@
 import Foundation
 
 public enum GameID: String, Codable, CaseIterable, Hashable, Sendable {
-    case whoAmI = "JogoQuemSouEu?"
-    case impostor = "JogoDoImpostor"
-    case mimic = "JogoDaMimica"
+    case whoAmI = "Jogo Quem Sou Eu?"
+    case impostor = "Jogo Do Impostor"
+    case mimic = "Jogo Da Mimica"
 }
