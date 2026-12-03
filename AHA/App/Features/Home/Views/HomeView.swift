@@ -8,35 +8,59 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    @State private var username: String = ""
+    @State private var coordinator = CoordinatorPath()
+    
     var body: some View {
-        VStack(spacing: 16) {
-            Text("AHA!")
-                .font(.custom("LuckiestGuy-Regular", size: 64))
-            
-            Text("Escolha o seu personagem e nome")
-                .font(.sourGummy(.headline))
-                .frame(width: 200)
-                .multilineTextAlignment(.center)
-            
-            AvatarUser()
-            
-            Button("Criar sala") {
-                print("Criar sala")
+        NavigationStack(path: $coordinator.path){
+            VStack(spacing: 16) {
+                Text("AHA!")
+                    .font(.custom("LuckiestGuy-Regular", size: 64))
+                
+                Text("Escolha o seu personagem e nome")
+                    .font(.sourGummy(.headline))
+                    .frame(width: 200)
+                    .multilineTextAlignment(.center)
+                
+                AvatarUser(username: $username)
+                
+                Button("Criar sala") {
+                    coordinator.push(.createRoom)
+                }
+                .buttonStyle(.bordered)
+                
+                Button("Entrar na sala") {
+                    print("Entra na sala")
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
-            
-            Button("Entrar na sala") {
-                print("Entra na sala")
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                Image("TelaInicial")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
             }
-            .buttonStyle(.bordered)
+            .navigationDestination(for: AppRouter.self){ route in
+                switch route{
+                case .createRoom:
+                    HostRoomSettingView(
+                        username: username,
+                        playerCount: 8,
+                        isEnabled: false,
+                        onStartGame: {},
+                        action: {}
+                    )
+                case .searchRoom:
+                    GuestLobbyView()
+                case .home:
+                    HomeView()
+                }
+            }
+           
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background {
-            Image("TelaInicial")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        }
+        .environment(coordinator)
     }
 }
 

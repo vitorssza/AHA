@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct AvatarUser: View {
-    @State private var username: String = ""
+    @Binding var username: String
     var imageavatar: String = "defaultAvatar"
     
     var body: some View {
@@ -43,6 +43,6 @@ struct AvatarUser: View {
 }
 
 #Preview {
-    AvatarUser()
+    AvatarUser(username: .constant(""))
 }
 
