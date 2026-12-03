@@ -26,7 +26,7 @@ extension Font {
         weight: SourGummyWeight? = nil
     ) -> Font {
         let size: CGFloat = switch style {
-        case .largeTitle: 34
+        case .largeTitle: 80
         case .title: 28
         case .title2: 22
         case .title3: 20
@@ -40,7 +40,8 @@ extension Font {
         }
         
         let defaultWeight: SourGummyWeight = switch style {
-        case .largeTitle, .title, .title2, .title3, .headline: .bold
+        case .largeTitle, .title, .title2, .title3: .bold
+        case .headline: .regular
         default: .regular
         }
 

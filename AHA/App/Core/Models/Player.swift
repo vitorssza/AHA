@@ -12,16 +12,19 @@ public struct Player: Identifiable, Codable, Hashable, Sendable {
     public var name: String
     public var avatarSymbol: String
     public var isHost: Bool
-
+    public var assignedColor: RoomColor?
+    
     public init(
         id: UUID = UUID(),
         name: String,
         avatarSymbol: String,
-        isHost: Bool = false
+        isHost: Bool = false,
+        assignedColor: RoomColor? = nil
     ) {
         self.id = id
         self.name = name
         self.avatarSymbol = avatarSymbol
         self.isHost = isHost
+        self.assignedColor = assignedColor
     }
 }
