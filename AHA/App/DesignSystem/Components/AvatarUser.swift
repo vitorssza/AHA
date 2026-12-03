@@ -10,15 +10,24 @@ import SwiftUI
 
 struct AvatarUser: View {
     @State private var username: String = ""
+    
+    @State private var isShowAvatarSheet: Bool = false
+    
     var imageavatar: String = "defaultAvatar"
     
     var body: some View {
         VStack(spacing: 16) {
-            Image(imageavatar)
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
+            
+            Button {
+                isShowAvatarSheet = true
+            } label: {
+                Image(imageavatar)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+            }
+            .buttonStyle(.plain)
             
             HStack {
                 TextField(
@@ -39,6 +48,9 @@ struct AvatarUser: View {
         .frame(width: 270, height: 270)
         .background(Color.white)
         .clipped()
+        .sheet(isPresented: $isShowAvatarSheet) {
+            
+        }
     }
 }
 
