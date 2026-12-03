@@ -5,26 +5,24 @@
 //  Created by Juan Gabriel Borsacchi Marques on 03/12/26.
 //
 
-
+import Network
 import SwiftUI
 
 struct GuestSearchRoomView: View {
+    @Environment(CoordinatorPath.self) private var coordinator
+
+    let playerName: String
+    let selectedIcon: ProfileIcon
+
     @State var viewModel = GuestViewModel()
-    @AppStorage("playerName") private var playerName: String = "Jogador"
-    @AppStorage("selectedProfileIcon") private var selectedIconRaw: String = ProfileIcon.bunny.rawValue
-
-    var onBack: () -> Void = {}
     var autoStartBrowsing: Bool = true
-
-    private var selectedIcon: ProfileIcon {
-        ProfileIcon(rawValue: selectedIconRaw) ?? .bunny
-    }
 
     var body: some View {
         ZStack {
             Color("BackgroundColor")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
+
 
             VStack(spacing: 24) {
                 // Topo: botão voltar + título
@@ -34,17 +32,19 @@ struct GuestSearchRoomView: View {
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 4)
-                        .overlay(alignment: .topLeading){
-                            Button(action: onBack) {
+                        .overlay(alignment: .topLeading) {
+                            Button {
+                                viewModel.stopSearching()
+                                coordinator.pop()
+                            } label: {
                                 Image(systemName: "chevron.left")
                                     .font(.headline)
                                     .foregroundStyle(.white)
                                     .frame(width: 40, height: 40)
                                     .background(.white.opacity(0.15))
                                     .clipShape(Circle())
+                            }
                         }
-                }
-
                 }
                 .padding(.top, 8)
 
@@ -78,6 +78,7 @@ struct GuestSearchRoomView: View {
             }
             .padding(.horizontal, 20)
         }
+        .navigationBarBackButtonHidden(true)
         .onAppear {
             if autoStartBrowsing {
                 viewModel.startSearching()
@@ -88,7 +89,6 @@ struct GuestSearchRoomView: View {
                 viewModel.stopSearching()
             }
         }
-        // Quando o Host responder com .roomSnapshot, vai direto para a Sala de Espera
         .fullScreenCover(isPresented: Binding(
             get: { viewModel.isInRoom },
             set: { isPresented in
@@ -96,11 +96,10 @@ struct GuestSearchRoomView: View {
             }
         )) {
             GuestLobbyView(viewModel: viewModel)
+                .environment(coordinator)
         }
     }
 }
-
-import Network
 
 #Preview("Busca de Salas") {
     let mockRooms: [DiscoveredRoom] = [
@@ -119,5 +118,11 @@ import Network
     ]
 
     let vm = GuestViewModel(discoveredRooms: mockRooms)
-    return GuestSearchRoomView(viewModel: vm, autoStartBrowsing: false)
+    return GuestSearchRoomView(
+        playerName: "Juan",
+        selectedIcon: .bunny,
+        viewModel: vm,
+        autoStartBrowsing: false
+    )
+    .environment(CoordinatorPath())
 }

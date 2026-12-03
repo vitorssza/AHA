@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct GuestLobbyView: View {
+    @Environment(CoordinatorPath.self) private var coordinator
     var viewModel: GuestViewModel
 
     private var players: [Player] {
@@ -66,6 +67,7 @@ struct GuestLobbyView: View {
             }
             .padding(.horizontal, 20)
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
@@ -86,4 +88,5 @@ struct GuestLobbyView: View {
 
     let vm = GuestViewModel(room: mockRoom)
     return GuestLobbyView(viewModel: vm)
+        .environment(CoordinatorPath())
 }
