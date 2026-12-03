@@ -11,6 +11,7 @@ struct HomeView: View {
     
     @State private var coordinator = CoordinatorPath()
     @State private var username: String = ""
+    @State private var selectedIcon: ProfileIcon = .bunny
     
     var body: some View {
         NavigationStack(path: $coordinator.path){
@@ -25,7 +26,7 @@ struct HomeView: View {
                     .frame(width: 200)
                     .multilineTextAlignment(.center)
                 
-                AvatarUser(username: $username)
+                AvatarUser(username: $username, selectedIcon: $selectedIcon)
                 
                 Button("Criar sala") {
                     coordinator.push(.createRoom)
@@ -33,7 +34,7 @@ struct HomeView: View {
                 .buttonStyle(.bordered)
                 
                 Button("Entrar na sala") {
-                    print("Entra na sala")
+                    coordinator.push(.searchRoom)
                 }
                 .buttonStyle(.bordered)
             }
@@ -71,7 +72,10 @@ struct HomeView: View {
                     HomeView()
 
                 case .searchRoom:
-                    GuestLobbyView()
+                    GuestSearchRoomView(
+                        playerName: username,
+                        selectedIcon: selectedIcon
+                    )
                 }
             }
             
