@@ -27,18 +27,30 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
                 
                 AvatarUser(username: $username, selectedIcon: $selectedIcon)
-                
-                Button("Criar sala") {
-                    coordinator.push(.createRoom)
-                }
-                .buttonStyle(.bordered)
-                
-                Button("Entrar na sala") {
-                    coordinator.push(.searchRoom)
-                }
-                .buttonStyle(.bordered)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 16) {
+                    CustomButton(
+                        title: "Criar Sala",
+                        backgroundColor: Color("ButtonColor"),
+                        foregroundColor: .white,
+                        fontStyle: .title3,
+                        isFullWidth: true,
+                        action: { coordinator.push(.createRoom) }
+                    )
+                    CustomButton(
+                        title: "Entrar na Sala",
+                        backgroundColor: .white,
+                        foregroundColor: .black,
+                        fontStyle: .title3,
+                        isFullWidth: true,
+                        action: { coordinator.push(.searchRoom) }
+                    )
+                }
+                .padding(.horizontal, 85)
+                .padding(.bottom, 24)
+            }
             .background {
                 Image("TelaInicial")
                     .resizable()
@@ -67,10 +79,10 @@ struct HomeView: View {
                         onStartGame: {},
                         action: {}
                     )
-
+                    
                 case .home:
                     HomeView()
-
+                    
                 case .searchRoom:
                     GuestSearchRoomView(
                         playerName: username,

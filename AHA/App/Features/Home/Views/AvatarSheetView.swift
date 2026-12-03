@@ -21,10 +21,14 @@ struct AvatarSheetView: View {
                 players: []
             )
             
-            Button("Confirmar") {
-                dismiss()
-            }
-            .buttonStyle(.borderedProminent)
+            CustomButton(
+                title: "Confirmar",
+                backgroundColor: Color("ButtonColor"),
+                foregroundColor: .white,
+                fontStyle: .title3,
+                isFullWidth: false,
+                action: { dismiss() }
+            )
             .padding(.top)
         }
     }

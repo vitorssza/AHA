@@ -22,6 +22,7 @@ struct AvatarUser: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.gray)
                     .clipped()
             }
             .buttonStyle(.plain)
