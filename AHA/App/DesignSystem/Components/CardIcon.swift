@@ -25,7 +25,7 @@ struct CardIcon: View {
             .padding(isSelected ? 4 : 0)
             .overlay(
                 Rectangle()
-                    .stroke(isSelected ? .black : .clear, lineWidth: 3)
+                    .stroke(isSelected ? .gray : .clear, lineWidth: 1)
             )
     }
 }
