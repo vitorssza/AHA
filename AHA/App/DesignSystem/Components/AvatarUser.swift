@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AvatarUser: View {
-    @State private var username: String = ""
+    @Binding var username: String
     @State private var selectedIcon: ProfileIcon = .bunny
     @State private var isShowAvatarSheet: Bool = false
     
@@ -55,6 +55,5 @@ struct AvatarUser: View {
 }
 
 #Preview {
-    AvatarUser()
+    AvatarUser(username: .constant(""))
 }
-

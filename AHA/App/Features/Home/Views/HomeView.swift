@@ -8,8 +8,12 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    @State private var coordinator = CoordinatorPath()
+    @State private var username: String = ""
+    
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $coordinator.path){
             VStack(spacing: 16) {
                 Text("AHA!")
                     .font(.custom("LuckiestGuy-Regular", size: 64))
@@ -21,10 +25,10 @@ struct HomeView: View {
                     .frame(width: 200)
                     .multilineTextAlignment(.center)
                 
-                AvatarUser()
+                AvatarUser(username: $username)
                 
                 Button("Criar sala") {
-                    print("Criar sala")
+                    coordinator.push(.createRoom)
                 }
                 .buttonStyle(.bordered)
                 
@@ -51,7 +55,27 @@ struct HomeView: View {
                     .tint(.pink)
                 }
             }
-        }
+            
+            .navigationDestination(for: AppRouter.self) { route in
+                switch route {
+                case .createRoom:
+                    HostRoomSettingView(
+                        username: username,
+                        playerCount: 8,
+                        isEnabled: false,
+                        onStartGame: {},
+                        action: {}
+                    )
+
+                case .home:
+                    HomeView()
+
+                case .searchRoom:
+                    GuestLobbyView()
+                }
+            }
+            
+        }.environment(coordinator)
     }
 }
 
