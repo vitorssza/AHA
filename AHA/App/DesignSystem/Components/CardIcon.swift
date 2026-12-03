@@ -11,7 +11,7 @@ struct CardIcon: View {
     let iconName: String
     let backgroundColor: Color
     var isSelected: Bool = false
-    var size: CGFloat = 95
+    var size: CGFloat = 93
     var body: some View {
         Image(iconName)
             .resizable()
