@@ -5,15 +5,12 @@
 //  Created by Vitor Silva Souza on 02/12/26.
 //
 
-
 import SwiftUI
 
 struct AvatarUser: View {
     @State private var username: String = ""
-    
+    @State private var selectedIcon: ProfileIcon = .bunny
     @State private var isShowAvatarSheet: Bool = false
-    
-    var imageavatar: String = "defaultAvatar"
     
     var body: some View {
         VStack(spacing: 16) {
@@ -21,9 +18,9 @@ struct AvatarUser: View {
             Button {
                 isShowAvatarSheet = true
             } label: {
-                Image(imageavatar)
+                Image(selectedIcon.rawValue)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipped()
             }
@@ -42,14 +39,17 @@ struct AvatarUser: View {
                 Image(systemName: "pencil.line")
                     .foregroundStyle(.black)
             }
-            .padding(.vertical, 8)
         }
-        .padding()
-        .frame(width: 270, height: 270)
+        .padding(12)
+        .frame(width: 230, height: 270)
         .background(Color.white)
         .clipped()
         .sheet(isPresented: $isShowAvatarSheet) {
-            
+            AvatarSheetView(selectedIcon: $selectedIcon)
+                .presentationDetents([.medium])
+                .presentationBackground(.black)
+                .preferredColorScheme(.dark)
+                .presentationDragIndicator(.visible)
         }
     }
 }
