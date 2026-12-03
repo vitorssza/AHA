@@ -11,9 +11,9 @@ struct CardArrangement: View {
     let isInRoom: Bool
     @Binding var selectedIcon: ProfileIcon
     let players: [Player]
-
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 3)
-
+    
+    private let columns = Array(repeating: GridItem(.fixed(69), spacing: 15), count: 3)
+    
     var body: some View {
         if isInRoom {
             honeycombRoomView
@@ -21,11 +21,11 @@ struct CardArrangement: View {
             selectionGridView
         }
     }
-
+    
     private var selectionGridView: some View {
         let orderedIcons: [ProfileIcon] = [.bunny, .raven, .aligator, .dog, .pigeon, .elephant]
-
-        return LazyVGrid(columns: columns, spacing: 20) {
+        
+        return LazyVGrid(columns: columns, spacing: 10) {
             ForEach(orderedIcons) { icon in
                 Button {
                     selectedIcon = icon
@@ -34,7 +34,7 @@ struct CardArrangement: View {
                         iconName: icon.rawValue,
                         backgroundColor: .gray,
                         isSelected: selectedIcon == icon,
-                        size: 95
+                        size: 69
                     )
                 }
                 .buttonStyle(.plain)
@@ -42,28 +42,51 @@ struct CardArrangement: View {
         }
         .padding()
     }
-
+    
+    private var playerRows: [[Player]] {
+        let capacities = [3, 2, 3]
+        var rows: [[Player]] = []
+        var start = 0
+        for capacity in capacities where start < players.count {
+            let end = min(start + capacity, players.count)
+            rows.append(Array(players[start..<end]))
+            start = end
+        }
+        while start < players.count {
+            let end = min(start + 3, players.count)
+            rows.append(Array(players[start..<end]))
+            start = end
+        }
+        return rows
+    }
     private var honeycombRoomView: some View {
-        LazyVGrid(columns: columns, spacing: 24) {
-            ForEach(Array(players.enumerated()), id: \.element.id) { index, player in
-                let isMiddleColumn = (index % 3 == 1)
-
-                VStack(spacing: 8) {
-                    CardIcon(
-                        iconName: player.avatarSymbol,
-                        backgroundColor: player.assignedColor?.color ?? .gray,
-                        size: 90
-                    )
-
-                    Text(player.name)
-                        .font(.subheadline)
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
+        VStack(spacing: 20) {
+            ForEach(Array(playerRows.enumerated()), id: \.offset) { rowIndex, row in
+                HStack(spacing: rowIndex == 1 ? 38 : 35) {
+                    ForEach(Array(row.enumerated()), id: \.element.id) { colIndex, player in
+                        let yOffset: CGFloat = {
+                            guard row.count == 3, colIndex == 1 else { return 0 }
+                            if rowIndex == 0 { return -35 } // Arco para cima
+                            if rowIndex == 2 { return 35 }  // Arco invertido
+                            return 0
+                        }()
+                        VStack(spacing: 8) {
+                            CardIcon(
+                                iconName: player.avatarSymbol,
+                                backgroundColor: player.assignedColor?.color ?? .gray,
+                                size: 93
+                            )
+                            Text(player.name)
+                                .font(.subheadline)
+                                .foregroundStyle(.white)
+                                .lineLimit(1)
+                        }
+                        .offset(y: yOffset)
+                    }
                 }
-                .offset(y: isMiddleColumn ? -28 : 0)
             }
         }
-        .padding(.top, 36)
+        .padding(.vertical, 36)
         .padding(.horizontal)
     }
 }
@@ -71,12 +94,12 @@ struct CardArrangement: View {
 #Preview("1. Seleção de Perfil (3x2)") {
     struct SelectionPreviewWrapper: View {
         @State private var selectedIcon: ProfileIcon = .bunny
-
+        
         var body: some View {
             ZStack {
                 Color("BackgroundColor")
                     .ignoresSafeArea()
-
+                
                 CardArrangement(
                     isInRoom: false,
                     selectedIcon: $selectedIcon,
@@ -85,14 +108,14 @@ struct CardArrangement: View {
             }
         }
     }
-
+    
     return SelectionPreviewWrapper()
 }
 
 #Preview("2. Sala de Espera (Colmeia - 8 Jogadores)") {
     let mockPlayers: [Player] = [
-        Player(name: "Jogador 1", avatarSymbol: ProfileIcon.dog.rawValue, isHost: true, assignedColor: .yellow),
-        Player(name: "Jogador 2", avatarSymbol: ProfileIcon.pigeon.rawValue, assignedColor: .teal),
+        Player(name: "Jogador 2", avatarSymbol: ProfileIcon.dog.rawValue, isHost: true, assignedColor: .yellow),
+        Player(name: "Você", avatarSymbol: ProfileIcon.pigeon.rawValue, assignedColor: .teal),
         Player(name: "Jogador 3", avatarSymbol: ProfileIcon.elephant.rawValue, assignedColor: .skyBlue),
         Player(name: "Jogador 4", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .purple),
         Player(name: "Jogador 5", avatarSymbol: ProfileIcon.aligator.rawValue, assignedColor: .green),
@@ -100,16 +123,16 @@ struct CardArrangement: View {
         Player(name: "Jogador 7", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .coral),
         Player(name: "Jogador 8", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .orange)
     ]
-
+    
     return ZStack {
         Color("BackgroundColor")
             .ignoresSafeArea()
-
+        
         VStack {
             Text("\(mockPlayers.count) jogadores na sala")
                 .font(.headline)
                 .foregroundStyle(.white)
-
+            
             CardArrangement(
                 isInRoom: true,
                 selectedIcon: .constant(.bunny),
