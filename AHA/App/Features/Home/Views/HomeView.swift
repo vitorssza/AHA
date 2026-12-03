@@ -8,25 +8,23 @@
 import SwiftUI
 
 struct HomeView: View {
-    
-    @State private var username: String = ""
-    @State private var coordinator = CoordinatorPath()
-    
     var body: some View {
-        NavigationStack(path: $coordinator.path){
+        NavigationStack {
             VStack(spacing: 16) {
                 Text("AHA!")
                     .font(.custom("LuckiestGuy-Regular", size: 64))
+                    .foregroundStyle(.black)
                 
                 Text("Escolha o seu personagem e nome")
                     .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
                     .frame(width: 200)
                     .multilineTextAlignment(.center)
                 
-                AvatarUser(username: $username)
+                AvatarUser()
                 
                 Button("Criar sala") {
-                    coordinator.push(.createRoom)
+                    print("Criar sala")
                 }
                 .buttonStyle(.bordered)
                 
@@ -42,25 +40,18 @@ struct HomeView: View {
                     .scaledToFill()
                     .ignoresSafeArea()
             }
-            .navigationDestination(for: AppRouter.self){ route in
-                switch route{
-                case .createRoom:
-                    HostRoomSettingView(
-                        username: username,
-                        playerCount: 8,
-                        isEnabled: false,
-                        onStartGame: {},
-                        action: {}
-                    )
-                case .searchRoom:
-                    GuestLobbyView()
-                case .home:
-                    HomeView()
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        print("Catalogo")
+                    } label: {
+                        Image(systemName: "gamecontroller.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.pink)
                 }
             }
-           
         }
-        .environment(coordinator)
     }
 }
 
