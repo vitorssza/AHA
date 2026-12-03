@@ -9,24 +9,56 @@ import SwiftUI
 
 struct TutorialView: View {
     
-     let imagetutorial
+    let tagjogo: String
+    let imagetutorial: String
+    let titletutorial: String
+    let texttutorial: String
+
     
     var body: some View {
         ZStack {
-            Image ("ImageElephant")
+            Image (imagetutorial)
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
             
             VStack (alignment: .leading){
-                Text ("Pare, Leia, Jogue")
-                    .font (.sourGummy(.title))
-
+                
+                Text (tagjogo)
+                    .font (.custom("Sour Gummy", size: 16))
+                    .fontWeight(.medium)
+                    .foregroundStyle(.button)
+                    .textCase(.uppercase)
+                
+                VStack (alignment: .leading,  spacing: -15){
+                    ForEach(titletutorial.components(separatedBy: "\n"), id: \.self) { linha in
+                        Text(linha)
+                    }
+                }
+                .font (.custom("Sour Gummy", size: 50))
+                .fontWeight(.bold)
+                .padding(.bottom, 10)
+                
+                Text (texttutorial)
+                    .font(.system(size: 20))
+                    .fontWeight(.medium)
+                    .multilineTextAlignment(.leading)
+                
+                
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 400)
+            .padding(.leading, 8)
+            .padding(.horizontal, 24)
+            
         }
     }
 }
 
 #Preview {
-    TutorialView()
+    TutorialView(
+        tagjogo: "Jogo do Impostor",
+        imagetutorial:"ImageElephant",
+        titletutorial:"Pare, Leia, \nJogue",
+        texttutorial: "Chegou a hora de conhecer \nas regras do jogo. Leia \ncom cuidado e se prepare \npara partida")
 }
