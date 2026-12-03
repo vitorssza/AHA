@@ -29,7 +29,3 @@ struct AvatarSheetView: View {
         }
     }
 }
-
-#Preview {
-    AvatarUser()
-}
