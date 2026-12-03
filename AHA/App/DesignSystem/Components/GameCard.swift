@@ -18,7 +18,7 @@ struct GameCard: View {
     var body: some View {
         Button(action: action){
             HStack(){
-                VStack(alignment: .leading, spacing: 28){
+                VStack(alignment: .leading, spacing: 2){
                     Text(gameType)
                         .font(.footnote)
                         .fontWeight(.bold)
@@ -30,12 +30,12 @@ struct GameCard: View {
                         .font(.callout)
                         .multilineTextAlignment(.leading)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 18)
                 .foregroundStyle(.white)
                 Image(gameCardImg)
-                    .resizable()
-                    .scaledToFit()
             }
+            .frame(maxWidth: .infinity, minHeight: 170, maxHeight: 170)
             .background(Color(backgroundColor))
             .clipShape(
                 RoundedRectangle(cornerRadius: 26)
@@ -47,5 +47,21 @@ struct GameCard: View {
 
 #Preview {
     GameCard(action: {},
-             gameCardImg: "ImpostorCard")
+             gameType: "Jogo de Blefe",
+             gameName: "Impostor",
+             gameDescription: "Confie nas pistas. \nDeconfie dos outros.",
+             gameCardImg: "ImpostorCard",
+             backgroundColor: .pink)
+    GameCard(action: {},
+             gameType: "Jogo de advinha",
+             gameName: "Quem sou eu?",
+             gameDescription: "Descubra quem é você.",
+             gameCardImg: "ImpostorCard",
+             backgroundColor: .pink)
+    GameCard(action: {},
+             gameType: "Jogo de Advinha",
+             gameName: "Mimica",
+             gameDescription: "Descubra quem são as pessoas.",
+             gameCardImg: "ImpostorCard",
+             backgroundColor: .pink)
 }

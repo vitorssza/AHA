@@ -20,7 +20,7 @@ struct HostRoomSettingView: View {
     var body: some View{
 
         ZStack{
-            Color.black
+            Color("BackgroundColor").noise(opacity: 0.1)
                 .ignoresSafeArea()
 
             VStack(spacing: 30){
@@ -39,7 +39,7 @@ struct HostRoomSettingView: View {
                                 .font(.sourGummy(.title2))
                                 .foregroundStyle(.white)
                                 .background(
-                                    Color(red: 1, green: 0.20, blue: 0.48)
+                                    Color(.button)
                                 )
                                 .clipShape(Capsule())
                         }.buttonStyle(.plain)
