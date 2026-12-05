@@ -10,11 +10,24 @@ import SwiftUI
 struct ScheduleSheetView: View {
     @Environment(\.dismiss) private var dismiss
     
-    @State private var selectedGame: GameID = .impostor
-    @State private var rounds: Int = 1
-    @State private var selectedTheme: String = "Geral"
+    private let existingGame: UUID?
+    
+    @State private var selectedGame: GameID
+    @State private var rounds: Int
+    @State private var selectedTheme: String
     
     var onAdd: (GameSchedule) -> Void
+    
+    init(
+        existingSchedule: GameSchedule? = nil,
+        onAdd: @escaping (GameSchedule) -> Void
+    ) {
+        self.existingGame = existingSchedule?.id
+        self._selectedGame = State(initialValue: existingSchedule?.idGame ?? .impostor)
+        self._rounds = State(initialValue: existingSchedule?.rounds ?? 1)
+        self._selectedTheme = State(initialValue: existingSchedule?.theme ?? "Geral")
+        self.onAdd = onAdd
+    }
     
     var body: some View {
         VStack {
@@ -34,8 +47,9 @@ struct ScheduleSheetView: View {
             
             Spacer()
             
-            Button("Adicionar Jogo") {
+            Button(existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações") {
                 let scheduleItem = GameSchedule(
+                    id: existingGame ?? UUID(),
                     idGame: selectedGame,
                     rounds: rounds,
                     theme: selectedTheme

@@ -1,5 +1,5 @@
 //
-//  RoomSettingView.swift
+//  HostRoomSettingView.swift
 //  AHA
 //
 //  Created by Pedro Henrique Hossaka Teruel on 30/11/26.
@@ -8,23 +8,40 @@
 import SwiftUI
 
 struct HostRoomSettingView: View {
-
-    @State private var selectedTab: RoomTab = .configure
-    let username: String
-    let playerCount: Int
-    var isEnabled: Bool = false
     
-    var onStartGame: () -> Void
-    let action: () -> Void
-
+    private struct EditingSlot: Identifiable {
+        let id: Int
+    }
+    
+    @Environment(CoordinatorPath.self) private var coordinator
+    
+    @State private var viewModel: HostViewModel
+    @State private var selectedTab: RoomTab = .configure
+    @State private var editingSlot: EditingSlot?
+    
+    var autoStartHosting: Bool = true
+    
+    init(
+        username: String,
+        selectedIcon: ProfileIcon,
+        viewModel: HostViewModel? = nil,
+        autoStartHosting: Bool = true
+    ) {
+        self._viewModel = State(
+            initialValue: viewModel ?? HostViewModel(
+                hostName: username,
+                hostIcon: selectedIcon)
+        )
+        self.autoStartHosting = autoStartHosting
+    }
+    
     var body: some View{
-
         ZStack{
             Color("BackgroundColor").noise(opacity: 0.1)
                 .ignoresSafeArea()
-
+            
             VStack(spacing: 30){
-                Text("Sala de(a)\n\(username)")
+                Text(viewModel.room.roomName)
                     .font(.sourGummy(.largeTitle))
                     .padding(.top, 50)
                     .fontWeight(.bold)
@@ -32,7 +49,10 @@ struct HostRoomSettingView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .topLeading) {
-                        Button(action: action) {
+                        Button {
+                            viewModel.closeRoom()
+                            coordinator.pop()
+                        } label: {
                             Text("Sair")
                                 .padding(.horizontal, 18)
                                 .padding(.vertical, 10)
@@ -49,51 +69,78 @@ struct HostRoomSettingView: View {
                     selectedTab: $selectedTab
                 )
                 if selectedTab == .configure{
-
-                    Text("Adicione a sua\nsequência de jogos")
-                        .font(.title3)
+                    
+                    Text("Crie sua sequência de jogos")
+                        .font(.sourGummy(.title3))
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
-
+                        .padding()
+                    
                     HStack(spacing: 12){
-                        ForEach(1...3, id: \.self){ num in
-
-                            GameSlotCard(num: num){
+                        ForEach(0..<3, id: \.self) { index in
+                            let scheduled = viewModel.schedule.indices.contains(index)
+                            ? viewModel.schedule[index]
+                            : nil
+                            
+                            GameSlotCard(num: index + 1,
+                            scheduledGame: scheduled
+                            ){
+                                editingSlot = EditingSlot(id: index)
                             }
                         }
                     }
-                } else{
-
+                } else {
                     Text("Jogadores da sala")
                         .font(.sourGummy(.title3))
                         .foregroundStyle(.white)
+                        .padding()
+                    
+                    CardArrangement(
+                        isInRoom: true,
+                        selectedIcon: .constant(.bunny),
+                        players: viewModel.players)
                 }
-
+                
                 Spacer()
                 
-                VStack(spacing: 32){
-                    Text("\(playerCount) jogadores na sala")
+                VStack(spacing: 32) {
+                    Text("\(viewModel.playerCount) jogadores na sala")
                         .font(.sourGummy(.title3))
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
-
+                    
                     CustomButton(
                         title: "Iniciar jogo",
-                        backgroundColor: isEnabled
-                        ? Color(.button)
-                            : Color(white: 0.18),
+                        backgroundColor: Color(white: 0.18),
                         foregroundColor: .white,
                         fontStyle: .title3,
                         isFullWidth: false
-                    ){
-                        onStartGame()
-                    }
-                    .disabled(!isEnabled)
+                    ) {}
+                        .disabled(true)
                 }
             }
             .padding(.horizontal, 28)
             .padding(.top, 12)
             .padding(.bottom, 24)
+        }
+        .navigationBarBackButtonHidden(true)
+        .onAppear {
+            if autoStartHosting {
+                viewModel.startRoom()
+            }
+        }
+        .sheet(item: $editingSlot) { slot in
+            
+            let currentSchedule = viewModel.schedule.indices.contains(slot.id)
+            ? viewModel.schedule[slot.id]
+            : nil
+            
+            ScheduleSheetView(existingSchedule: currentSchedule) { newSchedule in
+                viewModel.setGame(newSchedule, at: slot.id)
+            }
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
+            .preferredColorScheme(.dark)
         }
     }
 }
@@ -101,10 +148,9 @@ struct HostRoomSettingView: View {
 #Preview {
     HostRoomSettingView(
         username: "Pedro Teruel",
-        playerCount: 8,
-        isEnabled: false,
-        onStartGame: {},
-        action: {}
+        selectedIcon: .dog,
+        autoStartHosting: false
     )
+    .environment(CoordinatorPath())
 }
 
