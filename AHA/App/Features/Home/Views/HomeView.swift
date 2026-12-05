@@ -63,6 +63,7 @@ struct HomeView: View {
                         print("Catalogo")
                     } label: {
                         Image(systemName: "gamecontroller.fill")
+                            .foregroundStyle(.white)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.pink)
@@ -74,10 +75,7 @@ struct HomeView: View {
                 case .createRoom:
                     HostRoomSettingView(
                         username: username,
-                        playerCount: 8,
-                        isEnabled: false,
-                        onStartGame: {},
-                        action: {}
+                        selectedIcon: selectedIcon
                     )
                     
                 case .home:

@@ -2,14 +2,16 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSBonjourServices</key>
-	<array>
-		<string>_partygame._tcp</string>
-	</array>
-	<key>UIAppFonts</key>
-	<array>
-		<string>SourGummy.ttf</string>
-		<string>LuckiestGuy-Regular.ttf</string>
-	</array>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_partygame._tcp</string>
+    </array>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>O AHA! usa a rede local para encontrar salas e conectar jogadores próximos.</string>
+    <key>UIAppFonts</key>
+    <array>
+        <string>SourGummy.ttf</string>
+        <string>LuckiestGuy-Regular.ttf</string>
+    </array>
 </dict>
 </plist>

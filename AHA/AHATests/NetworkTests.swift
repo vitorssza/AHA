@@ -91,6 +91,47 @@ struct NetworkTests {
         #expect(await awaiting { textReceived == "Ping" })
     }
     
+    @Test
+    func hostAndGuestViewModelsLobbyFlow() async throws {
+        let hostName = "Host-\(Int.random(in: 100...999))"
+        let hostViewModel = HostViewModel(hostName: hostName, hostIcon: .dog)
+        let guestViewModel = GuestViewModel()
+        
+        defer {
+            guestViewModel.leaveRoom()
+            hostViewModel.closeRoom()
+        }
+        
+        hostViewModel.startRoom()
+        #expect(await awaiting {
+            hostViewModel.isHosting
+        })
+        
+        guestViewModel.startSearching()
+        #expect(await awaiting {
+            guestViewModel.discoveredRooms.contains {
+                $0.name == hostName }
+        })
+        
+        let discovered = try #require(guestViewModel.discoveredRooms.first {
+            $0.name == hostName
+        })
+        guestViewModel.joinRoom(
+            discovered, playerName: "Convidado", icon: .bunny)
+        
+        #expect(await awaiting {
+            guestViewModel.isInRoom &&
+            hostViewModel.playerCount == 2 &&
+            guestViewModel.room?.players.count == 2
+        })
+        
+        guestViewModel.leaveRoom()
+        #expect(await awaiting {
+            !guestViewModel.isInRoom && hostViewModel.playerCount == 1
+        })
+    }
+    
+    
     private func awaiting(
         timeout: Duration = .seconds(3),
         condition: () -> Bool

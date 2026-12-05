@@ -12,29 +12,50 @@ struct ConfigTheme: View {
     private let themes = ["Geral", "Filmes", "Animais", "Comidas"]
     
     var body: some View {
-        HStack {
+        HStack(spacing: 60) {
             Text("Temas")
+                .font(.sourGummy(.title3))
+                .foregroundStyle(.white)
+                .frame(width: 90, alignment: .leading)
             
-            Spacer()
-            
-            Picker("Temas", selection: $selectedTheme) {
+            Menu {
                 ForEach(themes, id: \.self) { theme in
-                    Text(theme)
+                    Button {
+                        selectedTheme = theme
+                    } label: {
+                        HStack {
+                            Text(theme)
+                            if selectedTheme == theme {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
                 }
+            } label: {
+                HStack {
+                    Text(selectedTheme)
+                        .font(.sourGummy(.title3))
+                    
+                    Spacer()
+                    
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption.bold())
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+                .background(
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(Color(.systemGray4))
+                )
             }
-            .tint(.white)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.black)
-            )
         }
         .frame(maxWidth: .infinity)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color.gray)
+                .fill(Color(.systemGray5))
         )
     }
 }

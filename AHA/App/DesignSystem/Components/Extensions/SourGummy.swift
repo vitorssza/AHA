@@ -40,8 +40,8 @@ extension Font {
         }
         
         let defaultWeight: SourGummyWeight = switch style {
-        case .largeTitle, .title, .title2, .title3: .bold
-        case .headline: .regular
+        case .largeTitle, .title, .title2: .bold
+        case .headline, .title3: .regular
         default: .regular
         }
 
