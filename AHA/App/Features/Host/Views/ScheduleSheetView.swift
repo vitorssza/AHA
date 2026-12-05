@@ -33,10 +33,12 @@ struct ScheduleSheetView: View {
         VStack {
             VStack(alignment: .leading, spacing: 32) {
                 CarouselGames(selectedGame: $selectedGame)
+                    .padding(.top)
                 
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Configure o jogo")
-                        .font(.headline)
+                        .font(.sourGummy(.title2))
+                        .foregroundStyle(.white)
                     
                     ConfigRounds(rounds: $rounds)
                     ConfigTheme(selectedTheme: $selectedTheme)
@@ -47,7 +49,13 @@ struct ScheduleSheetView: View {
             
             Spacer()
             
-            Button(existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações") {
+            CustomButton(
+                title: existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações",
+                backgroundColor: Color(.button),
+                foregroundColor: .white,
+                fontStyle: .title3,
+                isFullWidth: false
+            ) {
                 let scheduleItem = GameSchedule(
                     id: existingGame ?? UUID(),
                     idGame: selectedGame,
@@ -57,7 +65,8 @@ struct ScheduleSheetView: View {
                 onAdd(scheduleItem)
                 dismiss()
             }
-            .buttonStyle(.borderedProminent)
+            .padding(.horizontal)
+            .padding(.bottom)
         }
     }
 }
