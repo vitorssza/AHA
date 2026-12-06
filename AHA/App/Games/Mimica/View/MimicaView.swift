@@ -6,3 +6,54 @@
 //
 
 import SwiftUI
+
+struct MimicaView: View {
+    @State private var coordinator = CoordinatorPath()
+    
+    var body: some View {
+        VStack(spacing: 24) {
+            Text("JOGO DA\nMIMICA")
+                .font(.sourGummy(.largeTitle))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+            
+            Text("RODADA 1")
+                .font(.callout)
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 34)
+            
+            MimicoPerson(word: "Andar de Bicicleta")
+            
+            Text("Use gestos.\nNão vale falar!")
+                .fontWeight(.semibold)
+                .font(.headline)
+                .foregroundStyle(.black)
+                .multilineTextAlignment(.center)
+            
+            Spacer()
+            
+            CustomButton(
+                title: "Começar",
+                backgroundColor: Color(.button),
+                foregroundColor: .white,
+                fontStyle: .title3,
+                isFullWidth: false,
+                action: { coordinator.push(.searchRoom) }
+            )
+        }
+        .frame(maxWidth: 320)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Image("backgroundMimica")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+        }
+    }
+}
+
+#Preview {
+    MimicaView()
+}
+
