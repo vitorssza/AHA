@@ -138,7 +138,7 @@ struct ImpostorCard: View {
     }
 }
 
-#Preview("Palavra Sorteada") {
+#Preview("Palavra Sorteada:") {
     let entry = WordCatalog.randomEntry(for: .general)
     ZStack {
         Color("BackgroundColor").ignoresSafeArea()

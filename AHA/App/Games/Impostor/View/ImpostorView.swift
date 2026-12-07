@@ -29,7 +29,7 @@ struct ImpostorView: View {
     var body: some View {
         
         if showTutorial {
-            CarouselTutorial (carousel: MimicaModel.tutorialSteps)
+            CarouselTutorial(carousel: ImpostorModel.tutorialSteps)
                 .onTapGesture {
                     withAnimation {
                         showTutorial = false
@@ -41,10 +41,13 @@ struct ImpostorView: View {
         
         VStack(spacing: 20) {
             VStack(spacing: 6) {
-                Text("JOGO DO\nIMPOSTOR")
-                    .font(.sourGummy(.largeTitle))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: -16) {
+                    Text("JOGO DO")
+                    Text("IMPOSTOR")
+                }
+                .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
 
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)

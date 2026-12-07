@@ -43,7 +43,7 @@ struct GuestLobbyView: View {
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.center)
 
-                        Text("\(players.count) jogadores na sala")
+                        Text("\(players.count) jogadores")
                             .font(.sourGummy(.subheadline))
                             .foregroundStyle(.white.opacity(0.8))
                     }
@@ -68,6 +68,7 @@ struct GuestLobbyView: View {
                     .padding(.bottom, 16)
             }
             .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity)
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
