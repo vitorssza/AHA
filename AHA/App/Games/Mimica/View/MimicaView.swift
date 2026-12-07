@@ -14,7 +14,7 @@ struct MimicaView: View {
     var body: some View {
         
         if showTutorial {
-            CarouselTutorial(steps: MimicaModel.tutorialSteps)
+            CarouselTutorial(carousel: MimicaModel.tutorialSteps)
                 .onTapGesture {
                     withAnimation {
                         showTutorial = false

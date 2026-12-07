@@ -10,14 +10,21 @@ import Foundation
 enum MimicaModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(
-            image: "defaultAvatar",
-            title: "Veja a sua palavra",
-            description: "Leia a palavra secreta na tela sem deixar os outros jogadores verem."
-        ),
+            jogonome: "QUEM SOU EU?",
+            title: "Descubra sua palavra",
+            description: "Veja a sua palavra. Não deixe os outros jogadores descubram antes da hora!",
+            image: "codigo"),
+        
         TutorialGames(
-            image: "MimicaTutorial2",
-            title: "Use apenas gestos",
-            description: "Faça mímicas para o grupo adivinhar. Não vale falar nem emitir sons."
-        )
+            jogonome: "QUEM SOU EU?",
+            title: "Faça a mímica",
+            description: "Use gestos para dar pistas. Atenção: falar, escrever ou apontar objetos está proibido!",
+            image:"mimica"),
+        
+        TutorialGames(
+            jogonome: "QUEM SOU EU?",
+            title: "Adivinhe e pontue",
+            description: "Outros jogadores tentam descobrir antes que o tempo acabe. Se acertar ganha.",
+            image:"dialogo"),
     ]
 }

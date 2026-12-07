@@ -9,51 +9,93 @@ import SwiftUI
 
 struct QuemSouEuView: View {
     @State var viewModel: QuemSouEuViewModel
-
+    @State private var showTutorial = true
+    
     var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 6) {
-                Text("QUEM\nSOU EU?")
-                    .font(.sourGummy(.largeTitle))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-
-                Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
-                    .font(.callout)
-                    .foregroundStyle(.white.opacity(0.85))
-            }
-            .padding(.top, 16)
-
-            Spacer()
-
-            WhoAmICard(items: viewModel.cardItems)
-
-            Spacer()
-
-            if viewModel.isHost {
-                CustomButton(
-                    title: viewModel.isLastRound ? "Próximo jogo" : "Próxima rodada",
-                    backgroundColor: Color(.button),
-                    foregroundColor: .white,
-                    fontStyle: .title3,
-                    isFullWidth: true
-                ) {
-                    viewModel.nextRoundOrFinish()
+        
+        if showTutorial {
+            CarouselTutorial (carousel: QuemSouModel.tutorialSteps)
+                .onTapGesture {
+                    withAnimation {
+                        showTutorial = false
+                    }
                 }
-                .padding(.horizontal, 28)
-                .padding(.bottom, 24)
-            } else {
-                Text("Aguarde o Host avançar...")
-                    .font(.sourGummy(.callout))
-                    .foregroundStyle(.black.opacity(0.75))
+        } else {
+            VStack(spacing: 16) {
+                VStack(spacing: 6) {
+                    Text("QUEM\nSOU EU?")
+                        .font(.sourGummy(.largeTitle))
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                    
+                    Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
+                        .font(.callout)
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+                .padding(.top, 16)
+                
+                Spacer()
+                
+                WhoAmICard(items: viewModel.cardItems)
+                
+                Spacer()
+                
+                if viewModel.isHost {
+                    CustomButton(
+                        title: viewModel.isLastRound ? "Próximo jogo" : "Próxima rodada",
+                        backgroundColor: Color(.button),
+                        foregroundColor: .white,
+                        fontStyle: .title3,
+                        isFullWidth: true
+                    ) {
+                        viewModel.nextRoundOrFinish()
+                    }
+                    .padding(.horizontal, 28)
                     .padding(.bottom, 24)
+                } else {
+                    Text("Aguarde o Host avançar...")
+                        .font(.sourGummy(.callout))
+                        .foregroundStyle(.black.opacity(0.75))
+                        .padding(.bottom, 24)
+                }
             }
-        }
-        .gameBackground()
-        .onAppear {
-            if viewModel.state == nil {
-                viewModel.startGame()
+            .gameBackground()
+            .onAppear {
+                if viewModel.state == nil {
+                    viewModel.startGame()
+                }
             }
         }
     }
+}
+
+#Preview {
+    let p1 = Player(
+        name: "Juan",
+        avatarSymbol: ProfileIcon.bunny.rawValue,
+        isHost: true,
+        assignedColor: .pink
+    )
+    
+    let p2 = Player(
+        name: "Pedro",
+        avatarSymbol: ProfileIcon.dog.rawValue,
+        assignedColor: .yellow
+    )
+    
+    let p3 = Player(
+        name: "Vitor",
+        avatarSymbol: ProfileIcon.raven.rawValue,
+        assignedColor: .purple
+    )
+    
+    let vm = QuemSouEuViewModel(
+        players: [p1, p2, p3],
+        localPlayerID: p1.id,
+        isHost: true,
+        totalRounds: 3,
+        theme: .general
+    )
+    
+    QuemSouEuView(viewModel: vm)
 }

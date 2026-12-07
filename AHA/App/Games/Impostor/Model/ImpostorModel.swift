@@ -24,3 +24,25 @@ public enum ImpostorNetworkAction: Codable, Sendable {
     case requestVote(playerID: UUID)
     case submitVote(voterID: UUID, targetID: UUID)
 }
+
+enum ImpostorModel {
+    static let tutorialSteps: [TutorialGames] = [
+        TutorialGames(
+            jogonome: "JOGO DO IMPOSTOR",
+            title: "Veja a sua palavra",
+            description: "Todos recebem a mesma palavra, menos o impostor, que não sabe qual é.",
+            image:"codigo"),
+           
+        TutorialGames(
+            jogonome: "JOGO DO IMPOSTOR",
+            title: "Dê pistas sem entregar o seu papel",
+            description: "Na sua vez, faça uma pergunta que te ajude identificar o impostor entre o grupo.",
+            image:"caminho"),
+        
+        TutorialGames(
+            jogonome: "JOGO DO IMPOSTOR",
+            title: "Conversem e votem",
+            description: "Debatam as suspeitas e votem em quem parece ser o impostor.",
+            image:"dialogo")
+    ]
+}
