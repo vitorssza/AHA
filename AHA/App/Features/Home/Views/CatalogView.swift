@@ -11,31 +11,27 @@ struct CatalogView: View {
     
     @Environment(CoordinatorPath.self) private var coordinator
     
-    var action: () -> Void
-    
     var body: some View {
         
         ZStack{
             Color("BackgroundColor").noise(opacity: 0.1)
                 .ignoresSafeArea()
             
-            VStack(spacing: 40){
+            VStack(spacing: 60){
                 Text("Catálogo")
-                    .font(.sourGummy(.largeTitle))
-                    .padding(.top, 10)
+                    .font(.sourGummy(.title3))
+                    .padding(.top, 15)
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .topLeading){
-                        Button(action: action){
+                        Button(action: { coordinator.pop() }) {
                             Image(systemName: "chevron.left")
                                 .padding()
                                 .font(.sourGummy(.title2))
                                 .foregroundStyle(.white)
                                 .fontWeight(.medium)
-                                .background(
-                                    Color(.darkGray)
-                                )
+                                .background(.white.opacity(0.15))
                                 .clipShape(Circle())
                         }.buttonStyle(.plain)
                     }
@@ -70,12 +66,12 @@ struct CatalogView: View {
                 Spacer()
             }
             .padding(.horizontal)
-            
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
 #Preview {
-    CatalogView(action: {})
+    CatalogView()
         .environment(CoordinatorPath())
 }

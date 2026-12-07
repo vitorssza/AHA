@@ -8,6 +8,7 @@ import Foundation
 
     enum AppRouter: Hashable {
         case home
+        case catalog
         case createRoom
         case searchRoom
         case impostorGame

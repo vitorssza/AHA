@@ -8,11 +8,92 @@
 import SwiftUI
 
 struct CatalogGameView: View {
+
+    @Environment(CoordinatorPath.self) private var coordinator
+
+    let game: GameInfo
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        ZStack {
+            Color("BackgroundColor")
+                .noise(opacity: 0.1)
+                .ignoresSafeArea()
+
+            ScrollView {
+
+                VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 20){
+                        GameCard(
+                            action: {},
+                            gameType: game.gameType,
+                            gameName: game.gameName,
+                            gameDescription: game.gameDescription,
+                            gameCardImg: game.gameCardImg,
+                            backgroundColor: game.backgroundColor
+                        )
+
+                        Text(game.introductionTitle)
+                            .font(.sourGummy(.title3))
+                            .foregroundStyle(.white)
+
+                        Text(game.introductionDescription)
+                            .foregroundStyle(.secondary)
+                    }
+
+
+                    Text("PASSO A PASSO")
+                        .font(.caption)
+                        .tracking(2)
+                        .foregroundStyle(.white)
+                    
+                    VStack(spacing: 18){
+                        ForEach(game.steps.indices, id: \.self) { index in
+                            
+                            GameStepRow(
+                                number: index + 1,
+                                title: game.steps[index].title,
+                                description: game.steps[index].description,
+                                image: game.steps[index].image,
+                                backgroundColor: Color(game.backgroundColor)
+                            )
+                        }
+                        GameTipCard(
+                            tip: game.tip,
+                            color: Color(game.backgroundColor)
+                        )
+                    }
+                }
+                .padding()
+            }
+        }
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("Como jogar")
+                    .font(.sourGummy(.title2))
+                    .fontWeight(.bold)
+                    .foregroundStyle(.white)
+            }
+
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    coordinator.pop()
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .foregroundStyle(.white)
+                        .padding()
+                        
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 }
 
 #Preview {
-    CatalogGameView()
+    NavigationStack {
+        CatalogGameView(game: GameData.impostor)
+    }
+    .environment(CoordinatorPath())
 }

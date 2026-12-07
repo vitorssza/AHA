@@ -59,9 +59,8 @@ struct HomeView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        print("Catalogo")
-                    } label: {
+                    Button(action: {coordinator.push(.catalog)}
+                    ){
                         Image(systemName: "gamecontroller.fill")
                             .foregroundStyle(.white)
                     }
@@ -74,6 +73,9 @@ struct HomeView: View {
                 switch route {
                 case .home:
                     HomeView()
+                    
+                case .catalog:
+                    CatalogView()
 
                 case .createRoom:
                     HostRoomSettingView(
