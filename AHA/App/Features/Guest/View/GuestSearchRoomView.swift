@@ -77,6 +77,8 @@ struct GuestSearchRoomView: View {
                             ForEach(viewModel.discoveredRooms) { discovered in
                                 ListRoom(
                                     roomName: discovered.name,
+                                    icon: ProfileIcon(rawValue: discovered.hostIconRaw ?? "") ?? .dog,
+                                    backgroundColor: RoomColor(rawValue: discovered.hostColorRaw ?? "")?.color ?? .gray,
                                     onJoin: {
                                         viewModel.joinRoom(
                                             discovered,

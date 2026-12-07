@@ -105,10 +105,10 @@ struct ImpostorCard: View {
         switch state {
         case .word(let word):
             VStack(spacing: 8) {
-                Text("PALAVRA SECRETA")
-                    .font(.sourGummy(.caption))
+                Text("PALAVRA SECRETA:")
+                    .font(.sourGummy(.headline))
                     .foregroundStyle(.black.opacity(0.8))
-
+                    .padding(.bottom)
                 Text(word.uppercased())
                     .font(.sourGummy(.largeTitle))
                     .fontWeight(.bold)
@@ -130,8 +130,9 @@ struct ImpostorCard: View {
                     .fill(.button)
                     .frame(width: 48, height: 2)
                 Text("Dica: \(hint)")
-                    .font(.sourGummy(.subheadline))
+                    .font(.sourGummy(.headline))
                     .foregroundStyle(.black.opacity(0.8))
+                    .padding(.top)
             }
         }
     }

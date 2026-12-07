@@ -47,10 +47,13 @@ struct ImpostorVotingView: View {
                 .padding(.top, 8)
 
                 VStack(spacing: 8) {
-                    Text("QUEM É O\nIMPOSTOR?")
-                        .font(.sourGummy(.largeTitle))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
+                    VStack(spacing: -16) {
+                        Text("QUEM É")
+                        Text("O IMPOSTOR")
+                    }
+                    .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
 
                     Text("Toque em uma pessoa para votar.\nVocê confirma antes de enviar.")
                         .font(.sourGummy(.subheadline))
@@ -99,7 +102,7 @@ struct ImpostorVotingView: View {
                 }
 
                 VStack(spacing: 12) {
-                    Text("\(players.count) jogadores na sala")
+                    Text("\(players.count) jogadores")
                         .font(.sourGummy(.callout))
                         .foregroundStyle(.white)
 

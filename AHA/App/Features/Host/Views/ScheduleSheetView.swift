@@ -17,16 +17,19 @@ struct ScheduleSheetView: View {
     @State private var selectedTheme: String
     
     var onAdd: (GameSchedule) -> Void
+    var onDelete: (() -> Void)? = nil
     
     init(
         existingSchedule: GameSchedule? = nil,
-        onAdd: @escaping (GameSchedule) -> Void
+        onAdd: @escaping (GameSchedule) -> Void,
+        onDelete: (() -> Void)? = nil
     ) {
         self.existingGame = existingSchedule?.id
         self._selectedGame = State(initialValue: existingSchedule?.idGame ?? .impostor)
         self._rounds = State(initialValue: existingSchedule?.rounds ?? 1)
         self._selectedTheme = State(initialValue: existingSchedule?.theme ?? "Geral")
         self.onAdd = onAdd
+        self.onDelete = onDelete
     }
     
     var body: some View {
@@ -49,21 +52,40 @@ struct ScheduleSheetView: View {
             
             Spacer()
             
-            CustomButton(
-                title: existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações",
-                backgroundColor: Color(.button),
-                foregroundColor: .white,
-                fontStyle: .title3,
-                isFullWidth: false
-            ) {
-                let scheduleItem = GameSchedule(
-                    id: existingGame ?? UUID(),
-                    idGame: selectedGame,
-                    rounds: rounds,
-                    theme: selectedTheme
-                )
-                onAdd(scheduleItem)
-                dismiss()
+            VStack(spacing: 12) {
+                CustomButton(
+                    title: existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações",
+                    backgroundColor: Color(.button),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: false
+                ) {
+                    let scheduleItem = GameSchedule(
+                        id: existingGame ?? UUID(),
+                        idGame: selectedGame,
+                        rounds: rounds,
+                        theme: selectedTheme
+                    )
+                    onAdd(scheduleItem)
+                    dismiss()
+                }
+
+                if existingGame != nil, let onDelete {
+                    Button(role: .destructive) {
+                        onDelete()
+                        dismiss()
+                    } label: {
+                        Label("Remover Jogo", systemImage: "trash")
+                            .font(.sourGummy(.callout))
+                            .foregroundStyle(.button)
+                            .padding(.horizontal, 36)
+                            .padding(.vertical, 12)
+                            .background(Color(.systemGray5))
+                            .clipShape(Capsule())
+                    }
+                    .padding(.top, 4)
+                }
+
             }
             .padding(.horizontal)
             .padding(.bottom)

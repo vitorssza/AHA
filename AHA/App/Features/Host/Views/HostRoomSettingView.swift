@@ -104,7 +104,7 @@ struct HostRoomSettingView: View {
                 Spacer()
                 
                 VStack(spacing: 32) {
-                    Text("\(viewModel.playerCount) jogadores na sala")
+                    Text("\(viewModel.playerCount) Jogadores")
                         .font(.sourGummy(.title3))
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
@@ -150,9 +150,15 @@ struct HostRoomSettingView: View {
             ? viewModel.schedule[slot.id]
             : nil
             
-            ScheduleSheetView(existingSchedule: currentSchedule) { newSchedule in
-                viewModel.setGame(newSchedule, at: slot.id)
-            }
+            ScheduleSheetView(
+                existingSchedule: currentSchedule,
+                onAdd: { newSchedule in
+                    viewModel.setGame(newSchedule, at: slot.id)
+                },
+                onDelete: {
+                    viewModel.removeGame(at: slot.id)
+                }
+            )
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
             .preferredColorScheme(.dark)
