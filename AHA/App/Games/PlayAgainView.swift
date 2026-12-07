@@ -8,35 +8,47 @@
 import SwiftUI
 
 struct PlayAgainView: View {
-    @State private var coordinator = CoordinatorPath()
-    
+    var isHost: Bool = true
+    var onPlayAgain: () -> Void = {}
+    var onExitSession: () -> Void = {}
+
+    @State private var showExitConfirmation: Bool = false
+
     var body: some View {
-        
         VStack(spacing: 48) {
-            
             Spacer()
             Text("Essa sessão\nfoi finalizada")
                 .font(.sourGummy(.largeTitle))
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-            
+
             VStack(spacing: 12) {
-                CustomButton(
-                    title: "Jogar novamente",
-                    backgroundColor: Color("ButtonColor"),
-                    foregroundColor: .white,
-                    fontStyle: .title3,
-                    isFullWidth: false,
-                    action: { coordinator.push(.createRoom) }
-                )
+                if isHost {
+                    CustomButton(
+                        title: "Jogar novamente",
+                        backgroundColor: Color("ButtonColor"),
+                        foregroundColor: .white,
+                        fontStyle: .title3,
+                        isFullWidth: false,
+                        action: onPlayAgain
+                    )
+                } else {
+                    Text("Aguardando o Host...")
+                        .font(.sourGummy(.callout))
+                        .foregroundStyle(.white.opacity(0.8))
+                        .padding(.bottom, 8)
+                }
+
                 CustomButton(
                     title: "Sair da sessão",
                     backgroundColor: .white,
                     foregroundColor: .black,
                     fontStyle: .title3,
                     isFullWidth: false,
-                    action: { coordinator.popToRoot() }
+                    action: { showExitConfirmation = true }
                 )
             }
+            .padding(.bottom, 32)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
@@ -44,6 +56,12 @@ struct PlayAgainView: View {
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
+        }
+        .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Sair", role: .destructive) {
+                onExitSession()
+            }
         }
     }
 }

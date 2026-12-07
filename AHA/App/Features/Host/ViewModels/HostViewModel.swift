@@ -15,6 +15,7 @@ final class HostViewModel {
     private(set) var room: Room
     private(set) var isHosting: Bool = false
     var errorMessage: String?
+    var onGameEvent: ((Data) -> Void)?
     
     var players: [Player] {
         room.players
@@ -26,6 +27,15 @@ final class HostViewModel {
     
     var schedule: [GameSchedule] {
         room.schedule
+    }
+
+    var hostID: UUID {
+        hostPlayer.id
+    }
+
+    var isSessionActive: Bool {
+        if case .lobby = room.phase { return false }
+        return true
     }
     
     private let networkService: HostNetworkService
@@ -93,7 +103,10 @@ final class HostViewModel {
             
         case .playerLeft:
             removePlayer(forPeerID: peerID)
-            
+
+        case .gameEvent:
+            onGameEvent?(envelope.payload)
+
         default:
             break
         }
@@ -160,9 +173,55 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
+
+    func startSession() {
+        guard !room.schedule.isEmpty else { return }
+        room.phase = .playing(gameIndex: 0)
+        Task {
+            await broadcastRoom()
+        }
+    }
+
+    func advanceToNextGame() {
+        guard case .playing(let currentIndex) = room.phase else { return }
+        let nextIndex = currentIndex + 1
+        if room.schedule.indices.contains(nextIndex) {
+            room.phase = .playing(gameIndex: nextIndex)
+        } else {
+            room.phase = .finished
+        }
+        Task {
+            await broadcastRoom()
+        }
+    }
+
+    func playAgain() {
+        room.phase = .lobby
+        Task {
+            await broadcastRoom()
+        }
+    }
+
+    func sendGameEvent(_ data: Data) async {
+        let envelope = NetworkEnvelope(
+            senderID: hostPlayer.id,
+            kind: .gameEvent,
+            payload: data
+        )
+        await networkService.broadcast(envelope)
+    }
     
     //processa a entrada de um guest, respeita o limite da sala e sincroniza os aparelhos conectados
     private func registerGuest(incomingPlayer: inout Player, peerID: UUID) {
+        if let existingIndex = room.players.firstIndex(where: { $0.id == incomingPlayer.id }) {
+            peerToPlayerID[peerID] = incomingPlayer.id
+            incomingPlayer.isHost = false
+            incomingPlayer.assignedColor = room.players[existingIndex].assignedColor
+            room.players[existingIndex] = incomingPlayer
+            Task { await broadcastRoom() }
+            return
+        }
+
         if let existingPlayerID = peerToPlayerID[peerID],
            let index = room.players.firstIndex(where: { $0.id == existingPlayerID }) {
             incomingPlayer.isHost = false

@@ -45,20 +45,34 @@ struct GuestSearchRoomView: View {
                                     .clipShape(Circle())
                             }
                         }
+                        .overlay(alignment: .topTrailing) {
+                            Button {
+                                viewModel.refreshSearch()
+                            } label: {
+                                Image(systemName: "arrow.clockwise")
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .frame(width: 40, height: 40)
+                                    .background(.white.opacity(0.15))
+                                    .clipShape(Circle())
+                            }
+                        }
                 }
                 .padding(.top, 8)
                 
                 // Lista de salas encontradas pelo Bonjour
-                if viewModel.discoveredRooms.isEmpty {
-                    Spacer()
-                    ProgressView()
-                        .tint(.white)
-                    Text("Procurando salas próximas...")
-                        .font(.sourGummy(.callout))
-                        .foregroundStyle(.white.opacity(0.7))
-                    Spacer()
-                } else {
-                    ScrollView {
+                ScrollView {
+                    if viewModel.discoveredRooms.isEmpty {
+                        VStack(spacing: 12) {
+                            ProgressView()
+                                .tint(.white)
+                            Text("Procurando salas próximas...")
+                                .font(.sourGummy(.callout))
+                                .foregroundStyle(.white.opacity(0.7))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 120)
+                    } else {
                         VStack(spacing: 12) {
                             ForEach(viewModel.discoveredRooms) { discovered in
                                 ListRoom(
@@ -74,6 +88,9 @@ struct GuestSearchRoomView: View {
                             }
                         }
                     }
+                }
+                .refreshable {
+                    viewModel.refreshSearch()
                 }
             }
             .padding(.horizontal, 20)

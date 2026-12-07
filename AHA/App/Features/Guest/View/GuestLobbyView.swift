@@ -9,6 +9,8 @@ import SwiftUI
 
 struct GuestLobbyView: View {
     @Environment(CoordinatorPath.self) private var coordinator
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var showExitConfirmation: Bool = false
     var viewModel: GuestViewModel
 
     private var players: [Player] {
@@ -25,7 +27,7 @@ struct GuestLobbyView: View {
                 // Topo: botão voltar + nome da sala + contagem
                 ZStack(alignment: .topLeading) {
                     Button {
-                        viewModel.leaveRoom()
+                        showExitConfirmation = true
                     } label: {
                         Image(systemName: "chevron.left")
                             .font(.headline)
@@ -68,6 +70,47 @@ struct GuestLobbyView: View {
             .padding(.horizontal, 20)
         }
         .navigationBarBackButtonHidden(true)
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                viewModel.reconnectIfNeeded()
+            }
+        }
+        .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Sair", role: .destructive) {
+                viewModel.leaveRoom()
+            }
+        }
+        .fullScreenCover(isPresented: Binding(
+            get: { viewModel.isSessionActive },
+            set: { _ in }
+        )) {
+            if let room = viewModel.room, let localID = viewModel.localPlayerID {
+                GameSessionView(
+                    room: room,
+                    localPlayerID: localID,
+                    isHost: false,
+                    sendEvent: { data in
+                        try await viewModel.sendGameEvent(data)
+                    },
+                    onRegisterEventHandler: { handler in
+                        viewModel.onGameEvent = handler
+                    },
+                    onNextGame: {},
+                    onExitSession: {
+                        viewModel.leaveRoom()
+                        coordinator.popToRoot()
+                    }
+                )
+                .environment(coordinator)
+            }
+        }
     }
 }
 
