@@ -38,6 +38,7 @@
         { "path": "<PRODUCTS>/AHAUITests.xctest", "id": "26D2CCE530BDF0620085B008", "type": "wrapper.cfbundle", "index": false },
       ],
     },
+    { "path": "AppIcon.png", "target-membership": [ "AHA/resources" ] },
   ],
   "targets": [
     {
