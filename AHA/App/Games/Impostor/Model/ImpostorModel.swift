@@ -6,3 +6,21 @@
 //
 
 import Foundation
+
+public struct ImpostorGameState: Codable, Equatable, Sendable {
+    public var round: Int
+    public var totalRounds: Int
+    public var themeHint: String
+    public var secretWord: String
+    public var impostorPlayerID: UUID
+    public var startingPlayerID: UUID
+    public var readyToVoteIDs: Set<UUID> = []
+    public var isVotingOpen: Bool = false
+    public var votes: [UUID: UUID] = [:]
+}
+
+public enum ImpostorNetworkAction: Codable, Sendable {
+    case syncState(ImpostorGameState)
+    case requestVote(playerID: UUID)
+    case submitVote(voterID: UUID, targetID: UUID)
+}

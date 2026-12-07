@@ -18,6 +18,7 @@ struct HostRoomSettingView: View {
     @State private var viewModel: HostViewModel
     @State private var selectedTab: RoomTab = .configure
     @State private var editingSlot: EditingSlot?
+    @State private var showExitConfirmation: Bool = false
     
     var autoStartHosting: Bool = true
     
@@ -50,8 +51,7 @@ struct HostRoomSettingView: View {
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .topLeading) {
                         Button {
-                            viewModel.closeRoom()
-                            coordinator.pop()
+                            showExitConfirmation = true
                         } label: {
                             Text("Sair")
                                 .padding(.horizontal, 18)
@@ -109,14 +109,18 @@ struct HostRoomSettingView: View {
                         .fontWeight(.bold)
                         .foregroundStyle(.white)
                     
+                    let canStart = !viewModel.schedule.isEmpty
+
                     CustomButton(
                         title: "Iniciar jogo",
-                        backgroundColor: Color(white: 0.18),
+                        backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
                         foregroundColor: .white,
                         fontStyle: .title3,
                         isFullWidth: false
-                    ) {}
-                        .disabled(true)
+                    ) {
+                        viewModel.startSession()
+                    }
+                    .disabled(!canStart)
                 }
             }
             .padding(.horizontal, 28)
@@ -125,8 +129,19 @@ struct HostRoomSettingView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
             if autoStartHosting {
                 viewModel.startRoom()
+            }
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Sair", role: .destructive) {
+                viewModel.closeRoom()
+                coordinator.pop()
             }
         }
         .sheet(item: $editingSlot) { slot in
@@ -141,6 +156,33 @@ struct HostRoomSettingView: View {
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
             .preferredColorScheme(.dark)
+        }
+        .fullScreenCover(isPresented: Binding(
+            get: { viewModel.isSessionActive },
+            set: { _ in }
+        )) {
+            GameSessionView(
+                room: viewModel.room,
+                localPlayerID: viewModel.hostID,
+                isHost: true,
+                sendEvent: { data in
+                    await viewModel.sendGameEvent(data)
+                },
+                onRegisterEventHandler: { handler in
+                    viewModel.onGameEvent = handler
+                },
+                onNextGame: {
+                    viewModel.advanceToNextGame()
+                },
+                onPlayAgain: {
+                    viewModel.playAgain()
+                },
+                onExitSession: {
+                    viewModel.closeRoom()
+                    coordinator.popToRoot()
+                }
+            )
+            .environment(coordinator)
         }
     }
 }

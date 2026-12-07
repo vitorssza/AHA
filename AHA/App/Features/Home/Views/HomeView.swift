@@ -72,20 +72,26 @@ struct HomeView: View {
             
             .navigationDestination(for: AppRouter.self) { route in
                 switch route {
+                case .home:
+                    HomeView()
+
                 case .createRoom:
                     HostRoomSettingView(
                         username: username,
                         selectedIcon: selectedIcon
                     )
-                    
-                case .home:
-                    HomeView()
-                    
+
                 case .searchRoom:
                     GuestSearchRoomView(
                         playerName: username,
                         selectedIcon: selectedIcon
                     )
+
+                case .gameSession:
+                    GameSessionView()
+
+                case .playAgain:
+                    PlayAgainView()
                 }
             }
             

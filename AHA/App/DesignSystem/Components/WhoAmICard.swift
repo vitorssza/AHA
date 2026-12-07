@@ -1,0 +1,177 @@
+//
+//  WhoAmICard.swift
+//  AHA
+//
+//  Created by Juan Gabriel Borsacchi Marques on 07/12/26.
+//
+
+import SwiftUI
+
+struct WhoAmICardItem: Identifiable, Equatable {
+    let id: UUID
+    let displayName: String
+    let avatarSymbol: String
+    let backgroundColor: Color
+    let word: String
+    var isWordHidden: Bool = false
+    var isHighlighted: Bool = false
+}
+
+struct WhoAmICard: View {
+    let items: [WhoAmICardItem]
+
+    @State private var currentPage: Int = 0
+    @State private var dragOffset: CGFloat = 0
+
+    private var pages: [[WhoAmICardItem]] {
+        stride(from: 0, to: items.count, by: 4).map {
+            Array(items[$0..<min($0 + 4, items.count)])
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            ForEach(pages.indices, id: \.self) { index in
+                let isFront = (index == currentPage)
+                let progress = min(abs(dragOffset) / 140, 1)
+
+                WhoAmIPageCard(
+                    items: pages[index],
+                    pageIndicator: "\(index + 1)/\(pages.count)",
+                    hasMorePages: pages.count > 1
+                )
+                .shadow(color: .black.opacity(isFront ? 0.28 : 0.15), radius: 8, x: 0, y: 4)
+                .scaleEffect(isFront ? 1.0 : 0.96 + (0.04 * progress))
+                .offset(
+                    x: isFront ? dragOffset : 14 * (1 - progress),
+                    y: isFront ? 0 : 16 * (1 - progress)
+                )
+                .rotationEffect(
+                    isFront
+                    ? .degrees(Double(dragOffset) / 25)
+                    : .degrees(2 * (1 - progress))
+                )
+                .zIndex(isFront ? 1 : 0)
+                .allowsHitTesting(isFront)
+                .gesture(
+                    DragGesture()
+                        .onChanged { value in
+                            guard pages.count > 1, isFront else { return }
+                            dragOffset = value.translation.width
+                        }
+                        .onEnded { value in
+                            guard pages.count > 1, isFront else { return }
+
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                                if abs(value.translation.width) > 90 {
+                                    currentPage = (currentPage + 1) % pages.count
+                                }
+                                dragOffset = 0
+                            }
+                        }
+                )
+            }
+        }
+        .padding(.horizontal, 28)
+        .padding(.bottom, 16)
+        .frame(height: 500)
+    }
+}
+
+private struct WhoAmIPageCard: View {
+    let items: [WhoAmICardItem]
+    let pageIndicator: String
+    let hasMorePages: Bool
+
+    var body: some View {
+        VStack {
+            VStack(spacing: 0) {
+                Text("CONFIDENCIAL")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .padding(.top, 14)
+                    .padding(.bottom, 10)
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                VStack(alignment: .leading, spacing: 18) {
+                    ForEach(items) { item in
+                        HStack(spacing: 14) {
+                            CardIcon(
+                                iconName: item.avatarSymbol,
+                                backgroundColor: item.backgroundColor,
+                                size: 54
+                            )
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(item.displayName)
+                                    .font(.sourGummy(.headline))
+                                    .foregroundStyle(item.isHighlighted ? .button : .black)
+
+                                if item.isWordHidden {
+                                    Rectangle()
+                                        .fill(.black)
+                                        .frame(width: 120, height: 18)
+                                } else {
+                                    Text(item.word)
+                                        .font(.sourGummy(.subheadline))
+                                        .foregroundStyle(item.isHighlighted ? .button : .black)
+                                }
+                            }
+
+                            Spacer()
+                        }
+                    }
+                }
+                .padding(.vertical, 20)
+
+                Spacer(minLength: 0)
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                if hasMorePages {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.left")
+                        Text("DESLIZE PARA O LADO (\(pageIndicator))")
+                        Image(systemName: "arrow.right")
+                    }
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black.opacity(0.75))
+                    .padding(.vertical, 12)
+                } else {
+                    Spacer()
+                        .frame(height: 18)
+                }
+            }
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(.black, lineWidth: 2)
+            )
+        }
+        .padding(10)
+        .background(.backgroundListItem)
+        .clipShape(RoundedRectangle(cornerRadius: 26))
+    }
+}
+
+#Preview("Quem Sou Eu - 6 Jogadores") {
+    let mockItems: [WhoAmICardItem] = [
+        WhoAmICardItem(id: UUID(), displayName: "Joice", avatarSymbol: "BunnyIcon", backgroundColor: .pink, word: "Ursinho Pooh", isHighlighted: true),
+        WhoAmICardItem(id: UUID(), displayName: "Juan", avatarSymbol: "DogIcon", backgroundColor: .yellow, word: "Cebolinha"),
+        WhoAmICardItem(id: UUID(), displayName: "Vitor", avatarSymbol: "RavenIcon", backgroundColor: .purple, word: "Pato Donald"),
+        WhoAmICardItem(id: UUID(), displayName: "Você", avatarSymbol: "AligatorIcon", backgroundColor: .green, word: "", isWordHidden: true),
+        WhoAmICardItem(id: UUID(), displayName: "Ana", avatarSymbol: "PigeonIcon", backgroundColor: .teal, word: "Shrek"),
+        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Mario")
+    ]
+
+    ZStack {
+        Color("BackgroundColor").ignoresSafeArea()
+        WhoAmICard(items: mockItems)
+    }
+}
