@@ -10,6 +10,9 @@ import Foundation
         case home
         case createRoom
         case searchRoom
+        case impostorGame
+        case whoamiGame
+        case mimicGame
         case gameSession
         case playAgain
     }

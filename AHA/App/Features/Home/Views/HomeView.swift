@@ -86,6 +86,15 @@ struct HomeView: View {
                         playerName: username,
                         selectedIcon: selectedIcon
                     )
+                    
+                case .whoamiGame:
+                    EmptyView()
+                    
+                case .mimicGame:
+                    EmptyView()
+                    
+                case .impostorGame:
+                    EmptyView()
 
                 case .gameSession:
                     GameSessionView()
