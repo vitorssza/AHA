@@ -9,6 +9,8 @@ import SwiftUI
 
 struct CatalogView: View {
     
+    @Environment(CoordinatorPath.self) private var coordinator
+    
     var action: () -> Void
     
     var body: some View {
@@ -39,24 +41,30 @@ struct CatalogView: View {
                     }
                 
                 VStack(spacing: 30){
-                    GameCard(action: {},
+                    GameCard(action: {
+                        coordinator.push(.impostorGame)
+                    },
                              gameType: "Jogo de Blefe",
                              gameName: "Impostor",
                              gameDescription: "Confie nas pistas. \nDeconfie dos outros.",
                              gameCardImg: "ImpostorCard",
-                             backgroundColor: .pink)
-                    GameCard(action: {},
+                             backgroundColor: Color(.cardPink))
+                    GameCard(action: {
+                        coordinator.push(.whoamiGame)
+                    },
                              gameType: "Jogo de advinha",
                              gameName: "Quem sou eu?",
                              gameDescription: "Descubra quem é você.",
-                             gameCardImg: "ImpostorCard",
-                             backgroundColor: .pink)
-                    GameCard(action: {},
+                             gameCardImg: "WhoAmICard",
+                             backgroundColor: Color(.cardPurple))
+                    GameCard(action: {
+                        coordinator.push(.mimicGame)
+                    },
                              gameType: "Jogo de Advinha",
                              gameName: "Mimica",
                              gameDescription: "Descubra quem são as pessoas.",
-                             gameCardImg: "ImpostorCard",
-                             backgroundColor: .pink)
+                             gameCardImg: "MimicCard",
+                             backgroundColor: Color(.cardBlue))
                 }
                 
                 Spacer()
@@ -69,4 +77,5 @@ struct CatalogView: View {
 
 #Preview {
     CatalogView(action: {})
+        .environment(CoordinatorPath())
 }
