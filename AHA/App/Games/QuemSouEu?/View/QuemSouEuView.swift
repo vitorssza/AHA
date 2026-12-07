@@ -10,6 +10,7 @@ import SwiftUI
 struct QuemSouEuView: View {
     @State var viewModel: QuemSouEuViewModel
     @State private var showTutorial = true
+    @State private var showAdvanceConfirmation = false
     
     var body: some View {
         
@@ -22,11 +23,14 @@ struct QuemSouEuView: View {
         } else {
             VStack(spacing: 16) {
                 VStack(spacing: 6) {
-                    Text("QUEM\nSOU EU?")
-                        .font(.sourGummy(.largeTitle))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
-                    
+                    VStack(spacing: -16) {
+                        Text("QUEM")
+                        Text("SOU EU?")
+                    }
+                    .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+
                     Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                         .font(.callout)
                         .foregroundStyle(.white.opacity(0.85))
@@ -47,7 +51,7 @@ struct QuemSouEuView: View {
                         fontStyle: .title3,
                         isFullWidth: true
                     ) {
-                        viewModel.nextRoundOrFinish()
+                        showAdvanceConfirmation = true
                     }
                     .padding(.horizontal, 28)
                     .padding(.bottom, 24)
@@ -59,6 +63,15 @@ struct QuemSouEuView: View {
                 }
             }
             .gameBackground()
+            .alert(
+                viewModel.isLastRound ? "Ir para o próximo jogo?" : "Ir para a próxima rodada?",
+                isPresented: $showAdvanceConfirmation
+            ) {
+                Button("Cancelar", role: .cancel) {}
+                Button("Confirmar") {
+                    viewModel.nextRoundOrFinish()
+                }
+            }
             .onAppear {
                 if viewModel.state == nil {
                     viewModel.startGame()

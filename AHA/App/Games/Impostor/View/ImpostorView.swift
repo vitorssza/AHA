@@ -39,10 +39,13 @@ struct ImpostorView: View {
         
         VStack(spacing: 20) {
             VStack(spacing: 6) {
-                Text("JOGO DO\nIMPOSTOR")
-                    .font(.sourGummy(.largeTitle))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: -16) {
+                    Text("JOGO DO")
+                    Text("IMPOSTOR")
+                }
+                .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
 
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)

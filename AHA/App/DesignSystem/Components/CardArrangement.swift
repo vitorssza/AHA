@@ -62,7 +62,7 @@ struct CardArrangement: View {
     private var honeycombRoomView: some View {
         VStack(spacing: 20) {
             ForEach(Array(playerRows.enumerated()), id: \.offset) { rowIndex, row in
-                HStack(spacing: rowIndex == 1 ? 38 : 35) {
+                HStack(spacing: rowIndex == 1 ? 36 : 14) {
                     ForEach(Array(row.enumerated()), id: \.element.id) { colIndex, player in
                         let yOffset: CGFloat = {
                             guard row.count == 3, colIndex == 1 else { return 0 }
@@ -74,7 +74,7 @@ struct CardArrangement: View {
                             CardIcon(
                                 iconName: player.avatarSymbol,
                                 backgroundColor: player.assignedColor?.color ?? .gray,
-                                size: 93
+                                size: 82
                             )
                             Text(player.name)
                                 .font(.subheadline)
@@ -87,7 +87,7 @@ struct CardArrangement: View {
             }
         }
         .padding(.vertical, 36)
-        .padding(.horizontal)
+        .padding(.horizontal, 8)
     }
 }
 
@@ -129,7 +129,7 @@ struct CardArrangement: View {
             .ignoresSafeArea()
         
         VStack {
-            Text("\(mockPlayers.count) jogadores na sala")
+            Text("\(mockPlayers.count) jogadores")
                 .font(.headline)
                 .foregroundStyle(.white)
             
