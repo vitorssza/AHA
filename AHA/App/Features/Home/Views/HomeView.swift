@@ -8,35 +8,94 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    @State private var coordinator = CoordinatorPath()
+    @State private var username: String = ""
+    @State private var selectedIcon: ProfileIcon = .bunny
+    
     var body: some View {
-        VStack(spacing: 16) {
-            Text("AHA!")
-                .font(.custom("LuckiestGuy-Regular", size: 64))
-            
-            Text("Escolha o seu personagem e nome")
-                .font(.sourGummy(.headline))
-                .frame(width: 200)
-                .multilineTextAlignment(.center)
-            
-            AvatarUser()
-            
-            Button("Criar sala") {
-                print("Criar sala")
+        NavigationStack(path: $coordinator.path){
+            VStack(spacing: 16) {
+                Text("AHA!")
+                    .font(.custom("LuckiestGuy-Regular", size: 64))
+                    .foregroundStyle(.black)
+                
+                Text("Escolha o seu personagem e nome")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .frame(width: 200)
+                    .multilineTextAlignment(.center)
+                
+                AvatarUser(username: $username, selectedIcon: $selectedIcon)
             }
-            .buttonStyle(.bordered)
-            
-            Button("Entrar na sala") {
-                print("Entra na sala")
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 16) {
+                    CustomButton(
+                        title: "Criar Sala",
+                        backgroundColor: Color("ButtonColor"),
+                        foregroundColor: .white,
+                        fontStyle: .title3,
+                        isFullWidth: true,
+                        action: { coordinator.push(.createRoom) }
+                    )
+                    CustomButton(
+                        title: "Entrar na Sala",
+                        backgroundColor: .white,
+                        foregroundColor: .black,
+                        fontStyle: .title3,
+                        isFullWidth: true,
+                        action: { coordinator.push(.searchRoom) }
+                    )
+                }
+                .padding(.horizontal, 85)
+                .padding(.bottom, 24)
             }
-            .buttonStyle(.bordered)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background {
-            Image("TelaInicial")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        }
+            .background {
+                Image("TelaInicial")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        print("Catalogo")
+                    } label: {
+                        Image(systemName: "gamecontroller.fill")
+                            .foregroundStyle(.white)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.pink)
+                }
+            }
+            
+            .navigationDestination(for: AppRouter.self) { route in
+                switch route {
+                case .home:
+                    HomeView()
+
+                case .createRoom:
+                    HostRoomSettingView(
+                        username: username,
+                        selectedIcon: selectedIcon
+                    )
+
+                case .searchRoom:
+                    GuestSearchRoomView(
+                        playerName: username,
+                        selectedIcon: selectedIcon
+                    )
+
+                case .gameSession:
+                    GameSessionView()
+
+                case .playAgain:
+                    PlayAgainView()
+                }
+            }
+            
+        }.environment(coordinator)
     }
 }
 

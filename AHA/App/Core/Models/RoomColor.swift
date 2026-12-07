@@ -19,4 +19,17 @@ public enum RoomColor: String, CaseIterable, Codable, Hashable, Sendable {
     var color: Color {
         Color(rawValue)
     }
+    
+    var displayName: String {
+        switch self {
+        case .pink:    return "Rosa"
+        case .purple:  return "Roxo"
+        case .coral:   return "Coral"
+        case .orange:  return "Laranja"
+        case .green:   return "Verde"
+        case .yellow:  return "Amarelo"
+        case .teal:    return "Turquesa"
+        case .skyBlue: return "Azul"
+        }
+    }
 }

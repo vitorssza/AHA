@@ -1,0 +1,156 @@
+//
+//  ImpostorCard.swift
+//  AHA
+//
+//  Created by Juan Gabriel Borsacchi Marques on 06/12/26.
+//
+
+import SwiftUI
+enum SecretCardState: Equatable {
+    case word(String)
+    case impostor(hint: String)
+}
+
+struct ImpostorCard: View {
+    let state: SecretCardState
+    @State private var isRevealed: Bool = false
+
+    var body: some View {
+        ZStack {
+            cardFace(isFront: true)
+                .opacity(isRevealed ? 0 : 1)
+                .rotation3DEffect(
+                    .degrees(isRevealed ? 180 : 0),
+                    axis: (x: 0, y: 1, z: 0),
+                    perspective: 0.5
+                )
+
+            cardFace(isFront: false)
+                .opacity(isRevealed ? 1 : 0)
+                .rotation3DEffect(
+                    .degrees(isRevealed ? 0 : -180),
+                    axis: (x: 0, y: 1, z: 0),
+                    perspective: 0.5
+                )
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
+                isRevealed.toggle()
+            }
+        }
+    }
+
+    private func cardFace(isFront: Bool) -> some View {
+        VStack {
+            VStack {
+                Text("CONFIDENCIAL")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .padding(.top, 14)
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                Spacer()
+
+                if isFront {
+                    topSecretContent
+                } else {
+                    revealedContent
+                }
+
+                Spacer()
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                Text(isFront ? "TOQUE PARA REVELAR PALAVRA" : "TOQUE PARA ESCONDER")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .padding(.bottom, 14)
+            }
+            .padding(.horizontal)
+            .frame(maxWidth: .infinity)
+            .frame(height: 250)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(.black, lineWidth: 2)
+            )
+        }
+        .padding()
+        .background(.backgroundListItem)
+        .clipShape(RoundedRectangle(cornerRadius: 26))
+    }
+
+    private var topSecretContent: some View {
+        Text("TOP\nSECRET")
+            .font(.sourGummy(.title))
+            .fontWeight(.bold)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.button)
+            .padding(.horizontal, 32)
+            .padding(.vertical, 12)
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(.button, lineWidth: 2.5)
+            )
+            .rotationEffect(.degrees(-6))
+    }
+
+    @ViewBuilder
+    private var revealedContent: some View {
+        switch state {
+        case .word(let word):
+            VStack(spacing: 8) {
+                Text("PALAVRA SECRETA")
+                    .font(.sourGummy(.caption))
+                    .foregroundStyle(.black.opacity(0.8))
+
+                Text(word.uppercased())
+                    .font(.sourGummy(.largeTitle))
+                    .fontWeight(.bold)
+                    .foregroundStyle(.button)
+                    .multilineTextAlignment(.center)
+
+                Rectangle()
+                    .fill(.button)
+                    .frame(width: 48, height: 2)
+            }
+
+        case .impostor(let hint):
+            VStack(spacing: 10) {
+                Text("IMPOSTOR")
+                    .font(.sourGummy(.largeTitle))
+                    .fontWeight(.bold)
+                    .foregroundStyle(.button)
+                Rectangle()
+                    .fill(.button)
+                    .frame(width: 48, height: 2)
+                Text("Dica: \(hint)")
+                    .font(.sourGummy(.subheadline))
+                    .foregroundStyle(.black.opacity(0.8))
+            }
+        }
+    }
+}
+
+#Preview("Palavra Sorteada") {
+    let entry = WordCatalog.randomEntry(for: .general)
+    ZStack {
+        Color("BackgroundColor").ignoresSafeArea()
+        ImpostorCard(state: .word(entry.word))
+            .padding(24)
+    }
+}
+
+#Preview("Impostor") {
+    let entry = WordCatalog.randomEntry(for: .general)
+    ZStack {
+        Color("BackgroundColor").ignoresSafeArea()
+        ImpostorCard(state: .impostor(hint: entry.actualTheme.rawValue))
+            .padding(24)
+    }
+}
