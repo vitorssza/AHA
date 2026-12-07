@@ -1,0 +1,204 @@
+//
+//  ImpostorView.swift
+//  AHA
+//
+//  Created by Vitor Silva Souza on 05/12/26.
+//
+
+import SwiftUI
+
+struct ImpostorView: View {
+    @State var viewModel: ImpostorViewModel
+    var onExitSession: () -> Void = {}
+
+    private var readyCount: Int {
+        viewModel.state?.readyToVoteIDs.count ?? 0
+    }
+
+    private var hasRequestedVote: Bool {
+        viewModel.state?.readyToVoteIDs.contains(viewModel.localPlayerID) ?? false
+    }
+
+    private var allVotesSubmitted: Bool {
+        guard let state = viewModel.state else { return false }
+        return state.votes.count >= viewModel.players.count
+    }
+
+    var body: some View {
+        VStack(spacing: 20) {
+            VStack(spacing: 6) {
+                Text("JOGO DO\nIMPOSTOR")
+                    .font(.sourGummy(.largeTitle))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+
+                Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
+                    .font(.callout)
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+            .padding(.top, 20)
+
+            Spacer()
+
+            ImpostorCard(state: viewModel.cardState)
+                .padding(.horizontal, 24)
+
+            VStack(spacing: 6) {
+                Text("CLIQUE NO CARD PARA\nREVELAR A PALAVRA")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .multilineTextAlignment(.center)
+
+            }
+            .padding(.top, 8)
+
+            Spacer()
+
+            VStack(spacing: 10) {
+                Text("\(readyCount)/\(viewModel.players.count) querem votar")
+                    .font(.sourGummy(.subheadline))
+                    .foregroundStyle(.black)
+
+                CustomButton(
+                    title: hasRequestedVote ? "AGUARDANDO..." : "IR PARA VOTAÇÃO",
+                    backgroundColor: hasRequestedVote ? Color(white: 0.35) : Color(.button),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: true
+                ) {
+                    viewModel.requestVote()
+                }
+                .disabled(hasRequestedVote)
+                .padding(.horizontal, 48)
+            }
+            .padding(.bottom, 24)
+        }
+        .gameBackground()
+        .onAppear {
+            if viewModel.state == nil {
+                viewModel.startGame()
+            }
+        }
+        .fullScreenCover(isPresented: Binding(
+            get: { viewModel.state?.isVotingOpen ?? false },
+            set: { _ in }
+        )) {
+            if allVotesSubmitted {
+                ImpostorResultView(viewModel: viewModel)
+            } else {
+                ImpostorVotingView(
+                    players: viewModel.players,
+                    localPlayerID: viewModel.localPlayerID,
+                    onConfirmVote: { targetID in
+                        viewModel.submitVote(targetID: targetID)
+                    },
+                    onExit: onExitSession
+                )
+            }
+        }
+    }
+}
+
+private struct ImpostorResultView: View {
+    var viewModel: ImpostorViewModel
+
+    private var voteCounts: [UUID: Int] {
+        guard let votes = viewModel.state?.votes else { return [:] }
+        return Dictionary(grouping: votes.values, by: { $0 }).mapValues(\.count)
+    }
+
+    private var isTie: Bool {
+        guard let maxVotes = voteCounts.values.max() else { return false }
+        return voteCounts.values.filter { $0 == maxVotes }.count > 1
+    }
+
+    private var mostVotedPlayer: Player? {
+        guard !isTie,
+              let topID = voteCounts.max(by: { $0.value < $1.value })?.key else {
+            return nil
+        }
+        return viewModel.players.first { $0.id == topID }
+    }
+
+    private var wasImpostorCaught: Bool {
+        guard let mostVoted = mostVotedPlayer,
+              let impostorID = viewModel.state?.impostorPlayerID else { return false }
+        return mostVoted.id == impostorID
+    }
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Spacer()
+
+            Text(wasImpostorCaught ? "IMPOSTOR\nDESCOBERTO!" : "O IMPOSTOR\nESCAPOU!")
+                .font(.sourGummy(.largeTitle))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+
+            if isTie {
+                Text("Empate na votação!")
+                    .font(.sourGummy(.title3))
+                    .foregroundStyle(.white)
+            } else if let mostVoted = mostVotedPlayer {
+                VStack(spacing: 12) {
+                    CardIcon(
+                        iconName: mostVoted.avatarSymbol,
+                        backgroundColor: mostVoted.assignedColor?.color ?? .gray,
+                        size: 95
+                    )
+                    Text("\(mostVoted.name) foi o mais votado")
+                        .font(.sourGummy(.title3))
+                        .foregroundStyle(.white)
+                }
+            }
+
+            if let secretWord = viewModel.state?.secretWord {
+                Text("A palavra era: \(secretWord)")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+
+            Spacer()
+
+            if viewModel.isHost {
+                CustomButton(
+                    title: viewModel.isLastRound ? "Próximo jogo" : "Próxima rodada",
+                    backgroundColor: Color(.button),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: true
+                ) {
+                    viewModel.nextRoundOrFinish()
+                }
+                .padding(.horizontal, 40)
+                .padding(.bottom, 24)
+            } else {
+                Text("Aguarde o Host avançar...")
+                    .font(.sourGummy(.callout))
+                    .foregroundStyle(.white.opacity(0.75))
+                    .padding(.bottom, 24)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Color("BackgroundColor")
+                .noise(opacity: 0.1)
+                .ignoresSafeArea()
+        }
+    }
+}
+
+#Preview {
+    let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .pink)
+    let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .yellow)
+    let p3 = Player(name: "Vitor", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .purple)
+
+    let vm = ImpostorViewModel(
+        players: [p1, p2, p3],
+        localPlayerID: p1.id,
+        isHost: true,
+        totalRounds: 3,
+        theme: .general
+    )
+    ImpostorView(viewModel: vm)
+}

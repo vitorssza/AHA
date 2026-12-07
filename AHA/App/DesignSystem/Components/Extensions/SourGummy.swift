@@ -21,6 +21,21 @@ extension Font {
         case black = "SourGummy-Black"
     }
     
+    enum SourGummyCustomStyle {
+        case display
+    }
+    
+    static func sourGummy(
+        _ style: SourGummyCustomStyle,
+        weight: SourGummyWeight? = nil
+    ) -> Font {
+        switch style {
+        case .display:
+            let resolvedWeight = weight ?? .semiBold
+            return .custom(resolvedWeight.rawValue, size: 38, relativeTo: .largeTitle)
+        }
+    }
+    
     static func sourGummy(
         _ style: Font.TextStyle,
         weight: SourGummyWeight? = nil
@@ -40,11 +55,11 @@ extension Font {
         }
         
         let defaultWeight: SourGummyWeight = switch style {
-        case .largeTitle, .title, .title2, .title3: .bold
-        case .headline: .regular
+        case .largeTitle, .title, .title2: .bold
+        case .headline, .title3: .regular
         default: .regular
         }
-
+        
         let resolvedWeight = weight ?? defaultWeight
         
         return .custom(resolvedWeight.rawValue, size: size, relativeTo: style)

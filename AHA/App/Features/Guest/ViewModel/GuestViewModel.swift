@@ -15,11 +15,21 @@ final class GuestViewModel {
     private(set) var connectionState: PeerConnection.State = .setup
     private(set) var room: Room?
     var errorMessage: String?
+    var onGameEvent: ((Data) -> Void)?
 
     var isInRoom: Bool { room != nil }
+    var localPlayerID: UUID? { pendingPlayer?.id }
+
+    var isSessionActive: Bool {
+        guard let room else { return false }
+        if case .lobby = room.phase { return false }
+        return true
+    }
 
     private let networkService: GuestNetworkService
+    private let stableLocalID = UUID()
     private var pendingPlayer: Player?
+    private var lastTargetRoom: DiscoveredRoom?
 
     init(
         networkService: GuestNetworkService? = nil,
@@ -40,17 +50,41 @@ final class GuestViewModel {
         networkService.stopBrowsing()
     }
 
+    func refreshSearch() {
+        networkService.stopBrowsing()
+        networkService.startBrowsing()
+    }
+
+    func reconnectIfNeeded() {
+        guard let targetRoom = lastTargetRoom,
+              pendingPlayer != nil,
+              connectionState != .ready else { return }
+        networkService.connect(to: targetRoom)
+    }
+
     func joinRoom(_ targetRoom: DiscoveredRoom, playerName: String, icon: ProfileIcon) {
         let trimmedName = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = trimmedName.isEmpty ? "Jogador" : trimmedName
 
+        lastTargetRoom = targetRoom
         pendingPlayer = Player(
+            id: stableLocalID,
             name: finalName,
             avatarSymbol: icon.rawValue,
             isHost: false
         )
 
         networkService.connect(to: targetRoom)
+    }
+
+    func sendGameEvent(_ data: Data) async throws {
+        let senderID = pendingPlayer?.id ?? UUID()
+        let envelope = NetworkEnvelope(
+            senderID: senderID,
+            kind: .gameEvent,
+            payload: data
+        )
+        try await networkService.sendToHost(envelope)
     }
 
     func leaveRoom() {
@@ -71,6 +105,7 @@ final class GuestViewModel {
 
         room = nil
         pendingPlayer = nil
+        lastTargetRoom = nil
     }
 
     private func bindNetworkCallbacks() {
@@ -121,6 +156,8 @@ final class GuestViewModel {
         case .sessionEnded:
             networkService.disconnect()
             self.room = nil
+        case .gameEvent:
+            onGameEvent?(envelope.payload)
         default:
             break
         }

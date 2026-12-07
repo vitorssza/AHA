@@ -6,11 +6,10 @@
 //
 import Foundation
 
-enum AppRouter: Hashable{
-    case home
-    case createRoom
-    case searchRoom
-    case impostorGame
-    case whoamiGame
-    case mimicGame
-}
+    enum AppRouter: Hashable {
+        case home
+        case createRoom
+        case searchRoom
+        case gameSession
+        case playAgain
+    }

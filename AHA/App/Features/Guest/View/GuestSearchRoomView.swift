@@ -10,20 +10,20 @@ import SwiftUI
 
 struct GuestSearchRoomView: View {
     @Environment(CoordinatorPath.self) private var coordinator
-
+    
     let playerName: String
     let selectedIcon: ProfileIcon
-
+    
     @State var viewModel = GuestViewModel()
     var autoStartBrowsing: Bool = true
-
+    
     var body: some View {
         ZStack {
             Color("BackgroundColor")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
-
-
+            
+            
             VStack(spacing: 24) {
                 // Topo: botão voltar + título
                 VStack(alignment: .center, spacing: 16) {
@@ -45,20 +45,34 @@ struct GuestSearchRoomView: View {
                                     .clipShape(Circle())
                             }
                         }
+                        .overlay(alignment: .topTrailing) {
+                            Button {
+                                viewModel.refreshSearch()
+                            } label: {
+                                Image(systemName: "arrow.clockwise")
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .frame(width: 40, height: 40)
+                                    .background(.white.opacity(0.15))
+                                    .clipShape(Circle())
+                            }
+                        }
                 }
                 .padding(.top, 8)
-
+                
                 // Lista de salas encontradas pelo Bonjour
-                if viewModel.discoveredRooms.isEmpty {
-                    Spacer()
-                    ProgressView()
-                        .tint(.white)
-                    Text("Procurando salas próximas...")
-                        .font(.sourGummy(.callout))
-                        .foregroundStyle(.white.opacity(0.7))
-                    Spacer()
-                } else {
-                    ScrollView {
+                ScrollView {
+                    if viewModel.discoveredRooms.isEmpty {
+                        VStack(spacing: 12) {
+                            ProgressView()
+                                .tint(.white)
+                            Text("Procurando salas próximas...")
+                                .font(.sourGummy(.callout))
+                                .foregroundStyle(.white.opacity(0.7))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 120)
+                    } else {
                         VStack(spacing: 12) {
                             ForEach(viewModel.discoveredRooms) { discovered in
                                 ListRoom(
@@ -74,6 +88,9 @@ struct GuestSearchRoomView: View {
                             }
                         }
                     }
+                }
+                .refreshable {
+                    viewModel.refreshSearch()
                 }
             }
             .padding(.horizontal, 20)
@@ -98,6 +115,12 @@ struct GuestSearchRoomView: View {
             GuestLobbyView(viewModel: viewModel)
                 .environment(coordinator)
         }
+        .onChange(of: viewModel.isInRoom) {
+            wasInRoom, isInRoom in
+            if wasInRoom && !isInRoom && autoStartBrowsing {
+                viewModel.startSearching()
+            }
+        }
     }
 }
 
@@ -116,7 +139,7 @@ struct GuestSearchRoomView: View {
             interface: nil
         ))
     ]
-
+    
     let vm = GuestViewModel(discoveredRooms: mockRooms)
     return GuestSearchRoomView(
         playerName: "Juan",

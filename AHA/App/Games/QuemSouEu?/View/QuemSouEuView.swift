@@ -1,0 +1,59 @@
+//
+//  QuemSouEuView.swift
+//  AHA
+//
+//  Created by Vitor Silva Souza on 05/12/26.
+//
+
+import SwiftUI
+
+struct QuemSouEuView: View {
+    @State var viewModel: QuemSouEuViewModel
+
+    var body: some View {
+        VStack(spacing: 16) {
+            VStack(spacing: 6) {
+                Text("QUEM\nSOU EU?")
+                    .font(.sourGummy(.largeTitle))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+
+                Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
+                    .font(.callout)
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+            .padding(.top, 16)
+
+            Spacer()
+
+            WhoAmICard(items: viewModel.cardItems)
+
+            Spacer()
+
+            if viewModel.isHost {
+                CustomButton(
+                    title: viewModel.isLastRound ? "Próximo jogo" : "Próxima rodada",
+                    backgroundColor: Color(.button),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: true
+                ) {
+                    viewModel.nextRoundOrFinish()
+                }
+                .padding(.horizontal, 28)
+                .padding(.bottom, 24)
+            } else {
+                Text("Aguarde o Host avançar...")
+                    .font(.sourGummy(.callout))
+                    .foregroundStyle(.black.opacity(0.75))
+                    .padding(.bottom, 24)
+            }
+        }
+        .gameBackground()
+        .onAppear {
+            if viewModel.state == nil {
+                viewModel.startGame()
+            }
+        }
+    }
+}

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct GameSlotCard: View{
     let num: Int
+    var scheduledGame: GameSchedule? = nil
     let action: () -> Void
     
     var body: some View{
@@ -16,12 +17,14 @@ struct GameSlotCard: View{
             Text("Jogo \(num)")
                 .font(.sourGummy(.callout))
                 .foregroundStyle(Color(.button))
-            Button(action: action){
+            Button(action: action) {
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(.black)
-                    .overlay{
-                        RoundedRectangle(cornerRadius: 16)
-                            .strokeBorder(.white, lineWidth: 2)
+                    .fill(scheduledGame == nil ? .black : .clear)
+                    .overlay {
+                        if scheduledGame == nil {
+                            RoundedRectangle(cornerRadius: 16)
+                                .strokeBorder(.white, lineWidth: 2)
+                        }
                     }
                     .transformEffect(
                         CGAffineTransform(
@@ -30,31 +33,44 @@ struct GameSlotCard: View{
                             c: -0.035,
                             d: 1,
                             tx: 3,
-                            ty: CGFloat((10 - num*3))
+                            ty: CGFloat((10 - num * 3))
                         )
                     )
                     .aspectRatio(0.6, contentMode: .fit)
                     .overlay {
-                        Image(systemName: "plus")
-                            .font(.title2)
-                            .fontWeight(.heavy)
-                            .foregroundStyle(.white)
+                        if let scheduledGame {
+                            Image(slotAssetName(for: scheduledGame.idGame))
+                                .resizable()
+                                .scaledToFit()
+                                .allowsHitTesting(false)
+                        } else {
+                            Image(systemName: "plus")
+                                .font(.title2)
+                                .fontWeight(.heavy)
+                                .foregroundStyle(.white)
+                        }
                     }
+                    .accessibilityLabel(scheduledGame?.title ?? "Adicionar jogo \(num)")
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Adicionar jogo \(num)")
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
+    }
+
+    private func slotAssetName(for gameID: GameID) -> String {
+        switch gameID {
+        case .whoAmI: return "QuemSouEuSlot"
+        case .impostor: return "ImpostorSlot"
+        case .mimic: return "MimicaSlot"
+        }
     }
 }
 
 #Preview {
-
     HStack(spacing: 12) {
-
-        GameSlotCard(num: 1, action: {})
-        GameSlotCard(num: 2, action: {})
-        GameSlotCard(num: 3, action: {})
+        GameSlotCard(num: 1, scheduledGame: GameSchedule(idGame: .whoAmI), action: {})
+        GameSlotCard(num: 2, scheduledGame: GameSchedule(idGame: .mimic), action: {})
+        GameSlotCard(num: 3, scheduledGame: GameSchedule(idGame: .impostor), action: {})
     }
     .padding(32)
     .frame(maxHeight: .infinity)
