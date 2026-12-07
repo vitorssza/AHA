@@ -1,45 +1,70 @@
 //
-//  CarouselTutorial.swift
+//  RulesScreen.swift
 //  AHA
 //
-//  Created by Vitor Silva Souza on 06/12/26.
+//  Created by Joice Cardoso on 02/12/26.
 //
 
 import SwiftUI
 
 struct CarouselTutorial: View {
-    let steps: [TutorialGames]
+    
+    let carousel: [TutorialGames]
+    
+    init(carousel: [TutorialGames]) {
+        self.carousel = carousel
+        
+        UIPageControl.appearance().currentPageIndicatorTintColor = .button
+        UIPageControl.appearance().pageIndicatorTintColor = .lightGray
+    }
     
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            
+        
+        VStack {
             TabView {
-                ForEach(steps) { step in
-                    VStack(spacing: 20) {
-                        Image(step.image)
+                CarouselFirstView()
+                ForEach(carousel) { listas in
+                    VStack (alignment: .leading){
+                        
+                        Text (listas.jogonome)
+                            .font (.custom("Sour Gummy", size: 16))
+                            .fontWeight(.medium)
+                            .foregroundStyle(.button)
+                            .textCase(.uppercase)
+                            .padding(.bottom, 10)
+                        
+                        Text(listas.title)
+                            .font (.custom("Sour Gummy", size: 50))
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
+                            .padding(.bottom, 8)
+                        
+                        Text(listas.description)
+                            .font(.system(size: 20))
+                            .fontWeight(.medium)
+                            .multilineTextAlignment(.leading)
+                            .padding(.bottom)
+                        
+                        Image(listas.image)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxHeight: 240)
-
-                        Text(step.title)
-                            .font(.title2.bold())
-                            .multilineTextAlignment(.center)
-
-                        Text(step.description)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                            .frame (maxWidth: 280)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.bottom)
+                        
+                        Spacer()
                     }
-                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading, 8)
+                    .padding(.horizontal, 24)
                 }
             }
             .tabViewStyle(.page)
+            .ignoresSafeArea()
         }
     }
 }
 
 #Preview {
-    CarouselTutorial(steps: MimicaModel.tutorialSteps)
+    CarouselTutorial(carousel: ImpostorModel.tutorialSteps)
 }

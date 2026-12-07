@@ -24,7 +24,21 @@ struct ImpostorView: View {
         return state.votes.count >= viewModel.players.count
     }
 
+    @State private var showTutorial = true
+    
     var body: some View {
+        
+        if showTutorial {
+            CarouselTutorial (carousel: MimicaModel.tutorialSteps)
+                .onTapGesture {
+                    withAnimation {
+                        showTutorial = false
+                    }
+                }
+         
+        } else {
+
+        
         VStack(spacing: 20) {
             VStack(spacing: 6) {
                 Text("JOGO DO\nIMPOSTOR")
@@ -73,6 +87,7 @@ struct ImpostorView: View {
             }
             .padding(.bottom, 24)
         }
+            
         .gameBackground()
         .onAppear {
             if viewModel.state == nil {
@@ -95,6 +110,7 @@ struct ImpostorView: View {
                     onExit: onExitSession
                 )
             }
+        }
         }
     }
 }

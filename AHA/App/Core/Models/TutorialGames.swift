@@ -9,7 +9,8 @@ import Foundation
 
 struct TutorialGames: Identifiable {
     let id = UUID()
-    let image: String
+    let jogonome: String
     let title: String
     let description: String
+    let image: String
 }
