@@ -15,12 +15,11 @@ struct QuemSouEuView: View {
     var body: some View {
         
         if showTutorial {
-            CarouselTutorial (carousel: QuemSouModel.tutorialSteps)
-                .onTapGesture {
-                    withAnimation {
-                        showTutorial = false
-                    }
+            CarouselTutorial(carousel: QuemSouModel.tutorialSteps) {
+                withAnimation {
+                    showTutorial = false
                 }
+            }
         } else {
             VStack(spacing: 16) {
                 VStack(spacing: 6) {
