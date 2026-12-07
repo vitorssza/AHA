@@ -12,9 +12,17 @@ public struct DiscoveredRoom: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
     public let endpoint: NWEndpoint
+    public let hostIconRaw: String?
+    public let hostColorRaw: String?
     
-    public init(endpoint: NWEndpoint) {
+    public init(
+        endpoint: NWEndpoint,
+        hostIconRaw: String? = nil,
+        hostColorRaw: String? = nil
+    ) {
         self.endpoint = endpoint
+        self.hostIconRaw = hostIconRaw
+        self.hostColorRaw = hostColorRaw
         if case .service(let serviceName, _, _, _) = endpoint {
             self.name = serviceName
         } else {
@@ -123,7 +131,19 @@ public final class GuestNetworkService {
     
     private func handleBrowseResults(_ results: Set<NWBrowser.Result>) {
         discoveredRooms = results
-            .map { DiscoveredRoom(endpoint: $0.endpoint) }
+            .map { result in
+                var iconRaw: String?
+                var colorRaw: String?
+                if case .bonjour(let txt) = result.metadata {
+                    iconRaw = txt["icon"]
+                    colorRaw = txt["color"]
+                }
+                return DiscoveredRoom(
+                    endpoint: result.endpoint,
+                    hostIconRaw: iconRaw,
+                    hostColorRaw: colorRaw
+                )
+            }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         onRoomsUpdated?(discoveredRooms)
     }

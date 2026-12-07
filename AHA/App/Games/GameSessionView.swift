@@ -9,6 +9,8 @@
 import SwiftUI
 
 struct GameSessionView: View {
+    @State private var showExitConfirmation: Bool = false
+
     let room: Room
     let localPlayerID: UUID
     let isHost: Bool
@@ -85,6 +87,27 @@ struct GameSessionView: View {
                 }
             }
             .id(schedule.id)
+            .overlay(alignment: .topLeading) {
+                Button {
+                    showExitConfirmation = true
+                } label: {
+                    Text("Sair")
+                        .font(.sourGummy(.callout))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .background(Color(.button))
+                        .clipShape(Capsule())
+                }
+                .padding(.leading, 20)
+                .padding(.top, 8)
+            }
+            .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
+                Button("Cancelar", role: .cancel) {}
+                Button("Sair", role: .destructive) {
+                    onExitSession()
+                }
+            }
 
         case .playing, .finished:
             PlayAgainView(

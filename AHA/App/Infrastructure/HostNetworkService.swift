@@ -41,13 +41,23 @@ public final class HostNetworkService {
     
     public init() {}
     
-    public func startHosting(roomName: String) throws {
+    public func startHosting(
+        roomName: String,
+        hostIconRaw: String? = nil,
+        hostColorRaw: String? = nil
+    ) throws {
         stopHosting()
         let newListener = try NWListener(using: NetworkConfiguration.makeParameters())
+
+        var txtRecord = NWTXTRecord()
+        if let hostIconRaw { txtRecord["icon"] = hostIconRaw }
+        if let hostColorRaw { txtRecord["color"] = hostColorRaw }
+
         newListener.service = NWListener.Service(
             name: roomName,
             type: NetworkConfiguration.bonjourServiceType,
-            domain: NetworkConfiguration.bonjourDomain
+            domain: NetworkConfiguration.bonjourDomain,
+            txtRecord: txtRecord
         )
         newListener.stateUpdateHandler = { [weak self] state in
             Task { @MainActor [weak self] in

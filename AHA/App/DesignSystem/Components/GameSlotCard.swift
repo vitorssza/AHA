@@ -42,6 +42,8 @@ struct GameSlotCard: View{
                             Image(slotAssetName(for: scheduledGame.idGame))
                                 .resizable()
                                 .scaledToFit()
+                                .scaleEffect(1.20)
+                                .offset(y: CGFloat(10 - num * 3))
                                 .allowsHitTesting(false)
                         } else {
                             Image(systemName: "plus")
@@ -50,6 +52,7 @@ struct GameSlotCard: View{
                                 .foregroundStyle(.white)
                         }
                     }
+                    .contentShape(Rectangle())
                     .accessibilityLabel(scheduledGame?.title ?? "Adicionar jogo \(num)")
             }
             .buttonStyle(.plain)

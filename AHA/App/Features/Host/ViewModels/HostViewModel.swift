@@ -54,7 +54,7 @@ final class HostViewModel {
             name: finalName,
             avatarSymbol: hostIcon.rawValue,
             isHost: true,
-            assignedColor: RoomColor.allCases.first
+            assignedColor: RoomColor.allCases.randomElement()
         )
         
         self.hostPlayer = host
@@ -67,8 +67,7 @@ final class HostViewModel {
         self.networkService = networkService ?? HostNetworkService()
         bindNetworkCallbacks()
     }
-    
-    //manda o estado completo da sala. E o guest abre a GuestLobbyView
+
     private func broadcastRoom() async {
         guard let envelope = try? NetworkEnvelope.make(
             senderID: hostPlayer.id,
@@ -81,7 +80,6 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
-    //remove um guest se ele sair ou perder a conexao. E atualiza os outros guests
     private func removePlayer(forPeerID peerID: UUID) {
         guard let playerID = peerToPlayerID.removeValue(forKey: peerID) else {
             return
@@ -91,7 +89,6 @@ final class HostViewModel {
             await broadcastRoom() }
     }
     
-    //responsavel pelo envio das entradas e saidas dos guests
     private func handleEnvelope(from peerID: UUID, envelope: NetworkEnvelope) {
         switch envelope.kind {
             
@@ -112,7 +109,6 @@ final class HostViewModel {
         }
     }
     
-    //conecta a HostNetworkService aos métodos dessa ViewModel
     private func bindNetworkCallbacks() {
         networkService.onHostingStateChanged = { [weak self] hosting in
             self?.isHosting = hosting
@@ -131,19 +127,21 @@ final class HostViewModel {
         }
     }
     
-    //inicia o anuncio Bonjour da Info.plist para os guest conseguir encontrar a sala
     func startRoom() {
         guard !isHosting else {
             return
         }
         do {
-            try networkService.startHosting(roomName: hostPlayer.name)
+            try networkService.startHosting(
+                roomName: hostPlayer.name,
+                hostIconRaw: hostPlayer.avatarSymbol,
+                hostColorRaw: hostPlayer.assignedColor?.rawValue
+            )
         } catch {
             errorMessage = "Não foi possível criar a sala: \(error.localizedDescription)"
         }
     }
     
-    //avisa aos guest que a sala fechou e encerra o NWListener
     func closeRoom() {
         let service =  networkService
         let hostID = hostPlayer.id
@@ -161,7 +159,6 @@ final class HostViewModel {
         }
     }
     
-    //salva o jogo escolhido e sincroniza a room com os convidados
     func setGame(_ game: GameSchedule, at slotIndex: Int) {
         if room.schedule.indices.contains(slotIndex) {
             room.schedule[slotIndex] = game
@@ -169,6 +166,14 @@ final class HostViewModel {
             room.schedule.append(game)
         }
         
+        Task {
+            await broadcastRoom()
+        }
+    }
+
+    func removeGame(at slotIndex: Int) {
+        guard room.schedule.indices.contains(slotIndex) else { return }
+        room.schedule.remove(at: slotIndex)
         Task {
             await broadcastRoom()
         }
@@ -211,7 +216,6 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
-    //processa a entrada de um guest, respeita o limite da sala e sincroniza os aparelhos conectados
     private func registerGuest(incomingPlayer: inout Player, peerID: UUID) {
         if let existingIndex = room.players.firstIndex(where: { $0.id == incomingPlayer.id }) {
             peerToPlayerID[peerID] = incomingPlayer.id
@@ -231,14 +235,14 @@ final class HostViewModel {
             return
         }
         
-        //atribui uma cor aleatoria
         guard room.players.count < maxPlayers else {
             networkService.disconnectPeer(peerID)
             return
         }
         
         let usedColors = Set(room.players.compactMap(\.assignedColor))
-        let availableColor = RoomColor.allCases.first { !usedColors.contains($0) } ?? .pink
+        let availableColors = RoomColor.allCases.filter { !usedColors.contains($0) }
+        let availableColor = availableColors.randomElement() ?? .pink
         
         incomingPlayer.isHost = false
         incomingPlayer.assignedColor = availableColor
