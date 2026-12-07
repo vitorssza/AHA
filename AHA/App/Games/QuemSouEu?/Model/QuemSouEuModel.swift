@@ -24,19 +24,19 @@ public struct QuemSouEuModel: Codable, Equatable, Sendable {
 enum QuemSouModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(
-            jogonome: "QUEM SOU EU?",
+            jogonome: "JOGO DO QUEM SOU EU?",
             title: "Descubra sua identidade",
             description: "Os outros jogadores recebem quem você é, mas você não.",
             image: "quemsou"),
         
         TutorialGames(
-            jogonome: "QUEM SOU EU?",
+            jogonome: "JOGO DO QUEM SOU EU?",
             title: "Faça perguntas",
             description: "Na sua vez, faça uma pergunta que te ajude identificar quem você é.",
             image:"adivinha"),
         
         TutorialGames(
-            jogonome: "QUEM SOU EU?",
+            jogonome: "JOGO DO QUEM SOU EU?",
             title: "Arrisque seu palpite",
             description: "Quando achar que descobriu sua identidade, dê seu palpite! Se acertar, você vence a rodada.",
             image:"dialogo"),

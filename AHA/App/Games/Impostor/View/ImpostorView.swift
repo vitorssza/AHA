@@ -29,13 +29,11 @@ struct ImpostorView: View {
     var body: some View {
         
         if showTutorial {
-            CarouselTutorial (carousel: MimicaModel.tutorialSteps)
-                .onTapGesture {
-                    withAnimation {
-                        showTutorial = false
-                    }
+            CarouselTutorial(carousel: ImpostorModel.tutorialSteps) {
+                withAnimation {
+                    showTutorial = false
                 }
-         
+            }
         } else {
 
         
