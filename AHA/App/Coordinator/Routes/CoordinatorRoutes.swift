@@ -10,4 +10,7 @@ enum AppRouter: Hashable{
     case home
     case createRoom
     case searchRoom
+    case impostorGame
+    case whoamiGame
+    case mimicGame
 }
