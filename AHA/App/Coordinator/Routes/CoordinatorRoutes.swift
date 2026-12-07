@@ -16,4 +16,5 @@ import Foundation
         case mimicGame
         case gameSession
         case playAgain
+        case catalogGame(GameInfo)
     }

@@ -73,9 +73,6 @@ struct HomeView: View {
                 switch route {
                 case .home:
                     HomeView()
-                    
-                case .catalog:
-                    CatalogView()
 
                 case .createRoom:
                     HostRoomSettingView(
@@ -88,6 +85,12 @@ struct HomeView: View {
                         playerName: username,
                         selectedIcon: selectedIcon
                     )
+                    
+                case .catalog:
+                    CatalogView()
+
+                case .catalogGame(let game):
+                    CatalogGameView(game: game)
                     
                 case .whoamiGame:
                     EmptyView()

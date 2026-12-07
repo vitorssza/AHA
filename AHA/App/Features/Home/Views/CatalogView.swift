@@ -36,31 +36,21 @@ struct CatalogView: View {
                         }.buttonStyle(.plain)
                     }
                 
-                VStack(spacing: 30){
-                    GameCard(action: {
-                        coordinator.push(.impostorGame)
-                    },
-                             gameType: "Jogo de Blefe",
-                             gameName: "Impostor",
-                             gameDescription: "Confie nas pistas. \nDeconfie dos outros.",
-                             gameCardImg: "ImpostorCard",
-                             backgroundColor: Color(.cardPink))
-                    GameCard(action: {
-                        coordinator.push(.whoamiGame)
-                    },
-                             gameType: "Jogo de advinha",
-                             gameName: "Quem sou eu?",
-                             gameDescription: "Descubra quem é você.",
-                             gameCardImg: "WhoAmICard",
-                             backgroundColor: Color(.cardPurple))
-                    GameCard(action: {
-                        coordinator.push(.mimicGame)
-                    },
-                             gameType: "Jogo de Advinha",
-                             gameName: "Mimica",
-                             gameDescription: "Descubra quem são as pessoas.",
-                             gameCardImg: "MimicCard",
-                             backgroundColor: Color(.cardBlue))
+                VStack(spacing: 30) {
+
+                    ForEach(GameData.allGames, id: \.self) { game in
+
+                        GameCard(
+                            action: {
+                                coordinator.push(.catalogGame(game))
+                            },
+                            gameType: game.gameType,
+                            gameName: game.gameName,
+                            gameDescription: game.gameDescription,
+                            gameCardImg: game.gameCardImg,
+                            backgroundColor: game.backgroundColor
+                        )
+                    }
                 }
                 
                 Spacer()
