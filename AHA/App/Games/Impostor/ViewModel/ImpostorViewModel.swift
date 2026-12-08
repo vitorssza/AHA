@@ -124,7 +124,7 @@ final class ImpostorViewModel {
     private func applyRequestVote(playerID: UUID) {
         guard var current = state else { return }
         current.readyToVoteIDs.insert(playerID)
-        if current.readyToVoteIDs.count > players.count / 2 {
+        if current.readyToVoteIDs.count >= players.count {
             current.isVotingOpen = true
         }
         self.state = current

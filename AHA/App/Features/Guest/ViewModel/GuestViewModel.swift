@@ -15,7 +15,14 @@ final class GuestViewModel {
     private(set) var connectionState: PeerConnection.State = .setup
     private(set) var room: Room?
     var errorMessage: String?
-    var onGameEvent: ((Data) -> Void)?
+    var onGameEvent: ((Data) -> Void)? {
+        didSet {
+            guard let onGameEvent, !pendingGameEvents.isEmpty else { return }
+            let events = pendingGameEvents
+            pendingGameEvents.removeAll()
+            events.forEach { onGameEvent($0) }
+        }
+    }
 
     var isInRoom: Bool { room != nil }
     var localPlayerID: UUID? { pendingPlayer?.id }
@@ -30,6 +37,7 @@ final class GuestViewModel {
     private let stableLocalID = UUID()
     private var pendingPlayer: Player?
     private var lastTargetRoom: DiscoveredRoom?
+    private var pendingGameEvents: [Data] = []
 
     init(
         networkService: GuestNetworkService? = nil,
@@ -106,6 +114,7 @@ final class GuestViewModel {
         room = nil
         pendingPlayer = nil
         lastTargetRoom = nil
+        pendingGameEvents.removeAll()
     }
 
     private func bindNetworkCallbacks() {
@@ -157,7 +166,11 @@ final class GuestViewModel {
             networkService.disconnect()
             self.room = nil
         case .gameEvent:
-            onGameEvent?(envelope.payload)
+            if let onGameEvent {
+                onGameEvent(envelope.payload)
+            } else {
+                pendingGameEvents.append(envelope.payload)
+            }
         default:
             break
         }

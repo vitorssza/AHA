@@ -61,6 +61,15 @@ final class MimicaViewModel {
         startNewRound(round: 1)
     }
 
+    func requestStateWhileNil() async {
+        guard !isHost else { return }
+        for _ in 0..<10 {
+            guard state == nil, !Task.isCancelled else { return }
+            sendAction(.requestState)
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
     func finishCurrentRound() {
         if isHost {
             nextRoundOrFinish()
@@ -86,6 +95,10 @@ final class MimicaViewModel {
         case .finishRound(let senderID):
             if isHost, senderID == state?.mimicPlayerID {
                 nextRoundOrFinish()
+            }
+        case .requestState:
+            if isHost, let state {
+                sendAction(.syncState(state))
             }
         }
     }

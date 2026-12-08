@@ -52,7 +52,7 @@ public final class GuestNetworkService {
     
     public func startBrowsing() {
         stopBrowsing()
-        let descriptor = NWBrowser.Descriptor.bonjour(
+        let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(
             type: NetworkConfiguration.bonjourServiceType,
             domain: NetworkConfiguration.bonjourDomain)
         

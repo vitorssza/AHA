@@ -10,6 +10,8 @@ import SwiftUI
 
 struct GameSessionView: View {
     @State private var showExitConfirmation: Bool = false
+    @State private var showRules: Bool = false
+    @State private var isShowingTutorial: Bool = true
     
     let room: Room
     let localPlayerID: UUID
@@ -67,7 +69,8 @@ struct GameSessionView: View {
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
                         onNextGame: onNextGame,
-                        onExitSession: onExitSession
+                        onExitSession: onExitSession,
+                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
                     )
                     
                 case .whoAmI:
@@ -79,7 +82,8 @@ struct GameSessionView: View {
                         theme: theme,
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
-                        onNextGame: onNextGame
+                        onNextGame: onNextGame,
+                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
                     )
                     
                 case .mimic:
@@ -91,25 +95,54 @@ struct GameSessionView: View {
                         theme: theme,
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
-                        onNextGame: onNextGame
+                        onNextGame: onNextGame,
+                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
                     )
                 }
             }
             .id(schedule.id)
+            .onChange(of: schedule.id) { _, _ in
+                isShowingTutorial = true
+            }
             .overlay(alignment: .topLeading) {
-                Button {
-                    showExitConfirmation = true
-                } label: {
-                    Text("Sair")
-                        .font(.sourGummy(.callout))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 8)
-                        .background(Color(.button))
-                        .clipShape(Capsule())
+                if !isShowingTutorial {
+                    Button {
+                        showExitConfirmation = true
+                    } label: {
+                        Text("Sair")
+                            .font(.sourGummy(.callout))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(Color(.button))
+                            .clipShape(Capsule())
+                    }
+                    .padding(.leading, 20)
+                    .padding(.top, 8)
                 }
-                .padding(.leading, 20)
-                .padding(.top, 8)
+            }
+            .overlay(alignment: .topTrailing) {
+                if !isShowingTutorial {
+                    Button {
+                        showRules = true
+                    } label: {
+                        Image(systemName: "questionmark")
+                            .font(.sourGummy(.callout))
+                            .fontWeight(.bold)
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(Color(.button))
+                            .clipShape(Circle())
+                    }
+                    .accessibilityLabel("Regras")
+                    .padding(.trailing, 20)
+                    .padding(.top, 8)
+                }
+            }
+            .fullScreenCover(isPresented: $showRules) {
+                CarouselTutorial(carousel: tutorialSteps(for: schedule.idGame)) {
+                    showRules = false
+                }
             }
             .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
                 Button("Cancelar", role: .cancel) {}
@@ -126,12 +159,24 @@ struct GameSessionView: View {
             )
         }
     }
+
+    private func tutorialSteps(for gameID: GameID) -> [TutorialGames] {
+        switch gameID {
+        case .impostor:
+            return ImpostorModel.tutorialSteps
+        case .whoAmI:
+            return QuemSouModel.tutorialSteps
+        case .mimic:
+            return MimicaModel.tutorialSteps
+        }
+    }
 }
 
 private struct ImpostorGameContainer: View {
     @State private var viewModel: ImpostorViewModel
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
     let onExitSession: () -> Void
+    let onTutorialVisibilityChanged: (Bool) -> Void
     
     init(
         players: [Player],
@@ -142,7 +187,8 @@ private struct ImpostorGameContainer: View {
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
         onNextGame: @escaping () -> Void,
-        onExitSession: @escaping () -> Void
+        onExitSession: @escaping () -> Void,
+        onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
         _viewModel = State(
             initialValue: ImpostorViewModel(
@@ -157,21 +203,27 @@ private struct ImpostorGameContainer: View {
         )
         self.onRegisterEventHandler = onRegisterEventHandler
         self.onExitSession = onExitSession
+        self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
     
     var body: some View {
-        ImpostorView(viewModel: viewModel, onExitSession: onExitSession)
-            .onAppear {
-                onRegisterEventHandler { data in
-                    viewModel.handleReceivedEvent(data)
-                }
+        ImpostorView(
+            viewModel: viewModel,
+            onExitSession: onExitSession,
+            onTutorialVisibilityChanged: onTutorialVisibilityChanged
+        )
+        .onAppear {
+            onRegisterEventHandler { data in
+                viewModel.handleReceivedEvent(data)
             }
+        }
     }
 }
 
 private struct QuemSouEuGameContainer: View {
     @State private var viewModel: QuemSouEuViewModel
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onTutorialVisibilityChanged: (Bool) -> Void
     
     init(
         players: [Player],
@@ -181,7 +233,8 @@ private struct QuemSouEuGameContainer: View {
         theme: WordTheme,
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
-        onNextGame: @escaping () -> Void
+        onNextGame: @escaping () -> Void,
+        onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
         _viewModel = State(
             initialValue: QuemSouEuViewModel(
@@ -195,21 +248,26 @@ private struct QuemSouEuGameContainer: View {
             )
         )
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
     
     var body: some View {
-        QuemSouEuView(viewModel: viewModel)
-            .onAppear {
-                onRegisterEventHandler { data in
-                    viewModel.handleReceivedEvent(data)
-                }
+        QuemSouEuView(
+            viewModel: viewModel,
+            onTutorialVisibilityChanged: onTutorialVisibilityChanged
+        )
+        .onAppear {
+            onRegisterEventHandler { data in
+                viewModel.handleReceivedEvent(data)
             }
+        }
     }
 }
 
 private struct MimicaGameContainer: View {
     @State private var viewModel: MimicaViewModel
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onTutorialVisibilityChanged: (Bool) -> Void
     
     init(
         players: [Player],
@@ -219,7 +277,8 @@ private struct MimicaGameContainer: View {
         theme: WordTheme,
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
-        onNextGame: @escaping () -> Void
+        onNextGame: @escaping () -> Void,
+        onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
         _viewModel = State(
             initialValue: MimicaViewModel(
@@ -233,14 +292,18 @@ private struct MimicaGameContainer: View {
             )
         )
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
     
     var body: some View {
-        MimicaView(viewModel: viewModel)
-            .onAppear {
-                onRegisterEventHandler { data in
-                    viewModel.handleReceivedEvent(data)
-                }
+        MimicaView(
+            viewModel: viewModel,
+            onTutorialVisibilityChanged: onTutorialVisibilityChanged
+        )
+        .onAppear {
+            onRegisterEventHandler { data in
+                viewModel.handleReceivedEvent(data)
             }
+        }
     }
 }

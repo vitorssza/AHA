@@ -18,6 +18,7 @@ public struct MimicaGameState: Codable, Equatable, Sendable {
 public enum MimicaNetworkAction: Codable, Sendable {
     case syncState(MimicaGameState)
     case finishRound(senderID: UUID)
+    case requestState
 }
 
 enum MimicaModel {

@@ -11,12 +11,31 @@ import SwiftUI
 struct ImpostorVotingView: View {
     let players: [Player]
     let localPlayerID: UUID
+    let votesCount: Int
     let onConfirmVote: (UUID) -> Void
     let onExit: () -> Void
+
+    private var remainingVotes: Int {
+        max(0, players.count - votesCount)
+    }
+
+    private var remainingVotesText: String {
+        switch remainingVotes {
+        case 0: return "Todos votaram!"
+        case 1: return "Falta 1 pessoa votar"
+        default: return "Faltam \(remainingVotes) pessoas votarem"
+        }
+    }
 
     @State private var selectedPlayerID: UUID?
     @State private var hasConfirmed: Bool = false
     @State private var showExitConfirmation: Bool = false
+    @State private var showVoteConfirmation: Bool = false
+    @State private var showRules: Bool = false
+
+    private var selectedPlayer: Player? {
+        players.first { $0.id == selectedPlayerID }
+    }
 
     private let columns = [
         GridItem(.flexible(), spacing: 14),
@@ -43,6 +62,18 @@ struct ImpostorVotingView: View {
                             .clipShape(Capsule())
                     }
                     Spacer()
+                    Button {
+                        showRules = true
+                    } label: {
+                        Image(systemName: "questionmark")
+                            .font(.sourGummy(.callout))
+                            .fontWeight(.bold)
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(Color(.button))
+                            .clipShape(Circle())
+                    }
+                    .accessibilityLabel("Regras")
                 }
                 .padding(.top, 8)
 
@@ -102,7 +133,7 @@ struct ImpostorVotingView: View {
                 }
 
                 VStack(spacing: 12) {
-                    Text("\(players.count) jogadores")
+                    Text(remainingVotesText)
                         .font(.sourGummy(.callout))
                         .foregroundStyle(.white)
 
@@ -113,9 +144,8 @@ struct ImpostorVotingView: View {
                         fontStyle: .title3,
                         isFullWidth: true
                     ) {
-                        guard let targetID = selectedPlayerID, !hasConfirmed else { return }
-                        hasConfirmed = true
-                        onConfirmVote(targetID)
+                        guard selectedPlayerID != nil, !hasConfirmed else { return }
+                        showVoteConfirmation = true
                     }
                     .disabled(selectedPlayerID == nil || hasConfirmed)
                     .padding(.horizontal, 36)
@@ -128,6 +158,24 @@ struct ImpostorVotingView: View {
             Button("Cancelar", role: .cancel) {}
             Button("Sair", role: .destructive) {
                 onExit()
+            }
+        }
+        .alert(
+            "Confirmar voto em \(selectedPlayer?.name ?? "este jogador")?",
+            isPresented: $showVoteConfirmation
+        ) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Confirmar") {
+                guard let targetID = selectedPlayerID, !hasConfirmed else { return }
+                hasConfirmed = true
+                onConfirmVote(targetID)
+            }
+        } message: {
+            Text("Você não poderá alterar seu voto depois de confirmar.")
+        }
+        .fullScreenCover(isPresented: $showRules) {
+            CarouselTutorial(carousel: ImpostorModel.tutorialSteps) {
+                showRules = false
             }
         }
     }

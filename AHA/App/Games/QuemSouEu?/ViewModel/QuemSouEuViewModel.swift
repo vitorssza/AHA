@@ -40,7 +40,7 @@ final class QuemSouEuViewModel {
                 backgroundColor: player.assignedColor?.color ?? .gray,
                 word: state.assignments[player.id] ?? "...",
                 isWordHidden: isMe && !revealOwnWord,
-                isHighlighted: isActive
+                isHighlighted: isMe
             )
         }
     }
