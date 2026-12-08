@@ -38,7 +38,7 @@ enum QuemSouModel {
         TutorialGames(
             jogonome: "JOGO DO QUEM SOU EU?",
             title: "Arrisque seu palpite",
-            description: "Quando achar que descobriu sua identidade, dê seu palpite! Se acertar, você vence a rodada.",
+            description: "Quando achar que descobriu sua identidade, dê seu palpite! Se acertar, você\nvence a rodada.",
             image:"dialogo"),
     ]
 }
