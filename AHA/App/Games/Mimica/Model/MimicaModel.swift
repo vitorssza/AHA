@@ -26,19 +26,19 @@ enum MimicaModel {
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
             title: "Descubra sua palavra",
-            description: "Veja a sua palavra. Não deixe os outros jogadores descubram antes da hora!",
+            description: "Veja a sua palavra. Não deixe os outros jogadores descubram\nantes da hora!",
             image: "codigo"),
         
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
             title: "Faça a mímica",
-            description: "Use gestos para dar pistas. Atenção: falar, escrever ou apontar objetos está proibido!",
+            description: "Use gestos para dar pistas. Atenção: falar, escrever ou apontar objetos\nestá proibido!",
             image:"mimica"),
         
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
-            title: "Adivinhe e pontue",
-            description: "Outros jogadores tentam descobrir antes que o tempo acabe. Se acertar ganha.",
+            title: "Adivinhe e descubra",
+            description: "Outros jogadores tentam descobrir, quem acertar ganha.",
             image:"dialogo"),
     ]
 }

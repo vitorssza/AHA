@@ -42,6 +42,7 @@ struct GuestLobbyView: View {
                             .font(.sourGummy(.title))
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.center)
+                            .padding(.top, 52)
 
                         Text("\(players.count) jogadores")
                             .font(.sourGummy(.subheadline))
