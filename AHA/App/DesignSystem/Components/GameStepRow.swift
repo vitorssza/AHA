@@ -12,16 +12,16 @@ struct GameStepRow: View {
     let number: Int
     let title: String
     let description: String
-    let image: String
+    let icon: String
     let backgroundColor: Color
 
     var body: some View {
 
         HStack(alignment: .top, spacing: 14) {
 
-            Image(image)
-                .resizable()
-                .scaledToFit()
+            Image(systemName: icon)
+                .font(.system(size: 30, weight: .medium))
+                .foregroundStyle(.white)
                 .frame(width: 72, height: 72)
                 .background(backgroundColor)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -47,7 +47,7 @@ struct GameStepRow: View {
         number: 1,
         title: "Veja a sua palavra",
         description: "Todos recebem a mesma palavra.",
-        image: "ImpostorStep1",
+        icon: "envelope",
         backgroundColor: .pink
     )
     .padding()

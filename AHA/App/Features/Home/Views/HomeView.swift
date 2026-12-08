@@ -59,14 +59,22 @@ struct HomeView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {coordinator.push(.catalog)}
-                    ){
+                    Button {
+                        coordinator.push(.catalog)
+                    } label: {
                         Image(systemName: "gamecontroller.fill")
+                            .font(.body)
                             .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(Color.button)
+                            .clipShape(Circle())
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.pink)
+                    .buttonStyle(.plain)
+//                    .buttonStyle(.borderedProminent)
+//                    .buttonBorderShape(.circle)
+//                    .tint(.pink)
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
             
             .navigationDestination(for: AppRouter.self) { route in

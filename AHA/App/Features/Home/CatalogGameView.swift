@@ -49,13 +49,13 @@ struct CatalogGameView: View {
                     
                     VStack(spacing: 18){
                         ForEach(game.steps.indices, id: \.self) { index in
-                            
+
                             GameStepRow(
                                 number: index + 1,
                                 title: game.steps[index].title,
                                 description: game.steps[index].description,
-                                image: game.steps[index].image,
-                                backgroundColor: Color(game.backgroundColor)
+                                icon: game.steps[index].icon,
+                                backgroundColor: game.backgroundColor
                             )
                         }
                         GameTipCard(
@@ -82,7 +82,6 @@ struct CatalogGameView: View {
                 } label: {
                     Image(systemName: "chevron.left")
                         .foregroundStyle(.white)
-                        .padding()
                         
                 }
                 .buttonStyle(.plain)
