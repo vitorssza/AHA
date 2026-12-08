@@ -18,24 +18,7 @@ struct CatalogView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 60){
-                Text("Catálogo")
-                    .font(.sourGummy(.title3))
-                    .padding(.top, 15)
-                    .fontWeight(.bold)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .overlay(alignment: .topLeading){
-                        Button(action: { coordinator.pop() }) {
-                            Image(systemName: "chevron.left")
-                                .padding()
-                                .font(.sourGummy(.title2))
-                                .foregroundStyle(.white)
-                                .fontWeight(.medium)
-                                .background(.white.opacity(0.15))
-                                .clipShape(Circle())
-                        }.buttonStyle(.plain)
-                    }
-                
+
                 VStack(spacing: 30) {
 
                     ForEach(GameData.allGames, id: \.self) { game in
@@ -51,17 +34,34 @@ struct CatalogView: View {
                             backgroundColor: game.backgroundColor
                         )
                     }
-                }
+                }.padding(.top)
                 
                 Spacer()
             }
             .padding(.horizontal)
         }
         .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("Catálogo")
+                    .font(.sourGummy(.title2))
+                    .fontWeight(.bold)
+                    .foregroundStyle(.white)
+            }
+
+            ToolbarItem(placement: .topBarLeading) {
+                Button(action: { coordinator.pop() }) {
+                    Image(systemName: "chevron.left")
+                        .foregroundStyle(.white)
+                }.buttonStyle(.plain)
+            }
+        }
     }
 }
 
 #Preview {
-    CatalogView()
-        .environment(CoordinatorPath())
+    NavigationStack{
+        CatalogView()
+    }
+    .environment(CoordinatorPath())
 }

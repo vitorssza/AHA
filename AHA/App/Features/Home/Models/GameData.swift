@@ -30,19 +30,19 @@ struct GameData {
             GameStep(
                 title: "Veja a sua palavra",
                 description: "Todos recebem a mesma palavra, menos o impostor, que não sabe qual é.",
-                image: "ImpostorStep1"
+                icon: "envelope"
             ),
 
             GameStep(
                 title: "Dê pistas sem se entregar",
                 description: "Na sua vez, faça uma pergunta que te ajude a identificar o impostor entre o grupo.",
-                image: "ImpostorStep2"
+                icon: "questionmark.message"
             ),
 
             GameStep(
                 title: "Conversem e votem",
                 description: "Debatam as suspeitas e votem em quem parece ser o impostor.",
-                image: "ImpostorStep3"
+                icon: "bubble.left.and.text.bubble.right"
             )
         ],
 
@@ -69,19 +69,19 @@ struct GameData {
             GameStep(
                 title: "Descubra sua identidade",
                 description: "Os outros jogadores recebem quem você é, mas você não.",
-                image: "WhoAmIStep1"
+                icon: "envelope"
             ),
 
             GameStep(
                 title: "Faça perguntas",
                 description: "Na sua vez, faça uma pergunta que te ajude identificar quem você é.",
-                image: "WhoAmIStep2"
+                icon: "questionmark.message"
             ),
 
             GameStep(
                 title: "Arrisque seu palpite",
                 description: "Quando achar que descobriu sua identidade, seu palpite! Se acertar, você vence a rodada.",
-                image: "WhoAmIStep3"
+                icon: "bubble.left.and.text.bubble.right"
             )
         ],
 
@@ -108,19 +108,19 @@ struct GameData {
             GameStep(
                 title: "Descubra sua palavra",
                 description: "Veja a sua palavra. Não deixe os outros jogadores descubram antes da hora!",
-                image: "MimicStep1"
+                icon: "envelope"
             ),
 
             GameStep(
                 title: "Faça a mímica",
                 description: "Use gestos para dar pistas. Atenção: falar, escrever ou apontar objetos está proibido!",
-                image: "MimicStep2"
+                icon: "figure.dance"
             ),
 
             GameStep(
                 title: "Adivinhe e pontue",
                 description: "Outros jogadores tentam descobrir antes que o tempo acabe. Se acertar ganha.",
-                image: "MimicStep3"
+                icon: "bubble.left.and.exclamationmark.bubble.right"
             )
         ],
 

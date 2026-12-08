@@ -10,7 +10,7 @@ import SwiftUI
 struct GameStep: Hashable {
     let title: String
     let description: String
-    let image: String
+    let icon: String
 }
 
 struct GameInfo: Hashable {
