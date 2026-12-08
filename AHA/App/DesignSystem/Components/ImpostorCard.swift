@@ -69,7 +69,7 @@ struct ImpostorCard: View {
                     .fill(.black)
                     .frame(height: 2)
 
-                Text(isFront ? "TOQUE PARA REVELAR PALAVRA" : "TOQUE PARA ESCONDER")
+                Text(isFront ? "TOQUE PARA REVELAR A PALAVRA" : "TOQUE PARA ESCONDER")
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
                     .padding(.bottom, 14)
@@ -92,12 +92,12 @@ struct ImpostorCard: View {
             .font(.sourGummy(.title))
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
-            .foregroundStyle(textColor)
+            .foregroundStyle(.black)
             .padding(.horizontal, 32)
             .padding(.vertical, 12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(textColor, lineWidth: 2.5)
+                    .stroke(.black, lineWidth: 2.5)
             )
             .rotationEffect(.degrees(-6))
     }

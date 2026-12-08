@@ -47,6 +47,7 @@ struct ImpostorView: View {
                 .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
                 .fontWeight(.semibold)
                 .foregroundStyle(.white)
+                .padding(.top, 48)
 
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)
@@ -60,10 +61,13 @@ struct ImpostorView: View {
                 .padding(.horizontal, 24)
 
             VStack(spacing: 6) {
-                Text("CLIQUE NO CARD PARA\nREVELAR A PALAVRA")
-                    .font(.sourGummy(.headline))
+                Text("Faça perguntas para\ndescobrir o impostor")
+                    .font(.title3)
+                    .fontWeight(.semibold)
                     .foregroundStyle(.black)
                     .multilineTextAlignment(.center)
+                    .padding(.top, 8)
+
 
             }
             .padding(.top, 8)
@@ -71,8 +75,8 @@ struct ImpostorView: View {
             Spacer()
 
             VStack(spacing: 10) {
-                Text("\(readyCount)/\(viewModel.players.count) querem votar")
-                    .font(.sourGummy(.subheadline))
+                Text("Jogadores prontos para votar: \(readyCount)/\(viewModel.players.count)")
+                    .font(.subheadline)
                     .foregroundStyle(.black)
 
                 CustomButton(
