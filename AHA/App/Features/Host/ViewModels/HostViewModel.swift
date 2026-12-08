@@ -186,6 +186,15 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
+    
+    private func nextDefaultGuestName() -> String {
+        let existingNames = Set(room.players.map(\.name))
+        var number = 1
+        while existingNames.contains("Jogador \(number)") {
+            number += 1
+        }
+        return "Jogador \(number)"
+    }
 
     func advanceToNextGame() {
         guard case .playing(let currentIndex) = room.phase else { return }
@@ -217,19 +226,25 @@ final class HostViewModel {
     }
     
     private func registerGuest(incomingPlayer: inout Player, peerID: UUID) {
+        let trimmedName = incomingPlayer.name.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        // CAMINHO 1: Já estava na sala (mesmo player.id) -> mantém o nome antigo se veio vazio
         if let existingIndex = room.players.firstIndex(where: { $0.id == incomingPlayer.id }) {
             peerToPlayerID[peerID] = incomingPlayer.id
             incomingPlayer.isHost = false
             incomingPlayer.assignedColor = room.players[existingIndex].assignedColor
+            incomingPlayer.name = trimmedName.isEmpty ? room.players[existingIndex].name : trimmedName
             room.players[existingIndex] = incomingPlayer
             Task { await broadcastRoom() }
             return
         }
 
+        // CAMINHO 2: Já estava na sala (mesmo peerID) -> mantém o nome antigo se veio vazio
         if let existingPlayerID = peerToPlayerID[peerID],
            let index = room.players.firstIndex(where: { $0.id == existingPlayerID }) {
             incomingPlayer.isHost = false
             incomingPlayer.assignedColor = room.players[index].assignedColor
+            incomingPlayer.name = trimmedName.isEmpty ? room.players[index].name : trimmedName
             room.players[index] = incomingPlayer
             Task { await broadcastRoom() }
             return
@@ -244,6 +259,8 @@ final class HostViewModel {
         let availableColors = RoomColor.allCases.filter { !usedColors.contains($0) }
         let availableColor = availableColors.randomElement() ?? .pink
         
+        // CAMINHO 3: Jogador novo -> se veio vazio, vira "Jogador 1", "Jogador 2", ...
+        incomingPlayer.name = trimmedName.isEmpty ? nextDefaultGuestName() : trimmedName
         incomingPlayer.isHost = false
         incomingPlayer.assignedColor = availableColor
         

@@ -32,53 +32,46 @@ struct MimicaGuesserView: View {
                     .foregroundStyle(.white.opacity(0.85))
             }
             .padding(.top, 20)
-
+            
             Spacer()
 
             VStack(spacing: 16) {
-                if let mimicPlayer {
-                    CardIcon(
-                        iconName: mimicPlayer.avatarSymbol,
-                        backgroundColor: mimicPlayer.assignedColor?.color ?? .gray,
-                        size: 110
-                    )
-
-                    Text("\(mimicPlayer.name) está fazendo a mímica!")
-                        .font(.sourGummy(.title2))
-                        .foregroundStyle(.black)
-                        .multilineTextAlignment(.center)
+                VStack (spacing: 24) {
+                    if let mimicPlayer {
+                        Text("\(mimicPlayer.name) está fazendo a mímica!")
+                            .font(.sourGummy(.title))
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                        
+                        CardIcon(
+                            iconName: mimicPlayer.avatarSymbol,
+                            backgroundColor: mimicPlayer.assignedColor?.color ?? .gray,
+                            size: 150
+                        )
+                    }
                 }
-
+                //.padding(.top, 90)
+                .padding(.bottom, 40)
+                
                 Text("Tema: \(themeHint)")
-                    .font(.sourGummy(.headline))
-                    .foregroundStyle(.black.opacity(0.75))
+                    .font(.sourGummy(.title2))
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.black)
 
                 Text("Observe os gestos e tente\nadivinhar a palavra!")
-                    .font(.sourGummy(.callout))
-                    .foregroundStyle(.black.opacity(0.8))
+                    .font(.sourGummy(.title3))
+                    .fontWeight(.medium)
+                    .foregroundStyle(.black)
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, 24)
 
             Spacer()
 
-            if isHost {
-                CustomButton(
-                    title: isLastRound ? "Próximo jogo" : "Próxima rodada",
-                    backgroundColor: Color(.button),
-                    foregroundColor: .white,
-                    fontStyle: .title3,
-                    isFullWidth: true,
-                    action: onNextRound
-                )
-                .padding(.horizontal, 40)
-                .padding(.bottom, 24)
-            } else {
                 Text("Aguarde a rodada terminar...")
                     .font(.sourGummy(.callout))
                     .foregroundStyle(.black.opacity(0.75))
                     .padding(.bottom, 24)
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .gameBackground()

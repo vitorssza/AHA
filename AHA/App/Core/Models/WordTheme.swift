@@ -12,6 +12,9 @@ public enum WordTheme: String, CaseIterable, Codable, Identifiable, Sendable {
     case animals = "Animais"
     case professions = "Profissões"
     case foods = "Comidas"
+    case characters = "Personagens"
+    case actions = "Ações"
+    case places = "Lugares"
     case general = "Geral"
 
     public var id: String { rawValue }
@@ -33,6 +36,21 @@ public enum WordCatalog {
             "Bolo", "Pizza", "Hambúrguer", "Sorvete", "Pipoca",
             "Banana", "Melancia", "Macarrão", "Sushi", "Coxinha",
             "Pão de Queijo", "Chocolate", "Limão", "Ovo Frito", "Taco"
+        ],
+        .characters: [
+            "Homem-Aranha", "Batman", "Shrek", "Harry Potter", "Darth Vader",
+            "Goku", "Pikachu", "Bob Esponja", "Elsa", "Mario",
+            "Sonic", "Chaves", "Capitão América", "Coringa", "Woody"
+        ],
+        .actions: [
+            "Andar de Bicicleta", "Escovar os Dentes", "Nadar", "Tocar Violão", "Pescar",
+            "Fazer Pizza", "Tirar Foto", "Pular Corda", "Dirigir", "Surfar",
+            "Jogar Basquete", "Cozinhar", "Dançar Ballet", "Pintar Quadro", "Andar a Cavalo"
+        ],
+        .places: [
+            "Praia", "Hospital", "Escola", "Cinema", "Aeroporto",
+            "Restaurante", "Biblioteca", "Academia", "Zoológico", "Shopping",
+            "Parque de Diversões", "Museu", "Supermercado", "Estádio", "Padaria"
         ]
     ]
     
@@ -41,7 +59,7 @@ public enum WordCatalog {
         excluding usedWords: Set<String> = []
     ) -> (word: String, actualTheme: WordTheme) {
         let sourceThemes: [WordTheme] = theme == .general
-            ? [.animals, .professions, .foods]
+            ? WordTheme.allCases.filter { $0 != .general }
             : [theme]
         let chosenTheme = sourceThemes.randomElement() ?? .foods
         let word = randomWord(for: chosenTheme, excluding: usedWords)
