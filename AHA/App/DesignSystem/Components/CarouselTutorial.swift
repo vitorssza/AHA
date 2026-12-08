@@ -43,7 +43,7 @@ struct CarouselTutorial: View {
                             .padding(.bottom, 8)
 
                         Text(listas.description)
-                            .font(.system(size: 20))
+                            .font(.body)
                             .fontWeight(.medium)
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.leading)
@@ -52,9 +52,10 @@ struct CarouselTutorial: View {
                         Image(listas.image)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxWidth: 280)
+                            .frame(maxWidth: 250)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom)
+                            .padding(.top, 30)
 
                         Spacer()
                     }
@@ -87,11 +88,11 @@ struct CarouselTutorial: View {
                     action: onClose
                 )
             }
-            .padding(.top, 20)
+            .padding(.bottom, 24)
         }
     }
 }
 
 #Preview {
-    CarouselTutorial(carousel: MimicaModel.tutorialSteps)
+    CarouselTutorial(carousel: ImpostorModel.tutorialSteps)
 }

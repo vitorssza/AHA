@@ -29,8 +29,8 @@ struct CarouselFirstView: View {
                     .foregroundStyle(.black)
                     .padding(.bottom, 8)
 
-                Text("Chegou a hora de conhecer as regras do jogo. Leia com cuidado e se prepare para partida.")
-                    .font(.system(size: 20))
+                Text("Chegou a hora de conhecer as regras do jogo. Leia com cuidado e se prepare\npara partida.")
+                    .font(.body)
                     .fontWeight(.medium)
                     .foregroundStyle(.black)
                     .multilineTextAlignment(.leading)
@@ -39,7 +39,7 @@ struct CarouselFirstView: View {
                 Image("elefante")
                     .resizable()
                     .scaledToFit()
-                    .frame(maxWidth: 280)
+                    .frame(maxWidth: 250)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.bottom)
 
