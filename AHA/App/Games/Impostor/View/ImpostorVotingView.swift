@@ -134,7 +134,7 @@ struct ImpostorVotingView: View {
 
                 VStack(spacing: 12) {
                     Text(remainingVotesText)
-                        .font(.sourGummy(.callout))
+                        .font(.subheadline)
                         .foregroundStyle(.white)
 
                     CustomButton(

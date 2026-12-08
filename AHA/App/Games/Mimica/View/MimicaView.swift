@@ -66,6 +66,7 @@ struct MimicaView: View {
                 .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
                 .fontWeight(.semibold)
                 .foregroundStyle(.white)
+                .padding(.top, 48)
 
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)
@@ -77,7 +78,6 @@ struct MimicaView: View {
 
             ImpostorCard(
                 state: .word(viewModel.currentWord),
-                textColor: .black,
                 revealedHeader: "SUA PALAVRA É:"
             )
             .padding(.horizontal, 24)
