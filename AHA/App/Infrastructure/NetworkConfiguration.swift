@@ -14,10 +14,7 @@ public enum NetworkConfiguration: Sendable {
     
     public static func makeParameters() -> NWParameters {
         let tcpOptions = NWProtocolTCP.Options()
-        tcpOptions.enableKeepalive = true
-        tcpOptions.keepaliveIdle = 2
-        tcpOptions.keepaliveInterval = 2
-        tcpOptions.keepaliveCount = 3
+        tcpOptions.enableKeepalive = false
         
         let params = NWParameters(tls: nil, tcp: tcpOptions)
         params.includePeerToPeer = true
