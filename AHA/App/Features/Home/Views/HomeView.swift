@@ -29,6 +29,15 @@ struct HomeView: View {
                 AvatarUser(username: $username, selectedIcon: $selectedIcon)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                UIApplication.shared.sendAction(
+                    #selector(UIResponder.resignFirstResponder),
+                    to: nil,
+                    from: nil,
+                    for: nil
+                )
+            }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 16) {
                     CustomButton(
@@ -55,6 +64,7 @@ struct HomeView: View {
                 Image("TelaInicial")
                     .resizable()
                     .scaledToFill()
+                    .noise(opacity: 0.12)
                     .ignoresSafeArea()
             }
             .toolbar {

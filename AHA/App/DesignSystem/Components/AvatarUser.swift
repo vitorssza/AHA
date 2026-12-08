@@ -11,6 +11,7 @@ struct AvatarUser: View {
     @Binding var username: String
     @Binding var selectedIcon: ProfileIcon
     @State private var isShowAvatarSheet: Bool = false
+    @FocusState private var isNameFocused: Bool
     
     var body: some View {
         VStack(spacing: 16) {
@@ -31,14 +32,24 @@ struct AvatarUser: View {
                 TextField(
                     "",
                     text: $username,
-                    prompt: Text("Insira seu nome").foregroundStyle(.black)
+                    prompt: isNameFocused ? nil : Text("Insira seu nome").foregroundStyle(.black)
                 )
+                .focused($isNameFocused)
                 .font(.sourGummy(.callout))
                 .foregroundStyle(.black)
                 .multilineTextAlignment(.center)
                 
-                Image(systemName: "pencil.line")
-                    .foregroundStyle(.black)
+                Button {
+                    isNameFocused = true
+                } label: {
+                    Image(systemName: "pencil.line")
+                        .foregroundStyle(.black)
+                }
+                .buttonStyle(.plain)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                isNameFocused = true
             }
         }
         .padding(12)
