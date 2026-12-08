@@ -10,6 +10,7 @@ import SwiftUI
 struct ImpostorView: View {
     @State var viewModel: ImpostorViewModel
     var onExitSession: () -> Void = {}
+    var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
 
     private var readyCount: Int {
         viewModel.state?.readyToVoteIDs.count ?? 0
@@ -91,9 +92,13 @@ struct ImpostorView: View {
             
         .gameBackground()
         .onAppear {
+            onTutorialVisibilityChanged?(showTutorial)
             if viewModel.state == nil {
                 viewModel.startGame()
             }
+        }
+        .onChange(of: showTutorial) { _, isVisible in
+            onTutorialVisibilityChanged?(isVisible)
         }
         .fullScreenCover(isPresented: Binding(
             get: { viewModel.state?.isVotingOpen ?? false },
@@ -105,6 +110,7 @@ struct ImpostorView: View {
                 ImpostorVotingView(
                     players: viewModel.players,
                     localPlayerID: viewModel.localPlayerID,
+                    votesCount: viewModel.state?.votes.count ?? 0,
                     onConfirmVote: { targetID in
                         viewModel.submitVote(targetID: targetID)
                     },

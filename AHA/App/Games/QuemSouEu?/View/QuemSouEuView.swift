@@ -9,6 +9,7 @@ import SwiftUI
 
 struct QuemSouEuView: View {
     @State var viewModel: QuemSouEuViewModel
+    var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
     @State private var showTutorial = true
     @State private var showAdvanceConfirmation = false
     
@@ -73,9 +74,13 @@ struct QuemSouEuView: View {
                 }
             }
             .onAppear {
+                onTutorialVisibilityChanged?(showTutorial)
                 if viewModel.state == nil {
                     viewModel.startGame()
                 }
+            }
+            .onChange(of: showTutorial) { _, isVisible in
+                onTutorialVisibilityChanged?(isVisible)
             }
         }
     }

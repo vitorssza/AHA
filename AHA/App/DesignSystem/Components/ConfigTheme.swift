@@ -9,7 +9,9 @@ import SwiftUI
 
 struct ConfigTheme: View {
     @Binding var selectedTheme: String
-    private let themes = ["Geral", "Filmes", "Animais", "Comidas"]
+    private let themes: [String] = (
+        [WordTheme.general] + WordTheme.allCases.filter { $0 != .general }
+    ).map(\.rawValue)
     
     var body: some View {
         HStack(spacing: 60) {
@@ -61,5 +63,5 @@ struct ConfigTheme: View {
 }
 
 #Preview {
-    ConfigTheme(selectedTheme: .constant("Geral"))
+    ConfigTheme(selectedTheme: .constant(WordTheme.general.rawValue))
 }

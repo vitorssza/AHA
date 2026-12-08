@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MimicaView: View {
     @State var viewModel: MimicaViewModel
+    var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
     @State private var showTutorial = true
 
     var body: some View {
@@ -20,13 +21,10 @@ struct MimicaView: View {
                     }
                 }
             } else if viewModel.state == nil {
-                ZStack {
-                    Color("BackgroundColor")
-                        .noise(opacity: 0.1)
-                        .ignoresSafeArea()
-                    ProgressView()
-                        .tint(.white)
-                }
+                ProgressView()
+                    .tint(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .gameBackground()
             } else if viewModel.isLocalPlayerMimic {
                 mimicActorView
             } else {
@@ -43,20 +41,31 @@ struct MimicaView: View {
                 )
             }
         }
-        .onAppear {
-            if viewModel.state == nil {
-                viewModel.startGame()
+        .task {
+            onTutorialVisibilityChanged?(showTutorial)
+            if viewModel.isHost {
+                if viewModel.state == nil {
+                    viewModel.startGame()
+                }
+            } else {
+                await viewModel.requestStateWhileNil()
             }
+        }
+        .onChange(of: showTutorial) { _, isVisible in
+            onTutorialVisibilityChanged?(isVisible)
         }
     }
 
     private var mimicActorView: some View {
         VStack(spacing: 24) {
             VStack(spacing: 6) {
-                Text("JOGO DA\nMÍMICA")
-                    .font(.sourGummy(.largeTitle))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: -16) {
+                    Text("JOGO DA")
+                    Text("MÍMICA")
+                }
+                .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
 
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)
@@ -68,8 +77,7 @@ struct MimicaView: View {
             MimicoPerson(word: viewModel.currentWord)
 
             Text("Use gestos.\nNão vale falar!")
-                .fontWeight(.semibold)
-                .font(.headline)
+                .font(.sourGummy(.headline))
                 .foregroundStyle(.black)
                 .multilineTextAlignment(.center)
 
@@ -88,12 +96,7 @@ struct MimicaView: View {
         }
         .frame(maxWidth: 320)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background {
-            Image("backgroundMimica")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-        }
+        .gameBackground()
     }
 }
 

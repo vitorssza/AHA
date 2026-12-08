@@ -27,7 +27,7 @@ struct ScheduleSheetView: View {
         self.existingGame = existingSchedule?.id
         self._selectedGame = State(initialValue: existingSchedule?.idGame ?? .impostor)
         self._rounds = State(initialValue: existingSchedule?.rounds ?? 1)
-        self._selectedTheme = State(initialValue: existingSchedule?.theme ?? "Geral")
+        self._selectedTheme = State(initialValue: existingSchedule?.theme ?? WordTheme.general.rawValue)
         self.onAdd = onAdd
         self.onDelete = onDelete
     }

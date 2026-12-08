@@ -19,10 +19,13 @@ struct MimicaGuesserView: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 6) {
-                Text("JOGO DA\nMÍMICA")
-                    .font(.sourGummy(.largeTitle))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: -16) {
+                    Text("JOGO DA")
+                    Text("MÍMICA")
+                }
+                .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
 
                 Text("RODADA \(currentRound) DE \(totalRounds)")
                     .font(.callout)
