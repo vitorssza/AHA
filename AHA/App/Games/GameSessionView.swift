@@ -43,7 +43,8 @@ struct GameSessionView: View {
     }
     
     var body: some View {
-        switch room.phase {
+        Group {
+            switch room.phase {
         case .lobby:
             ZStack {
                 Color("BackgroundColor")
@@ -157,6 +158,13 @@ struct GameSessionView: View {
                 onPlayAgain: onPlayAgain,
                 onExitSession: onExitSession
             )
+        }
+        }
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
         }
     }
 

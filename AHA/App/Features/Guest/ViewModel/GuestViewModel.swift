@@ -126,6 +126,11 @@ final class GuestViewModel {
 
             if state == .ready {
                 Task { await self.sendJoinRequest() }
+            } else if case .failed = state {
+                Task {
+                    try? await Task.sleep(for: .seconds(1))
+                    self.reconnectIfNeeded()
+                }
             } else if state == .cancelled {
                 self.room = nil
             }
