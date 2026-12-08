@@ -11,12 +11,11 @@ struct CarouselTutorial: View {
     let carousel: [TutorialGames]
     var onClose: () -> Void = {}
 
+    @State private var currentPage: Int = 0
+
     init(carousel: [TutorialGames], onClose: @escaping () -> Void = {}) {
         self.carousel = carousel
         self.onClose = onClose
-
-        UIPageControl.appearance().currentPageIndicatorTintColor = .button
-        UIPageControl.appearance().pageIndicatorTintColor = .lightGray
     }
 
     var body: some View {
@@ -24,10 +23,11 @@ struct CarouselTutorial: View {
             Color("BackgroundColor")
                 .ignoresSafeArea()
 
-            TabView {
+            TabView(selection: $currentPage) {
                 CarouselFirstView(gameTitle: carousel.first?.jogonome ?? "")
+                    .tag(0)
 
-                ForEach(carousel) { listas in
+                ForEach(Array(carousel.enumerated()), id: \.element.id) { index, listas in
                     VStack(alignment: .leading) {
                         Text(listas.jogonome)
                             .font(.custom("Sour Gummy", size: 16))
@@ -62,25 +62,36 @@ struct CarouselTutorial: View {
                     .padding(.top, 64)
                     .padding(.leading, 8)
                     .padding(.horizontal, 24)
+                    .tag(index + 1)
                 }
             }
-            .tabViewStyle(.page)
+            .tabViewStyle(.page(indexDisplayMode: .never))
             .ignoresSafeArea()
         }
         .safeAreaInset(edge: .bottom) {
-            CustomButton(
-                title: "Sair do tutorial",
-                backgroundColor: Color(.button),
-                foregroundColor: .white,
-                fontStyle: .title3,
-                isFullWidth: false,
-                action: onClose
-            )
-            .padding(.bottom, 40)
+            VStack(spacing: 16) {
+                HStack(spacing: 8) {
+                    ForEach(0..<(carousel.count + 1), id: \.self) { index in
+                        Circle()
+                            .fill(currentPage == index ? Color(.button) : Color(uiColor: .lightGray))
+                            .frame(width: 8, height: 8)
+                    }
+                }
+
+                CustomButton(
+                    title: "Sair do tutorial",
+                    backgroundColor: Color(.button),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: false,
+                    action: onClose
+                )
+            }
+            .padding(.top, 20)
         }
     }
 }
 
 #Preview {
-    CarouselTutorial(carousel: ImpostorModel.tutorialSteps)
+    CarouselTutorial(carousel: MimicaModel.tutorialSteps)
 }
