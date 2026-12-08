@@ -22,6 +22,7 @@ struct WhoAmICard: View {
 
     @State private var currentPage: Int = 0
     @State private var dragOffset: CGFloat = 0
+    @State private var isRevealed: Bool = false
 
     private var pages: [[WhoAmICardItem]] {
         stride(from: 0, to: items.count, by: 4).map {
@@ -30,6 +31,89 @@ struct WhoAmICard: View {
     }
 
     var body: some View {
+        ZStack {
+            coverCard
+                .opacity(isRevealed ? 0 : 1)
+                .rotation3DEffect(
+                    .degrees(isRevealed ? 180 : 0),
+                    axis: (x: 0, y: 1, z: 0),
+                    perspective: 0.5
+                )
+                .allowsHitTesting(!isRevealed)
+
+            pagesDeck
+                .opacity(isRevealed ? 1 : 0)
+                .rotation3DEffect(
+                    .degrees(isRevealed ? 0 : -180),
+                    axis: (x: 0, y: 1, z: 0),
+                    perspective: 0.5
+                )
+                .allowsHitTesting(isRevealed)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
+                isRevealed.toggle()
+            }
+        }
+        .padding(.horizontal, 28)
+        .padding(.bottom, 16)
+        .frame(height: 500)
+    }
+
+    private var coverCard: some View {
+        VStack {
+            VStack {
+                Text("CONFIDENCIAL")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .padding(.top, 14)
+                    .padding(.bottom, 10)
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                Spacer()
+
+                Text("TOP\nSECRET")
+                    .font(.sourGummy(.title))
+                    .fontWeight(.bold)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.button)
+                    .padding(.horizontal, 32)
+                    .padding(.vertical, 12)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(.button, lineWidth: 2.5)
+                    )
+                    .rotationEffect(.degrees(-6))
+
+                Spacer()
+
+                Rectangle()
+                    .fill(.black)
+                    .frame(height: 2)
+
+                Text("TOQUE PARA REVELAR PALAVRAS")
+                    .font(.sourGummy(.headline))
+                    .foregroundStyle(.black)
+                    .padding(.vertical, 12)
+            }
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(.black, lineWidth: 2)
+            )
+        }
+        .padding(10)
+        .background(.backgroundListItem)
+        .clipShape(RoundedRectangle(cornerRadius: 26))
+        .shadow(color: .black.opacity(0.28), radius: 8, x: 0, y: 4)
+    }
+
+    private var pagesDeck: some View {
         ZStack {
             ForEach(pages.indices, id: \.self) { index in
                 let isFront = (index == currentPage)
@@ -54,7 +138,7 @@ struct WhoAmICard: View {
                 .zIndex(isFront ? 1 : 0)
                 .allowsHitTesting(isFront)
                 .gesture(
-                    DragGesture()
+                    DragGesture(minimumDistance: 20)
                         .onChanged { value in
                             guard pages.count > 1, isFront else { return }
                             dragOffset = value.translation.width
@@ -72,9 +156,6 @@ struct WhoAmICard: View {
                 )
             }
         }
-        .padding(.horizontal, 28)
-        .padding(.bottom, 16)
-        .frame(height: 500)
     }
 }
 
@@ -134,17 +215,25 @@ private struct WhoAmIPageCard: View {
                     .frame(height: 2)
 
                 if hasMorePages {
-                    HStack(spacing: 6) {
-                        Image(systemName: "arrow.left")
-                        Text("DESLIZE PARA O LADO (\(pageIndicator))")
-                        Image(systemName: "arrow.right")
+                    VStack(spacing: 2) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.left")
+                            Text("DESLIZE PARA O LADO (\(pageIndicator))")
+                            Image(systemName: "arrow.right")
+                        }
+                        .font(.sourGummy(.headline))
+                        .foregroundStyle(.black.opacity(0.75))
+
+                        Text("TOQUE PARA ESCONDER")
+                            .font(.sourGummy(.caption))
+                            .foregroundStyle(.black.opacity(0.6))
                     }
-                    .font(.sourGummy(.headline))
-                    .foregroundStyle(.black.opacity(0.75))
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 10)
                 } else {
-                    Spacer()
-                        .frame(height: 18)
+                    Text("TOQUE PARA ESCONDER")
+                        .font(.sourGummy(.headline))
+                        .foregroundStyle(.black)
+                        .padding(.vertical, 12)
                 }
             }
             .padding(.horizontal, 18)
