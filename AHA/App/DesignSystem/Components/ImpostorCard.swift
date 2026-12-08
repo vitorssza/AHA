@@ -13,6 +13,8 @@ enum SecretCardState: Equatable {
 
 struct ImpostorCard: View {
     let state: SecretCardState
+    var textColor: Color = .button
+    var revealedHeader: String = "PALAVRA SECRETA:"
     @State private var isRevealed: Bool = false
 
     var body: some View {
@@ -90,12 +92,12 @@ struct ImpostorCard: View {
             .font(.sourGummy(.title))
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.button)
+            .foregroundStyle(textColor)
             .padding(.horizontal, 32)
             .padding(.vertical, 12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(.button, lineWidth: 2.5)
+                    .stroke(textColor, lineWidth: 2.5)
             )
             .rotationEffect(.degrees(-6))
     }
@@ -105,7 +107,7 @@ struct ImpostorCard: View {
         switch state {
         case .word(let word):
             VStack(spacing: 8) {
-                Text("PALAVRA SECRETA:")
+                Text(revealedHeader)
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black.opacity(0.8))
                     .padding(.bottom)
@@ -114,6 +116,7 @@ struct ImpostorCard: View {
                     .fontWeight(.bold)
                     .foregroundStyle(.button)
                     .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.5)
 
                 Rectangle()
                     .fill(.button)
@@ -125,9 +128,9 @@ struct ImpostorCard: View {
                 Text("IMPOSTOR")
                     .font(.sourGummy(.largeTitle))
                     .fontWeight(.bold)
-                    .foregroundStyle(.button)
+                    .foregroundStyle(textColor)
                 Rectangle()
-                    .fill(.button)
+                    .fill(textColor)
                     .frame(width: 48, height: 2)
                 Text("Dica: \(hint)")
                     .font(.sourGummy(.headline))

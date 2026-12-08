@@ -57,7 +57,7 @@ struct MimicaView: View {
     }
 
     private var mimicActorView: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 20) {
             VStack(spacing: 6) {
                 VStack(spacing: -16) {
                     Text("JOGO DA")
@@ -72,14 +72,22 @@ struct MimicaView: View {
                     .foregroundStyle(.white.opacity(0.85))
             }
             .padding(.top, 20)
-            .padding(.bottom, 16)
 
-            MimicoPerson(word: viewModel.currentWord)
+            Spacer()
+
+            ImpostorCard(
+                state: .word(viewModel.currentWord),
+                textColor: .black,
+                revealedHeader: "SUA PALAVRA É:"
+            )
+            .padding(.horizontal, 24)
 
             Text("Use gestos.\nNão vale falar!")
-                .font(.sourGummy(.headline))
+                .font(.title3)
+                .fontWeight(.semibold)
                 .foregroundStyle(.black)
                 .multilineTextAlignment(.center)
+                .padding(.top, 8)
 
             Spacer()
 
@@ -88,13 +96,13 @@ struct MimicaView: View {
                 backgroundColor: Color(.button),
                 foregroundColor: .white,
                 fontStyle: .title3,
-                isFullWidth: false
+                isFullWidth: true
             ) {
                 viewModel.finishCurrentRound()
             }
+            .padding(.horizontal, 48)
             .padding(.bottom, 24)
         }
-        .frame(maxWidth: 320)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .gameBackground()
     }
