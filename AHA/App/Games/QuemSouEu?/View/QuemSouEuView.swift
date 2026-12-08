@@ -57,7 +57,7 @@ struct QuemSouEuView: View {
                     .padding(.horizontal, 28)
                     .padding(.bottom, 24)
                 } else {
-                    Text("Aguarde o Host avançar...")
+                    Text("Ao final da rodada o Host irá avançar")
                         .font(.sourGummy(.callout))
                         .foregroundStyle(.black.opacity(0.75))
                         .padding(.bottom, 24)

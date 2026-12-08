@@ -72,12 +72,10 @@ final class GuestViewModel {
 
     func joinRoom(_ targetRoom: DiscoveredRoom, playerName: String, icon: ProfileIcon) {
         let trimmedName = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalName = trimmedName.isEmpty ? "Jogador" : trimmedName
 
-        lastTargetRoom = targetRoom
         pendingPlayer = Player(
             id: stableLocalID,
-            name: finalName,
+            name: trimmedName,
             avatarSymbol: icon.rawValue,
             isHost: false
         )
