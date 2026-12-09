@@ -133,8 +133,6 @@ struct HostRoomSettingView: View {
                     .padding(.horizontal, 85)
                     .disabled(!canStart)
                 }
-                .disabled(!canStart)
-            }
             .padding(.horizontal, 28)
             .padding(.bottom, 24)
         }
