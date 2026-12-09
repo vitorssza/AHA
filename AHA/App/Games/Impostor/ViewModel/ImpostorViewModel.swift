@@ -13,7 +13,7 @@ import Observation
 final class ImpostorViewModel {
     private(set) var state: ImpostorGameState?
 
-    let players: [Player]
+    private(set) var players: [Player]
     let localPlayerID: UUID
     let isHost: Bool
     let totalRounds: Int
@@ -64,6 +64,33 @@ final class ImpostorViewModel {
         startNewRound(round: 1)
     }
 
+    func requestState() {
+        guard !isHost else { return }
+        sendAction(.requestState)
+    }
+
+    func requestStateWhileNil() async {
+        guard !isHost else { return }
+        for _ in 0..<10 {
+            guard state == nil, !Task.isCancelled else { return }
+            sendAction(.requestState)
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    func updatePlayers(_ newPlayers: [Player]) {
+        self.players = newPlayers
+        guard isHost, var current = state else { return }
+        let activeIDs = Set(newPlayers.map(\.id))
+        current.readyToVoteIDs = current.readyToVoteIDs.intersection(activeIDs)
+        current.votes = current.votes.filter { activeIDs.contains($0.key) && activeIDs.contains($0.value) }
+        if !newPlayers.isEmpty, current.readyToVoteIDs.count >= newPlayers.count {
+            current.isVotingOpen = true
+        }
+        self.state = current
+        sendAction(.syncState(current))
+    }
+
     func requestVote() {
         if isHost {
             applyRequestVote(playerID: localPlayerID)
@@ -98,6 +125,10 @@ final class ImpostorViewModel {
             if isHost { applyRequestVote(playerID: playerID) }
         case .submitVote(let voterID, let targetID):
             if isHost { applyVote(voterID: voterID, targetID: targetID) }
+        case .requestState:
+            if isHost, let state {
+                sendAction(.syncState(state))
+            }
         }
     }
 

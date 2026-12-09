@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct GameSessionView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showExitConfirmation: Bool = false
     @State private var showRules: Bool = false
     @State private var isShowingTutorial: Bool = true
@@ -15,30 +16,50 @@ struct GameSessionView: View {
     let room: Room
     let localPlayerID: UUID
     let isHost: Bool
+    let isReconnecting: Bool
     let sendEvent: @Sendable (Data) async throws -> Void
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onRegisterReconnectHandler: (@escaping () -> Void) -> Void
     let onNextGame: () -> Void
     let onPlayAgain: () -> Void
     let onExitSession: () -> Void
+    let onSceneBecameActive: () -> Void
     
     init(
         room: Room = Room(roomName: ""),
         localPlayerID: UUID = UUID(),
         isHost: Bool = false,
+        isReconnecting: Bool = false,
         sendEvent: @escaping @Sendable (Data) async throws -> Void = { _ in },
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void = { _ in },
+        onRegisterReconnectHandler: @escaping (@escaping () -> Void) -> Void = { _ in },
         onNextGame: @escaping () -> Void = {},
         onPlayAgain: @escaping () -> Void = {},
-        onExitSession: @escaping () -> Void = {}
+        onExitSession: @escaping () -> Void = {},
+        onSceneBecameActive: @escaping () -> Void = {}
     ) {
         self.room = room
         self.localPlayerID = localPlayerID
         self.isHost = isHost
+        self.isReconnecting = isReconnecting
         self.sendEvent = sendEvent
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onRegisterReconnectHandler = onRegisterReconnectHandler
         self.onNextGame = onNextGame
         self.onPlayAgain = onPlayAgain
         self.onExitSession = onExitSession
+        self.onSceneBecameActive = onSceneBecameActive
+    }
+
+    private var connectionBannerText: String? {
+        if !isHost && isReconnecting {
+            return "Reconectando..."
+        }
+        let disconnectedNames = room.players
+            .filter { room.disconnectedPlayerIDs.contains($0.id) }
+            .map(\.name)
+        guard !disconnectedNames.isEmpty else { return nil }
+        return "Aguardando \(disconnectedNames.joined(separator: ", "))..."
     }
     
     var body: some View {
@@ -68,6 +89,7 @@ struct GameSessionView: View {
                         theme: theme,
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
+                        onRegisterReconnectHandler: onRegisterReconnectHandler,
                         onNextGame: onNextGame,
                         onExitSession: onExitSession,
                         onTutorialVisibilityChanged: { isShowingTutorial = $0 }
@@ -82,6 +104,7 @@ struct GameSessionView: View {
                         theme: theme,
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
+                        onRegisterReconnectHandler: onRegisterReconnectHandler,
                         onNextGame: onNextGame,
                         onTutorialVisibilityChanged: { isShowingTutorial = $0 }
                     )
@@ -95,6 +118,7 @@ struct GameSessionView: View {
                         theme: theme,
                         sendEvent: sendEvent,
                         onRegisterEventHandler: onRegisterEventHandler,
+                        onRegisterReconnectHandler: onRegisterReconnectHandler,
                         onNextGame: onNextGame,
                         onTutorialVisibilityChanged: { isShowingTutorial = $0 }
                     )
@@ -167,6 +191,23 @@ struct GameSessionView: View {
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
         }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                onSceneBecameActive()
+            }
+        }
+        .overlay(alignment: .top) {
+            if let bannerText = connectionBannerText {
+                Text(bannerText)
+                    .font(.sourGummy(.caption))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(.black.opacity(0.75))
+                    .clipShape(Capsule())
+                    .padding(.top, 12)
+            }
+        }
     }
 
     private func tutorialSteps(for gameID: GameID) -> [TutorialGames] {
@@ -183,7 +224,9 @@ struct GameSessionView: View {
 
 private struct ImpostorGameContainer: View {
     @State private var viewModel: ImpostorViewModel
+    let players: [Player]
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onRegisterReconnectHandler: (@escaping () -> Void) -> Void
     let onExitSession: () -> Void
     let onTutorialVisibilityChanged: (Bool) -> Void
     
@@ -195,10 +238,12 @@ private struct ImpostorGameContainer: View {
         theme: WordTheme,
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
+        onRegisterReconnectHandler: @escaping (@escaping () -> Void) -> Void,
         onNextGame: @escaping () -> Void,
         onExitSession: @escaping () -> Void,
         onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
+        self.players = players
         _viewModel = State(
             initialValue: ImpostorViewModel(
                 players: players,
@@ -211,6 +256,7 @@ private struct ImpostorGameContainer: View {
             )
         )
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onRegisterReconnectHandler = onRegisterReconnectHandler
         self.onExitSession = onExitSession
         self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
@@ -225,13 +271,21 @@ private struct ImpostorGameContainer: View {
             onRegisterEventHandler { data in
                 viewModel.handleReceivedEvent(data)
             }
+            onRegisterReconnectHandler {
+                viewModel.requestState()
+            }
+        }
+        .onChange(of: players) { _, newPlayers in
+            viewModel.updatePlayers(newPlayers)
         }
     }
 }
 
 private struct QuemSouEuGameContainer: View {
     @State private var viewModel: QuemSouEuViewModel
+    let players: [Player]
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onRegisterReconnectHandler: (@escaping () -> Void) -> Void
     let onTutorialVisibilityChanged: (Bool) -> Void
     
     init(
@@ -242,9 +296,11 @@ private struct QuemSouEuGameContainer: View {
         theme: WordTheme,
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
+        onRegisterReconnectHandler: @escaping (@escaping () -> Void) -> Void,
         onNextGame: @escaping () -> Void,
         onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
+        self.players = players
         _viewModel = State(
             initialValue: QuemSouEuViewModel(
                 players: players,
@@ -257,6 +313,7 @@ private struct QuemSouEuGameContainer: View {
             )
         )
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onRegisterReconnectHandler = onRegisterReconnectHandler
         self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
     
@@ -269,13 +326,21 @@ private struct QuemSouEuGameContainer: View {
             onRegisterEventHandler { data in
                 viewModel.handleReceivedEvent(data)
             }
+            onRegisterReconnectHandler {
+                viewModel.requestState()
+            }
+        }
+        .onChange(of: players) { _, newPlayers in
+            viewModel.updatePlayers(newPlayers)
         }
     }
 }
 
 private struct MimicaGameContainer: View {
     @State private var viewModel: MimicaViewModel
+    let players: [Player]
     let onRegisterEventHandler: (@escaping (Data) -> Void) -> Void
+    let onRegisterReconnectHandler: (@escaping () -> Void) -> Void
     let onTutorialVisibilityChanged: (Bool) -> Void
     
     init(
@@ -286,9 +351,11 @@ private struct MimicaGameContainer: View {
         theme: WordTheme,
         sendEvent: @escaping @Sendable (Data) async throws -> Void,
         onRegisterEventHandler: @escaping (@escaping (Data) -> Void) -> Void,
+        onRegisterReconnectHandler: @escaping (@escaping () -> Void) -> Void,
         onNextGame: @escaping () -> Void,
         onTutorialVisibilityChanged: @escaping (Bool) -> Void
     ) {
+        self.players = players
         _viewModel = State(
             initialValue: MimicaViewModel(
                 players: players,
@@ -301,6 +368,7 @@ private struct MimicaGameContainer: View {
             )
         )
         self.onRegisterEventHandler = onRegisterEventHandler
+        self.onRegisterReconnectHandler = onRegisterReconnectHandler
         self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
     
@@ -313,6 +381,12 @@ private struct MimicaGameContainer: View {
             onRegisterEventHandler { data in
                 viewModel.handleReceivedEvent(data)
             }
+            onRegisterReconnectHandler {
+                viewModel.requestState()
+            }
+        }
+        .onChange(of: players) { _, newPlayers in
+            viewModel.updatePlayers(newPlayers)
         }
     }
 }

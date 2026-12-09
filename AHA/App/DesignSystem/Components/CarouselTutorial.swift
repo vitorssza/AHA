@@ -36,11 +36,20 @@ struct CarouselTutorial: View {
                             .textCase(.uppercase)
                             .padding(.bottom, 10)
                         
-                        Text(listas.title)
-                            .font(.custom("Sour Gummy", size: 50))
-                            .fontWeight(.semibold)
-                            .foregroundStyle(.white)
-                            .padding(.bottom, 8)
+                        VStack(alignment: .leading, spacing: -60) {
+                            ForEach(listas.title.components(separatedBy: "\n"), id: \.self) { line in
+                                Text(line)
+                            }
+                        }
+                        .font(.custom("Sour Gummy", size: 50))
+                        .fontWeight(.semibold)
+                        .foregroundStyle(.white)
+                        
+                        //                        Text(listas.title)
+                        //                            .font(.custom("Sour Gummy", size: 50))
+                        //                            .fontWeight(.semibold)
+                        //                            .foregroundStyle(.white)
+                        //                            .padding(.bottom, 8)
                         
                         Text(listas.description)
                             .font(.body)

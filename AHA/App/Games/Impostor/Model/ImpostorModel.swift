@@ -23,6 +23,7 @@ public enum ImpostorNetworkAction: Codable, Sendable {
     case syncState(ImpostorGameState)
     case requestVote(playerID: UUID)
     case submitVote(voterID: UUID, targetID: UUID)
+    case requestState
 }
 
 enum ImpostorModel {

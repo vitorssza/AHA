@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ImpostorView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: ImpostorViewModel
     var onExitSession: () -> Void = {}
     var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
@@ -95,10 +96,19 @@ struct ImpostorView: View {
         }
             
         .gameBackground()
-        .onAppear {
+        .task {
             onTutorialVisibilityChanged?(showTutorial)
-            if viewModel.state == nil {
-                viewModel.startGame()
+            if viewModel.isHost {
+                if viewModel.state == nil {
+                    viewModel.startGame()
+                }
+            } else {
+                await viewModel.requestStateWhileNil()
+            }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active && !viewModel.isHost {
+                viewModel.requestState()
             }
         }
         .onChange(of: showTutorial) { _, isVisible in

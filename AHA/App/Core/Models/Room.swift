@@ -12,17 +12,20 @@ public struct Room: Codable, Hashable, Sendable {
     public var players: [Player]
     public var schedule: [GameSchedule]
     public var phase: SessionPhase
+    public var disconnectedPlayerIDs: Set<UUID> = []
     
     public init(
         roomName: String,
         players: [Player] = [],
         schedule: [GameSchedule] = [],
-        phase: SessionPhase = .lobby
+        phase: SessionPhase = .lobby,
+        disconnectedPlayerIDs: Set<UUID> = []
     ) {
         self.roomName = roomName
         self.players = players
         self.schedule = schedule
         self.phase = phase
+        self.disconnectedPlayerIDs = disconnectedPlayerIDs
     }
     
     public var currentGame: GameSchedule? {

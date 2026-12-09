@@ -15,7 +15,7 @@ final class QuemSouEuViewModel {
     private(set) var state: QuemSouEuModel?
     var revealOwnWord: Bool = false
 
-    let players: [Player]
+    private(set) var players: [Player]
     let localPlayerID: UUID
     let isHost: Bool
     let totalRounds: Int
@@ -68,6 +68,24 @@ final class QuemSouEuViewModel {
         startNewRound(round: 1)
     }
 
+    func requestState() {
+        guard !isHost else { return }
+        sendAction(.requestState)
+    }
+
+    func requestStateWhileNil() async {
+        guard !isHost else { return }
+        for _ in 0..<10 {
+            guard state == nil, !Task.isCancelled else { return }
+            sendAction(.requestState)
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    func updatePlayers(_ newPlayers: [Player]) {
+        self.players = newPlayers
+    }
+
     func nextTurn() {
         guard isHost, var current = state, !current.turnOrder.isEmpty else { return }
         current.activeTurnIndex = (current.activeTurnIndex + 1) % current.turnOrder.count
@@ -85,6 +103,17 @@ final class QuemSouEuViewModel {
     }
 
     func handleReceivedEvent(_ data: Data) {
+        if let action = try? JSONDecoder().decode(QuemSouEuNetworkAction.self, from: data) {
+            switch action {
+            case .syncState(let decoded):
+                self.state = decoded
+            case .requestState:
+                if isHost, let state {
+                    broadcast(state)
+                }
+            }
+            return
+        }
         if let decoded = try? JSONDecoder().decode(QuemSouEuModel.self, from: data) {
             self.state = decoded
         }
@@ -113,7 +142,11 @@ final class QuemSouEuViewModel {
     }
 
     private func broadcast(_ gameState: QuemSouEuModel) {
-        guard let sendEvent, let data = try? JSONEncoder().encode(gameState) else { return }
+        sendAction(.syncState(gameState))
+    }
+
+    private func sendAction(_ action: QuemSouEuNetworkAction) {
+        guard let sendEvent, let data = try? JSONEncoder().encode(action) else { return }
         Task {
             try? await sendEvent(data)
         }

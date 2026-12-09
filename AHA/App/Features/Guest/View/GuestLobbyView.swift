@@ -98,16 +98,23 @@ struct GuestLobbyView: View {
                     room: room,
                     localPlayerID: localID,
                     isHost: false,
+                    isReconnecting: viewModel.connectionState != .ready,
                     sendEvent: { data in
                         try await viewModel.sendGameEvent(data)
                     },
                     onRegisterEventHandler: { handler in
                         viewModel.onGameEvent = handler
                     },
+                    onRegisterReconnectHandler: { handler in
+                        viewModel.onReconnected = handler
+                    },
                     onNextGame: {},
                     onExitSession: {
                         viewModel.leaveRoom()
                         coordinator.popToRoot()
+                    },
+                    onSceneBecameActive: {
+                        viewModel.reconnectIfNeeded()
                     }
                 )
                 .environment(coordinator)

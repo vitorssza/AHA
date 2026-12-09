@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct MimicaView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: MimicaViewModel
     var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
     @State private var showTutorial: Bool
@@ -60,6 +61,11 @@ struct MimicaView: View {
                 }
             } else {
                 await viewModel.requestStateWhileNil()
+            }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active && !viewModel.isHost {
+                viewModel.requestState()
             }
         }
         .onChange(of: showTutorial) { _, isVisible in

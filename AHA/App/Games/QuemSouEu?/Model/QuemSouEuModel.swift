@@ -21,6 +21,11 @@ public struct QuemSouEuModel: Codable, Equatable, Sendable {
     }
 }
 
+public enum QuemSouEuNetworkAction: Codable, Sendable {
+    case syncState(QuemSouEuModel)
+    case requestState
+}
+
 enum QuemSouModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(

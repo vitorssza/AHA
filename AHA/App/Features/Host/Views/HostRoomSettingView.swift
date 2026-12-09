@@ -113,26 +113,35 @@ struct HostRoomSettingView: View {
             .padding(.vertical, 12)
         }
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 24) {
+            VStack(spacing: 12) {
+                if viewModel.playerCount < viewModel.minPlayers {
+                    Text("Mínimo de \(viewModel.minPlayers) jogadores para iniciar")
+                        .font(.callout)
+                } else if viewModel.schedule.isEmpty {
+                    Text("Adicione pelo menos 1 jogo")
+                        .font(.callout)
+                }
+                
                 Text("\(viewModel.playerCount) Jogadores")
                     .font(.sourGummy(.title3))
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
                 
-                let canStart = !viewModel.schedule.isEmpty
+                let canStart = viewModel.canStartSession
 
-                    CustomButton(
-                        title: "Iniciar jogo",
-                        backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
-                        foregroundColor: .white,
-                        fontStyle: .title3,
-                        isFullWidth: true
-                    ) {
-                        viewModel.startSession()
-                    }
-                    .padding(.horizontal, 85)
-                    .disabled(!canStart)
+                CustomButton(
+                    title: "Iniciar jogo",
+                    backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
+                    foregroundColor: .white,
+                    fontStyle: .title3,
+                    isFullWidth: true
+                ) {
+                    viewModel.startSession()
                 }
+                .padding(.horizontal, 85)
+                .disabled(!canStart)
+                .padding(.top, 8)
+            }
             .padding(.horizontal, 28)
             .padding(.bottom, 24)
         }
