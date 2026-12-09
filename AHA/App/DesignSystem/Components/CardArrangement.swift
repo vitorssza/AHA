@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// An arrangement of avatar cards for selecting a profile icon or showing the players already
+/// in a room.
 struct CardArrangement: View {
     let isInRoom: Bool
     @Binding var selectedIcon: ProfileIcon
@@ -92,6 +94,7 @@ struct CardArrangement: View {
 }
 
 #Preview("1. Seleção de Perfil (3x2)") {
+    /// A preview that owns the selected icon so avatar selection can be exercised interactively.
     struct SelectionPreviewWrapper: View {
         @State private var selectedIcon: ProfileIcon = .dog
         

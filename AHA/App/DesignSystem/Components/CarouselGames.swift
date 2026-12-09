@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// A game picker that moves through the available game identifiers and updates the selected
+/// game.
 struct CarouselGames: View {
     @Binding var selectedGame: GameID
     @State private var isAnimating: Bool = false

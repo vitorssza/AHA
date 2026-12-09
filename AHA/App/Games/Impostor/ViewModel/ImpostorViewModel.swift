@@ -8,6 +8,10 @@
 import Foundation
 import Observation
 
+/// Coordinates secret roles, readiness, and ballots for an Impostor game.
+///
+/// The host chooses the word and roles and broadcasts each change. Guests derive their card
+/// from the shared snapshot and send their choices to the host.
 @Observable
 @MainActor
 final class ImpostorViewModel {
@@ -59,16 +63,20 @@ final class ImpostorViewModel {
         self.onFinishGame = onFinishGame
     }
 
+    /// Starts the first round on the host and publishes its initial state.
     func startGame() {
         guard isHost else { return }
         startNewRound(round: 1)
     }
 
+    /// Asks the host to resend its current round snapshot when called on a guest.
     func requestState() {
         guard !isHost else { return }
         sendAction(.requestState)
     }
 
+    /// Requests the initial snapshot up to ten times at half-second intervals, stopping when state
+    /// arrives or the task is cancelled.
     func requestStateWhileNil() async {
         guard !isHost else { return }
         for _ in 0..<10 {
@@ -78,6 +86,8 @@ final class ImpostorViewModel {
         }
     }
 
+    /// Prunes readiness and ballots involving departed players on the host and rechecks whether
+    /// voting can open.
     func updatePlayers(_ newPlayers: [Player]) {
         self.players = newPlayers
         guard isHost, var current = state else { return }
@@ -91,6 +101,8 @@ final class ImpostorViewModel {
         sendAction(.syncState(current))
     }
 
+    /// Marks the local player ready to vote, forwarding the request to the host when playing as a
+    /// guest.
     func requestVote() {
         if isHost {
             applyRequestVote(playerID: localPlayerID)
@@ -99,6 +111,8 @@ final class ImpostorViewModel {
         }
     }
 
+    /// Submits the local player’s choice of suspect to the host for inclusion in the round
+    /// snapshot.
     func submitVote(targetID: UUID) {
         if isHost {
             applyVote(voterID: localPlayerID, targetID: targetID)
@@ -107,6 +121,8 @@ final class ImpostorViewModel {
         }
     }
 
+    /// Starts the next round on the host or invokes the game completion callback after the final
+    /// round.
     func nextRoundOrFinish() {
         guard isHost else { return }
         if isLastRound {
@@ -116,6 +132,8 @@ final class ImpostorViewModel {
         }
     }
 
+    /// Applies a round snapshot or, on the host, processes a state request, readiness signal, or
+    /// ballot.
     func handleReceivedEvent(_ data: Data) {
         guard let action = try? JSONDecoder().decode(ImpostorNetworkAction.self, from: data) else { return }
         switch action {

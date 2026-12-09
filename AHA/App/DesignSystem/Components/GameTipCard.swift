@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A highlighted tip on a game’s catalog detail page.
 struct GameTipCard: View {
 
     let tip: String

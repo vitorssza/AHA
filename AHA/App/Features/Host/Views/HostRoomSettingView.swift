@@ -7,8 +7,11 @@
 
 import SwiftUI
 
+/// The host’s lobby for reviewing players, configuring scheduled games, and starting the
+/// session.
 struct HostRoomSettingView: View {
     
+    /// The schedule position selected for editing in the host’s lobby.
     private struct EditingSlot: Identifiable {
         let id: Int
     }

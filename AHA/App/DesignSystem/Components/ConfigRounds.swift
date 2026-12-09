@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A schedule editor control that adjusts the selected number of rounds.
 struct ConfigRounds: View {
     @Binding var rounds: Int
     

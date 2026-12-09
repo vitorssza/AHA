@@ -8,10 +8,13 @@
 import Foundation
 import Network
 
+/// The shared Bonjour service identifiers and TCP settings used by listeners, browsers, and
+/// connections.
 public enum NetworkConfiguration: Sendable {
     public static let bonjourServiceType = "_partygame._tcp"
     public static let bonjourDomain = "local."
     
+    /// Builds peer-to-peer TCP parameters with the game’s length-prefixed framer installed.
     public static func makeParameters() -> NWParameters {
         let tcpOptions = NWProtocolTCP.Options()
         tcpOptions.enableKeepalive = false

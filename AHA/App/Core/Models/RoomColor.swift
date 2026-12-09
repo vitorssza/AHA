@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// A player’s assigned palette color, with a serializable asset name and a Portuguese display
+/// label.
 public enum RoomColor: String, CaseIterable, Codable, Hashable, Sendable {
     case pink = "Pink"
     case purple = "Purple"

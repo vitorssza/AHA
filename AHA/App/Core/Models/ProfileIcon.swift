@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// An avatar choice whose raw value is the asset name stored in a player profile.
 enum ProfileIcon: String, CaseIterable, Identifiable, Codable {
     case aligator = "AligatorIcon"
     case bunny = "BunnyIcon"

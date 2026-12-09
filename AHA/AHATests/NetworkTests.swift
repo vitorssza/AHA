@@ -10,10 +10,13 @@ import Network
 import Testing
 @testable import AHA
 
+/// A test payload used to verify that network encoding preserves its fields.
 private nonisolated struct MessageTestNetwork: Codable, Equatable, Sendable {
     let text: String
 }
 
+/// Tests for Bonjour configuration, envelope encoding, connection errors, and host–guest lobby
+/// communication.
 @MainActor
 struct NetworkTests {
     

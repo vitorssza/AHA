@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The entry screen for choosing a profile, browsing the catalog, hosting a room, or finding a
+/// host.
 struct HomeView: View {
     
     @State private var coordinator = CoordinatorPath()

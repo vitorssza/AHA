@@ -6,11 +6,14 @@
 //
 
 import SwiftUI
+/// The information revealed by a secret card, either the word itself or the impostor’s theme
+/// hint.
 enum SecretCardState: Equatable {
     case word(String)
     case impostor(hint: String)
 }
 
+/// A revealable card for showing the local player’s secret word or impostor clue.
 struct ImpostorCard: View {
     let state: SecretCardState
     var textColor: Color = .button

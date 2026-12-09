@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A search result that identifies an advertised room and offers the action to join it.
 struct ListRoom: View {
     let roomName: String
     var icon: ProfileIcon = .dog

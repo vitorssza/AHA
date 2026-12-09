@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A selectable catalog card that introduces a game with its artwork and description.
 struct GameCard: View {
     let action: () -> Void
     var gameType: String = "Jogo de blefe"

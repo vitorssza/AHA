@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The end-of-session screen where the host can return to the lobby and any player can leave.
 struct PlayAgainView: View {
     var isHost: Bool = true
     var onPlayAgain: () -> Void = {}

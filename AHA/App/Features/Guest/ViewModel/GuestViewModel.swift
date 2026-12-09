@@ -8,6 +8,10 @@
 import Foundation
 import Observation
 
+/// The guest’s local copy of the host’s room and connection state.
+///
+/// It submits the player’s join request, applies room snapshots, and buffers game events until
+/// a game registers its handler.
 @Observable
 @MainActor
 final class GuestViewModel {
@@ -15,6 +19,9 @@ final class GuestViewModel {
     private(set) var connectionState: PeerConnection.State = .setup
     private(set) var room: Room?
     var errorMessage: String?
+    /// Receives game payloads.
+    ///
+    /// Installing a handler drains buffered events in arrival order.
     var onGameEvent: ((Data) -> Void)? {
         didSet {
             guard let onGameEvent, !pendingGameEvents.isEmpty else { return }
@@ -51,19 +58,24 @@ final class GuestViewModel {
         bindNetworkCallbacks()
     }
 
+    /// Starts Bonjour discovery and publishes rooms as results arrive.
     func startSearching() {
         networkService.startBrowsing()
     }
 
+    /// Stops discovery and clears the current search results.
     func stopSearching() {
         networkService.stopBrowsing()
     }
 
+    /// Discards the current discovery results and starts a new browser.
     func refreshSearch() {
         networkService.stopBrowsing()
         networkService.startBrowsing()
     }
 
+    /// Attempts a connection when a target and pending player are available and the connection is
+    /// neither preparing nor ready.
     func reconnectIfNeeded() {
         guard let targetRoom = lastTargetRoom,
               pendingPlayer != nil,
@@ -72,6 +84,9 @@ final class GuestViewModel {
         networkService.connect(to: targetRoom)
     }
 
+    /// Prepares the guest identity and connects to the chosen endpoint.
+    ///
+    /// The join request is sent when the connection becomes ready.
     func joinRoom(_ targetRoom: DiscoveredRoom, playerName: String, icon: ProfileIcon) {
         let trimmedName = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
 
@@ -85,6 +100,9 @@ final class GuestViewModel {
         networkService.connect(to: targetRoom)
     }
 
+    /// Wraps a game action in an envelope and sends it to the host.
+    ///
+    /// Transport errors propagate to the caller.
     func sendGameEvent(_ data: Data) async throws {
         let senderID = pendingPlayer?.id ?? UUID()
         let envelope = NetworkEnvelope(
@@ -95,6 +113,8 @@ final class GuestViewModel {
         try await networkService.sendToHost(envelope)
     }
 
+    /// Attempts to notify the host of the departure, disconnects, and discards the guest’s room
+    /// state and queued events.
     func leaveRoom() {
         if let player = pendingPlayer {
             Task {

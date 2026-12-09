@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The app entry point that opens the home screen when a window is created.
 @main
 struct AHAApp: App {
     var body: some Scene {

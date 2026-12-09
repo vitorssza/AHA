@@ -8,7 +8,13 @@
 import Foundation
 import Network
 
+/// One peer socket with its own connection UUID and dispatch queue.
+///
+/// It sends framed JSON envelopes and reports decoded incoming messages and connection state
+/// changes.
 public nonisolated final class PeerConnection: @unchecked Sendable, Identifiable {
+    /// The application’s representation of a peer socket’s lifecycle, including diagnostic text for
+    /// waiting and failed states.
     public enum State: Sendable, Equatable {
         case setup, preparing, ready, waiting(String), failed(String), cancelled
         
@@ -42,6 +48,7 @@ public nonisolated final class PeerConnection: @unchecked Sendable, Identifiable
             qos: .userInitiated)
     }
     
+    /// Installs state and receive handlers and starts the socket on its peer queue.
     public func start() {
         connection.stateUpdateHandler = { [weak self] newState in
             guard let self, let state = State(newState) else {
@@ -53,6 +60,7 @@ public nonisolated final class PeerConnection: @unchecked Sendable, Identifiable
         connection.start(queue: queue)
     }
     
+    /// Detaches callbacks and cancels the underlying connection.
     public func cancel() {
         onStateChange = nil
         onMessageReceived = nil
@@ -60,6 +68,9 @@ public nonisolated final class PeerConnection: @unchecked Sendable, Identifiable
         connection.cancel()
     }
     
+    /// Encodes an envelope and waits for the network stack to process the send.
+    ///
+    /// Transport and encoding errors propagate to the caller.
     public func send(_ envelope: NetworkEnvelope) async throws {
         let data = try encoder.encode(envelope)
         let message = NWProtocolFramer.Message(definition: PartyGameFramer.definition)

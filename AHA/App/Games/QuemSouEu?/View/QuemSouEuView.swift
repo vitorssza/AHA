@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The Who Am I screen for consulting player cards and letting the host advance after the group
+/// finishes a round.
 struct QuemSouEuView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: QuemSouEuViewModel

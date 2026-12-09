@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The waiting room where guests see the roster, leave the room, or enter the session started
+/// by the host.
 struct GuestLobbyView: View {
     @Environment(CoordinatorPath.self) private var coordinator
     @Environment(\.scenePhase) private var scenePhase

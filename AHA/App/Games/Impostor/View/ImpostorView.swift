@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The local player’s Impostor screen for learning the rules, viewing their clue, and moving
+/// from discussion to voting.
 struct ImpostorView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: ImpostorViewModel
@@ -136,6 +138,8 @@ struct ImpostorView: View {
     }
 }
 
+/// The round result showing whether a unique highest vote identified the impostor, with
+/// advancement controls for the host.
 private struct ImpostorResultView: View {
     var viewModel: ImpostorViewModel
 

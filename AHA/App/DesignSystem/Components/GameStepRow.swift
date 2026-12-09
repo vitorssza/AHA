@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// An illustrated instruction in a catalog game’s list of steps.
 struct GameStepRow: View {
 
     let number: Int

@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The audience’s charades screen, showing the performer and theme while players guess the
+/// word.
 struct MimicaGuesserView: View {
     let currentRound: Int
     let totalRounds: Int

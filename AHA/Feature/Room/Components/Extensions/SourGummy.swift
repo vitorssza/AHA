@@ -8,7 +8,9 @@
 
 import SwiftUI
 
+/// Maps semantic text styles to scalable Sour Gummy fonts.
 extension Font {
+    /// A weight of the Sour Gummy typeface, identified by its custom font name.
     enum SourGummyWeight: String {
         case thin = "SourGummy-Black_Thin"
         case extraLight = "SourGummy-Black_ExtraLight"
@@ -21,6 +23,8 @@ extension Font {
         case black = "SourGummy-Black"
     }
     
+    /// Returns the Sour Gummy face and base size for a semantic text style, respecting Dynamic
+    /// Type.
     static func sourGummy(
         _ style: Font.TextStyle,
         weight: SourGummyWeight? = nil

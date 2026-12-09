@@ -7,11 +7,13 @@
 
 import SwiftUI
 
+/// The configuration and player-list sections of the host room screen.
 enum RoomTab: String, CaseIterable{
     case configure = "Configurar"
     case player = "Jogadores"
 }
 
+/// A selector for switching between room settings and the player roster.
 struct RoomSegmentedControl: View{
     @Binding var selectedTab: RoomTab
     var body: some View{

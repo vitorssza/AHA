@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// An illustrated prompt displaying the word to be acted out.
 struct MimicoPerson: View {
     let word: String
     

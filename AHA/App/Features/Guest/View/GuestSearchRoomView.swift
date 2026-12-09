@@ -8,6 +8,7 @@
 import Network
 import SwiftUI
 
+/// The guest’s list of advertised rooms, with actions to refresh discovery and join a host.
 struct GuestSearchRoomView: View {
     @Environment(CoordinatorPath.self) private var coordinator
     

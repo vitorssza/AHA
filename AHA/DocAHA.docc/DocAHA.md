@@ -6,8 +6,8 @@ A party game app.
 
 AHA manages rooms, players, and a schedule of game rounds.
 
-This documentation introduces the core models, the game catalog,
-and communication between the host and guests.
+Start with the architecture overview, then follow the source folders below.
+The Games and Features articles group models, views, and view models by game or feature.
 
 ## Topics
 
@@ -15,14 +15,26 @@ and communication between the host and guests.
 
 - <doc:Architecture>
 
-### Core Models
+### Infrastructure
 
-- ``Room``
-- ``Player``
-- ``GameSchedule``
-- ``SessionPhase``
+- <doc:Infrastructure>
 
-### Game Catalog
+### Games
 
-- ``GameModule``
-- ``GameRegistry``
+- <doc:Games>
+
+### Features
+
+- <doc:Features>
+
+### Extensions
+
+- <doc:Extensions>
+
+### Core
+
+- <doc:Core>
+
+### Coordinator
+
+- <doc:Coordinator>

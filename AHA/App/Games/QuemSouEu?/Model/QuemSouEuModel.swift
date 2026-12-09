@@ -7,6 +7,8 @@
 
 import Foundation
 
+/// The synchronized Who Am I round, mapping players to secret identities and tracking the
+/// shuffled turn order and active position.
 public struct QuemSouEuModel: Codable, Equatable, Sendable {
     public var round: Int
     public var totalRounds: Int
@@ -15,17 +17,21 @@ public struct QuemSouEuModel: Codable, Equatable, Sendable {
     public var turnOrder: [UUID]
     public var activeTurnIndex: Int
 
+    /// The player at the current position in the turn order, or nil if the index is invalid.
     public var activePlayerID: UUID? {
         guard turnOrder.indices.contains(activeTurnIndex) else { return nil }
         return turnOrder[activeTurnIndex]
     }
 }
 
+/// A request for the current Who Am I round or a snapshot containing its assignments and turn
+/// order.
 public enum QuemSouEuNetworkAction: Codable, Sendable {
     case syncState(QuemSouEuModel)
     case requestState
 }
 
+/// The tutorial steps that introduce hidden identities, questions, and guesses in Who Am I.
 enum QuemSouModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(

@@ -8,6 +8,10 @@
 import Foundation
 import Network
 
+/// A Bonjour search result carrying a host endpoint, display name, and optional advertised
+/// avatar and color.
+///
+/// Selecting it supplies the connection destination.
 public struct DiscoveredRoom: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
@@ -32,6 +36,10 @@ public struct DiscoveredRoom: Identifiable, Hashable, Sendable {
     }
 }
 
+/// Discovers advertised rooms and manages the guest’s single connection to a host.
+///
+/// Discovery stops once the connection is ready, and callbacks deliver decoded envelopes to the
+/// guest feature.
 @MainActor
 public final class GuestNetworkService {
     public private(set) var discoveredRooms: [DiscoveredRoom] = []
@@ -50,6 +58,7 @@ public final class GuestNetworkService {
     
     public init() {}
     
+    /// Starts a Bonjour browser for advertised game rooms and publishes sorted discovery results.
     public func startBrowsing() {
         stopBrowsing()
         let descriptor = NWBrowser.Descriptor.bonjourWithTXTRecord(
@@ -75,6 +84,7 @@ public final class GuestNetworkService {
         newBrowser.start(queue: browserQueue)
     }
     
+    /// Cancels browsing and publishes an empty result list.
     public func stopBrowsing() {
         browser?.stateUpdateHandler = nil
         browser?.browseResultsChangedHandler = nil
@@ -84,6 +94,7 @@ public final class GuestNetworkService {
         onRoomsUpdated?([])
     }
     
+    /// Replaces the current host socket with a connection to the selected room’s endpoint.
     public func connect(to room: DiscoveredRoom) {
         hostConnection?.cancel()
         
@@ -111,12 +122,16 @@ public final class GuestNetworkService {
         peer.start()
     }
     
+    /// Sends an envelope over the current host socket.
+    ///
+    /// Throws if the socket is absent or the send fails.
     public func sendToHost(_ envelope: NetworkEnvelope) async throws {
         guard let hostConnection else { throw NetworkServiceError.notConnectedToHost
         }
         try await hostConnection.send(envelope)
     }
     
+    /// Stops discovery, cancels the host socket, and publishes the cancelled connection state.
     public func disconnect() {
         stopBrowsing()
         hostConnection?.cancel()

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// An avatar image presented on a colored card at the requested size.
 struct CardIcon: View {
     let iconName: String
     let backgroundColor: Color

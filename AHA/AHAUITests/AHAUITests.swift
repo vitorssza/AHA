@@ -7,6 +7,7 @@
 
 import XCTest
 
+/// Launch checks and startup performance measurements for the application.
 final class AHAUITests: XCTestCase {
 
     override func setUpWithError() throws {

@@ -7,6 +7,8 @@
 
 import Foundation
 
+/// A charades round snapshot identifying the performer, the word to act out, its theme, and
+/// progress through the scheduled rounds.
 public struct MimicaGameState: Codable, Equatable, Sendable {
     public var round: Int
     public var totalRounds: Int
@@ -15,12 +17,15 @@ public struct MimicaGameState: Codable, Equatable, Sendable {
     public var mimicPlayerID: UUID
 }
 
+/// A charades event carrying a state request, a round snapshot, or the performer’s request to
+/// finish.
 public enum MimicaNetworkAction: Codable, Sendable {
     case syncState(MimicaGameState)
     case finishRound(senderID: UUID)
     case requestState
 }
 
+/// The tutorial steps for acting out a prompt and guessing it from gestures.
 enum MimicaModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(

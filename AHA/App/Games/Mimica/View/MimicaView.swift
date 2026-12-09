@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The charades screen that presents the tutorial and the local role, and lets the performer
+/// finish the round.
 struct MimicaView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: MimicaViewModel

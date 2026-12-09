@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The list of available game guides from which players open a game’s instructions.
 struct CatalogView: View {
     
     @Environment(CoordinatorPath.self) private var coordinator
