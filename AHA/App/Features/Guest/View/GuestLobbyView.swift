@@ -57,7 +57,7 @@ struct GuestLobbyView: View {
                 // Grade em colmeia/anel com as cores vindas do Host
                 CardArrangement(
                     isInRoom: true,
-                    selectedIcon: .constant(.bunny),
+                    selectedIcon: .constant(.dog),
                     players: players
                 )
 

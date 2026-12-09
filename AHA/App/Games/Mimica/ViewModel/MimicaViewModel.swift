@@ -71,9 +71,10 @@ final class MimicaViewModel {
     }
 
     func finishCurrentRound() {
+        guard isLocalPlayerMimic else { return }
         if isHost {
             nextRoundOrFinish()
-        } else if isLocalPlayerMimic {
+        } else {
             sendAction(.finishRound(senderID: localPlayerID))
         }
     }

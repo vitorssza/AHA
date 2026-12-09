@@ -23,7 +23,7 @@ struct CardArrangement: View {
     }
     
     private var selectionGridView: some View {
-        let orderedIcons: [ProfileIcon] = [.bunny, .raven, .aligator, .dog, .pigeon, .elephant]
+        let orderedIcons: [ProfileIcon] = [.dog, .raven, .aligator, .bunny, .pigeon, .elephant]
         
         return LazyVGrid(columns: columns, spacing: 10) {
             ForEach(orderedIcons) { icon in
@@ -93,7 +93,7 @@ struct CardArrangement: View {
 
 #Preview("1. Seleção de Perfil (3x2)") {
     struct SelectionPreviewWrapper: View {
-        @State private var selectedIcon: ProfileIcon = .bunny
+        @State private var selectedIcon: ProfileIcon = .dog
         
         var body: some View {
             ZStack {
@@ -135,7 +135,7 @@ struct CardArrangement: View {
             
             CardArrangement(
                 isInRoom: true,
-                selectedIcon: .constant(.bunny),
+                selectedIcon: .constant(.dog),
                 players: mockPlayers
             )
         }

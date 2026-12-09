@@ -117,7 +117,7 @@ struct NetworkTests {
             $0.name == hostName
         })
         guestViewModel.joinRoom(
-            discovered, playerName: "Convidado", icon: .bunny)
+            discovered, playerName: "Convidado", icon: .dog)
         
         #expect(await awaiting {
             guestViewModel.isInRoom &&

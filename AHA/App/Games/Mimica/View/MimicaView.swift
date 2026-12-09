@@ -10,7 +10,18 @@ import SwiftUI
 struct MimicaView: View {
     @State var viewModel: MimicaViewModel
     var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
-    @State private var showTutorial = true
+    @State private var showTutorial: Bool
+    @State private var showAdvanceConfirmation = false
+
+    init(
+        viewModel: MimicaViewModel,
+        showTutorial: Bool = true,
+        onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
+    ) {
+        self._viewModel = State(initialValue: viewModel)
+        self._showTutorial = State(initialValue: showTutorial)
+        self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
+    }
 
     var body: some View {
         Group {
@@ -98,10 +109,21 @@ struct MimicaView: View {
                 fontStyle: .title3,
                 isFullWidth: true
             ) {
-                viewModel.finishCurrentRound()
+                showAdvanceConfirmation = true
             }
-            .padding(.horizontal, 48)
+            .padding(.horizontal, 85)
             .padding(.bottom, 24)
+            .alert(
+                viewModel.isLastRound
+                    ? "Confirma que alguém acertou e deseja finalizar?"
+                    : "Confirma que alguém acertou e deseja ir para a próxima rodada?",
+                isPresented: $showAdvanceConfirmation
+            ) {
+                Button("Cancelar", role: .cancel) {}
+                Button("Confirmar") {
+                    viewModel.finishCurrentRound()
+                }
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .gameBackground()
@@ -119,5 +141,16 @@ struct MimicaView: View {
         totalRounds: 3,
         theme: .general
     )
-    MimicaView(viewModel: vm)
+    let forcedState = MimicaGameState(
+        round: 1,
+        totalRounds: 3,
+        themeHint: "Ações",
+        secretWord: "Andar de Bicicleta",
+        mimicPlayerID: p1.id
+    )
+    if let data = try? JSONEncoder().encode(MimicaNetworkAction.syncState(forcedState)) {
+        vm.handleReceivedEvent(data)
+    }
+
+    return MimicaView(viewModel: vm, showTutorial: false)
 }

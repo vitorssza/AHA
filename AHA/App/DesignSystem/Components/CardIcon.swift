@@ -5,13 +5,6 @@
 //  Created by Juan Gabriel Borsacchi Marques on 02/12/26.
 //
 
-//
-//  CardIcon.swift
-//  AHA
-//
-//  Created by Juan Gabriel Borsacchi Marques on 02/12/26.
-//
-
 import SwiftUI
 
 struct CardIcon: View {

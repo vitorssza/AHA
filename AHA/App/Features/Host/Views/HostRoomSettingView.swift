@@ -36,12 +36,56 @@ struct HostRoomSettingView: View {
         self.autoStartHosting = autoStartHosting
     }
     
-    var body: some View{
-        ZStack{
+    var body: some View {
+        ZStack {
             Color("BackgroundColor").noise(opacity: 0.1)
                 .ignoresSafeArea()
             
-            VStack(spacing: 30){
+            ScrollView {
+                VStack(spacing: 24) {
+                    if selectedTab == .configure {
+                        Text("Crie sua sequência de jogos")
+                            .font(.callout)
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                            .padding(.vertical, 16)
+                        
+                        HStack(spacing: 12) {
+                            ForEach(0..<3, id: \.self) { index in
+                                let scheduled = viewModel.schedule.indices.contains(index)
+                                ? viewModel.schedule[index]
+                                : nil
+                                
+                                GameSlotCard(
+                                    num: index + 1,
+                                    scheduledGame: scheduled
+                                ) {
+                                    editingSlot = EditingSlot(id: index)
+                                }
+                            }
+                        }
+                    } else {
+                        Text("Jogadores da sala")
+                            .font(.sourGummy(.title3))
+                            .foregroundStyle(.white)
+                            .padding(.top, 8)
+                        
+                        CardArrangement(
+                            isInRoom: true,
+                            selectedIcon: .constant(.bunny),
+                            players: viewModel.players
+                        )
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 28)
+                .padding(.bottom, 12)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+        }
+        .safeAreaInset(edge: .top) {
+            VStack(spacing: 20) {
                 Text(viewModel.room.roomName)
                     .font(.sourGummy(.largeTitle))
                     .padding(.top, 50)
@@ -54,62 +98,28 @@ struct HostRoomSettingView: View {
                             showExitConfirmation = true
                         } label: {
                             Text("Sair")
-                                .padding(.horizontal, 18)
-                                .padding(.vertical, 10)
-                                .font(.sourGummy(.title2))
+                                .font(.sourGummy(.callout))
                                 .foregroundStyle(.white)
-                                .background(
-                                    Color(.button)
-                                )
+                                .padding(.horizontal, 18)
+                                .padding(.vertical, 8)
+                                .background(Color(.button))
                                 .clipShape(Capsule())
-                        }.buttonStyle(.plain)
-                    }
-                
-                RoomSegmentedControl(
-                    selectedTab: $selectedTab
-                )
-                if selectedTab == .configure{
-                    
-                    Text("Crie sua sequência de jogos")
-                        .font(.sourGummy(.title3))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                    
-                    HStack(spacing: 12){
-                        ForEach(0..<3, id: \.self) { index in
-                            let scheduled = viewModel.schedule.indices.contains(index)
-                            ? viewModel.schedule[index]
-                            : nil
-                            
-                            GameSlotCard(num: index + 1,
-                            scheduledGame: scheduled
-                            ){
-                                editingSlot = EditingSlot(id: index)
-                            }
                         }
                     }
-                } else {
-                    Text("Jogadores da sala")
-                        .font(.sourGummy(.title3))
-                        .foregroundStyle(.white)
-                        .padding()
-                    
-                    CardArrangement(
-                        isInRoom: true,
-                        selectedIcon: .constant(.bunny),
-                        players: viewModel.players)
-                }
                 
-                Spacer()
+                RoomSegmentedControl(selectedTab: $selectedTab)
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 12)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 24) {
+                Text("\(viewModel.playerCount) Jogadores")
+                    .font(.sourGummy(.title3))
+                    .fontWeight(.bold)
+                    .foregroundStyle(.white)
                 
-                VStack(spacing: 32) {
-                    Text("\(viewModel.playerCount) Jogadores")
-                        .font(.sourGummy(.title3))
-                        .fontWeight(.bold)
-                        .foregroundStyle(.white)
-                    
-                    let canStart = !viewModel.schedule.isEmpty
+                let canStart = !viewModel.schedule.isEmpty
 
                     CustomButton(
                         title: "Iniciar jogo",
@@ -123,9 +133,9 @@ struct HostRoomSettingView: View {
                     .padding(.horizontal, 85)
                     .disabled(!canStart)
                 }
+                .disabled(!canStart)
             }
             .padding(.horizontal, 28)
-            .padding(.top, 12)
             .padding(.bottom, 24)
         }
         .navigationBarBackButtonHidden(true)
@@ -146,7 +156,6 @@ struct HostRoomSettingView: View {
             }
         }
         .sheet(item: $editingSlot) { slot in
-            
             let currentSchedule = viewModel.schedule.indices.contains(slot.id)
             ? viewModel.schedule[slot.id]
             : nil
@@ -202,4 +211,3 @@ struct HostRoomSettingView: View {
     )
     .environment(CoordinatorPath())
 }
-

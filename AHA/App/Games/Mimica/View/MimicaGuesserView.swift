@@ -68,7 +68,7 @@ struct MimicaGuesserView: View {
 
             Spacer()
 
-                Text("Aguarde a rodada terminar...")
+                Text("Aguarde quem faz a mimica terminar...")
                     .font(.sourGummy(.callout))
                     .foregroundStyle(.black.opacity(0.75))
                     .padding(.bottom, 24)
