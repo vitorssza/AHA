@@ -29,9 +29,11 @@ struct PlayAgainView: View {
                         backgroundColor: Color("ButtonColor"),
                         foregroundColor: .white,
                         fontStyle: .title3,
-                        isFullWidth: false,
+                        isFullWidth: true,
                         action: onPlayAgain
                     )
+                    .padding(.horizontal, 85)
+                    
                 } else {
                     Text("Aguardando o Host...")
                         .font(.sourGummy(.callout))
@@ -44,9 +46,10 @@ struct PlayAgainView: View {
                     backgroundColor: .white,
                     foregroundColor: .black,
                     fontStyle: .title3,
-                    isFullWidth: false,
+                    isFullWidth: true,
                     action: { showExitConfirmation = true }
                 )
+                .padding(.horizontal, 85)
             }
             .padding(.bottom, 32)
         }

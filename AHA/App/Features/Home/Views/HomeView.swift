@@ -11,7 +11,7 @@ struct HomeView: View {
     
     @State private var coordinator = CoordinatorPath()
     @State private var username: String = ""
-    @State private var selectedIcon: ProfileIcon = .bunny
+    @State private var selectedIcon: ProfileIcon = .dog
     
     var body: some View {
         NavigationStack(path: $coordinator.path){
@@ -20,11 +20,14 @@ struct HomeView: View {
                     .font(.custom("LuckiestGuy-Regular", size: 64))
                     .foregroundStyle(.black)
                 
-                Text("Escolha o seu personagem e nome")
-                    .font(.sourGummy(.headline))
-                    .foregroundStyle(.black)
-                    .frame(width: 200)
-                    .multilineTextAlignment(.center)
+                VStack(spacing: -4) {
+                    Text("Escolha o seu")
+                    Text("personagem e nome")
+                }
+                .font(.sourGummy(.headline))
+                .foregroundStyle(.black)
+                .frame(width: 200)
+                .multilineTextAlignment(.center)
                 
                 AvatarUser(username: $username, selectedIcon: $selectedIcon)
             }
@@ -80,9 +83,6 @@ struct HomeView: View {
                             .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
-//                    .buttonStyle(.borderedProminent)
-//                    .buttonBorderShape(.circle)
-//                    .tint(.pink)
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
