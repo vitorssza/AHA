@@ -76,7 +76,7 @@ struct HomeView: View {
                         coordinator.push(.catalog)
                     } label: {
                         Image(systemName: "gamecontroller.fill")
-                            .font(.body)
+                            .font(.subheadline)
                             .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
                             .background(Color.button)

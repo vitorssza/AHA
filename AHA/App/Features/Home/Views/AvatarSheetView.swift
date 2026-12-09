@@ -14,6 +14,7 @@ struct AvatarSheetView: View {
     var body: some View {
         VStack {
             Text("Escolha seu avatar")
+                .fontWeight(.semibold)
             
             CardArrangement(
                 isInRoom: false,
