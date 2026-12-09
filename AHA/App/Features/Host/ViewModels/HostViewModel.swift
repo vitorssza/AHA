@@ -8,6 +8,10 @@
 import Foundation
 import Observation
 
+/// The owner of the room roster, schedule, and session phase on the host.
+///
+/// It associates connections with players and broadcasts a new room snapshot when shared state
+/// changes.
 @Observable
 @MainActor
 final class HostViewModel {
@@ -46,6 +50,7 @@ final class HostViewModel {
     private let maxPlayers = 8
     private let disconnectGraceSeconds: UInt64 = 30
 
+    /// Whether the room has at least two players and a nonempty schedule.
     var canStartSession: Bool {
         !room.schedule.isEmpty && room.players.count >= minPlayers
     }
@@ -87,6 +92,9 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
+    /// Removes a departing player immediately in the lobby or on explicit leave.
+    ///
+    /// An unexpected disconnect during play starts a grace period.
     private func removePlayer(forPeerID peerID: UUID, immediate: Bool = false) {
         guard let playerID = peerToPlayerID.removeValue(forKey: peerID) else {
             return
@@ -156,6 +164,7 @@ final class HostViewModel {
         }
     }
     
+    /// Advertises the host’s room name, icon, and assigned color for nearby guests to discover.
     func startRoom() {
         guard !isHosting else {
             return
@@ -171,6 +180,7 @@ final class HostViewModel {
         }
     }
     
+    /// Cancels pending player removals, broadcasts the session-ending message, and stops hosting.
     func closeRoom() {
         let service = networkService
         let hostID = hostPlayer.id
@@ -190,6 +200,8 @@ final class HostViewModel {
         }
     }
     
+    /// Replaces an existing slot or appends an entry when fewer than three slots are occupied, then
+    /// publishes the schedule.
     func setGame(_ game: GameSchedule, at slotIndex: Int) {
         if room.schedule.indices.contains(slotIndex) {
             room.schedule[slotIndex] = game
@@ -202,6 +214,7 @@ final class HostViewModel {
         }
     }
 
+    /// Removes the indicated slot and publishes the resulting schedule if the index exists.
     func removeGame(at slotIndex: Int) {
         guard room.schedule.indices.contains(slotIndex) else { return }
         room.schedule.remove(at: slotIndex)
@@ -210,6 +223,8 @@ final class HostViewModel {
         }
     }
 
+    /// Moves the room to the first scheduled game once the minimum roster and schedule requirements
+    /// are met.
     func startSession() {
         guard canStartSession else { return }
         room.phase = .playing(gameIndex: 0)
@@ -227,6 +242,8 @@ final class HostViewModel {
         return "Jogador \(number)"
     }
 
+    /// Advances the schedule index, marking the session finished when the current entry was the
+    /// last.
     func advanceToNextGame() {
         guard case .playing(let currentIndex) = room.phase else { return }
         let nextIndex = currentIndex + 1
@@ -240,6 +257,8 @@ final class HostViewModel {
         }
     }
 
+    /// Returns the room to the lobby with its roster and schedule, clearing pending disconnect
+    /// timers and markers.
     func playAgain() {
         pendingDisconnectTasks.values.forEach { $0.cancel() }
         pendingDisconnectTasks.removeAll()
@@ -250,6 +269,7 @@ final class HostViewModel {
         }
     }
 
+    /// Wraps the current game’s payload in an envelope and broadcasts it to connected guests.
     func sendGameEvent(_ data: Data) async {
         let envelope = NetworkEnvelope(
             senderID: hostPlayer.id,
@@ -259,6 +279,8 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
+    /// Reconciles a join with an existing player or peer before assigning a new guest a name,
+    /// color, and roster position.
     private func registerGuest(incomingPlayer: inout Player, peerID: UUID) {
         let trimmedName = incomingPlayer.name.trimmingCharacters(in: .whitespacesAndNewlines)
 

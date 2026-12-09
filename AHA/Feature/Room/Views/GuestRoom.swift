@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A placeholder guest room screen that displays the room background.
 struct GuestRoom: View {
     var body: some View {
         ZStack {

@@ -8,6 +8,8 @@
 
 import SwiftUI
 
+/// The ballot where a player chooses and confirms one suspect and sees how many votes are
+/// outstanding.
 struct ImpostorVotingView: View {
     let players: [Player]
     let localPlayerID: UUID

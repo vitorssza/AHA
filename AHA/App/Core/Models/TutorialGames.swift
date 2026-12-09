@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// One illustrated instruction in a game’s tutorial carousel.
 struct TutorialGames: Identifiable {
     let id = UUID()
     let jogonome: String

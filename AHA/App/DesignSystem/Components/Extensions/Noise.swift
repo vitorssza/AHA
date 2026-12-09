@@ -9,6 +9,7 @@ import SwiftUI
 import CoreImage
 import CoreImage.CIFilterBuiltins
 
+/// The cached monochrome noise tile used by the texture overlay.
 private enum NoiseGenerator {
     static let texture: Image? = {
         let context = CIContext()
@@ -30,7 +31,10 @@ private enum NoiseGenerator {
     }()
 }
 
+/// Adds a tiled grain overlay to SwiftUI views.
 extension View {
+    /// Overlays a cached, tiled noise texture at the requested opacity while preserving touch
+    /// handling.
     func noise(opacity: Double = 0.15) -> some View {
         self.overlay {
             if let noise = NoiseGenerator.texture {

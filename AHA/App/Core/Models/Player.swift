@@ -7,6 +7,10 @@
 
 import Foundation
 
+/// A participant in a room snapshot.
+///
+/// The player UUID identifies the participant across connections, while the avatar and assigned
+/// color identify them on screen.
 public struct Player: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var name: String

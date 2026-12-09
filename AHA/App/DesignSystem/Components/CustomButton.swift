@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// A configurable action button that displays a title using the supplied appearance and invokes
+/// its action when selected.
 struct CustomButton: View {
     var title: String
     var backgroundColor: Color = Color("ButtonColor")

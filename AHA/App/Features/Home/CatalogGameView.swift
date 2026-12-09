@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The detail page for one catalog game, including its introduction, instructions, and tip.
 struct CatalogGameView: View {
 
     @Environment(CoordinatorPath.self) private var coordinator

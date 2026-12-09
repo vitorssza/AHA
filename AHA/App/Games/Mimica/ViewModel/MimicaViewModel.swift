@@ -8,6 +8,10 @@
 import Foundation
 import Observation
 
+/// Coordinates the word and performer for each charades round.
+///
+/// The host cycles through unused performers and checks the sender of a finish request against
+/// the current performer.
 @Observable
 @MainActor
 final class MimicaViewModel {
@@ -56,16 +60,20 @@ final class MimicaViewModel {
         self.onFinishGame = onFinishGame
     }
 
+    /// Starts the first round on the host and publishes its initial state.
     func startGame() {
         guard isHost else { return }
         startNewRound(round: 1)
     }
 
+    /// Asks the host to resend its current round snapshot when called on a guest.
     func requestState() {
         guard !isHost else { return }
         sendAction(.requestState)
     }
 
+    /// Requests the initial snapshot up to ten times at half-second intervals, stopping when state
+    /// arrives or the task is cancelled.
     func requestStateWhileNil() async {
         guard !isHost else { return }
         for _ in 0..<10 {
@@ -75,6 +83,8 @@ final class MimicaViewModel {
         }
     }
 
+    /// Refreshes the roster and redraws the current round on the host if the performer left and
+    /// another player remains.
     func updatePlayers(_ newPlayers: [Player]) {
         self.players = newPlayers
         guard isHost, let currentMimicID = state?.mimicPlayerID else { return }
@@ -83,6 +93,7 @@ final class MimicaViewModel {
         }
     }
 
+    /// Lets the current performer end the round directly as host or request advancement as a guest.
     func finishCurrentRound() {
         guard isLocalPlayerMimic else { return }
         if isHost {
@@ -92,6 +103,8 @@ final class MimicaViewModel {
         }
     }
 
+    /// Starts the next round on the host or invokes the game completion callback after the final
+    /// round.
     func nextRoundOrFinish() {
         guard isHost else { return }
         if isLastRound {
@@ -101,6 +114,9 @@ final class MimicaViewModel {
         }
     }
 
+    /// Applies a round snapshot or handles a host-side request.
+    ///
+    /// A finish request advances only when its sender matches the current performer.
     func handleReceivedEvent(_ data: Data) {
         guard let action = try? JSONDecoder().decode(MimicaNetworkAction.self, from: data) else { return }
         switch action {

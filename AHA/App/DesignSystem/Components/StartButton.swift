@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The host’s start-session control, enabled when the room is ready for play.
 struct StartButton: View {
     
     let isEnabled: Bool

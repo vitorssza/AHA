@@ -7,11 +7,14 @@
 
 import Foundation
 
+/// The shared snapshot of a multiplayer room, including its roster, schedule, session phase,
+/// and temporarily disconnected players.
 public struct Room: Codable, Hashable, Sendable {
     public var roomName: String
     public var players: [Player]
     public var schedule: [GameSchedule]
     public var phase: SessionPhase
+    /// Players retained in the roster during the host’s disconnect grace period.
     public var disconnectedPlayerIDs: Set<UUID> = []
     
     public init(
@@ -28,6 +31,8 @@ public struct Room: Codable, Hashable, Sendable {
         self.disconnectedPlayerIDs = disconnectedPlayerIDs
     }
     
+    /// The scheduled entry at the active index, or nil in the lobby, after completion, or when the
+    /// index is out of bounds.
     public var currentGame: GameSchedule? {
         guard case .playing(let index) = phase,
               schedule.indices.contains(index) else {

@@ -8,6 +8,8 @@
 import Foundation
 import Network
 
+/// Preserves message boundaries on the TCP stream by prefixing every encoded envelope with its
+/// four-byte, big-endian length.
 public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, Sendable {
     public static let label = "PartyGameFramer"
     public static let definition = NWProtocolFramer.Definition(implementation: PartyGameFramer.self)
@@ -25,6 +27,7 @@ public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, 
     public func wakeup(framer: NWProtocolFramer.Instance) {}
     public func cleanup(framer: NWProtocolFramer.Instance) {}
     
+    /// Writes the length prefix followed by the outbound message bytes.
     public func handleOutput(
         framer: NWProtocolFramer.Instance,
         message: NWProtocolFramer.Message,
@@ -43,6 +46,7 @@ public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, 
         }
     }
     
+    /// Parses a length prefix and delivers the indicated bytes as one complete message.
     public func handleInput(framer: NWProtocolFramer.Instance) -> Int {
         let headerSize = MemoryLayout<UInt32>.size
         

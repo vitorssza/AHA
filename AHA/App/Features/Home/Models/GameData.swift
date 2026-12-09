@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// The built-in catalog entries displayed by the home feature.
 struct GameData {
     
     static let allGames: [GameInfo] = [

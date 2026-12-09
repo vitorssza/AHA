@@ -8,6 +8,9 @@
 
 import Foundation
 
+/// A selectable category of prompts.
+///
+/// The general category draws from the six concrete themes.
 public enum WordTheme: String, CaseIterable, Codable, Identifiable, Sendable {
     case animals = "Animais"
     case professions = "Profissões"
@@ -20,6 +23,9 @@ public enum WordTheme: String, CaseIterable, Codable, Identifiable, Sendable {
     public var id: String { rawValue }
 }
 
+/// The Portuguese prompt pools shared by the games.
+///
+/// Callers supply their previously used words to reduce repeats across rounds.
 public enum WordCatalog {
     private static let wordsByTheme: [WordTheme: [String]] = [
         .animals: [
@@ -54,6 +60,9 @@ public enum WordCatalog {
         ]
     ]
     
+    /// Draws a word and returns its concrete theme.
+    ///
+    /// A general-theme draw selects the category before selecting a word within it.
     public static func randomEntry(
         for theme: WordTheme,
         excluding usedWords: Set<String> = []
@@ -66,6 +75,7 @@ public enum WordCatalog {
         return (word, chosenTheme)
     }
 
+    /// Returns the category’s word pool, combining every concrete category for the general theme.
     public static func words(for theme: WordTheme) -> [String] {
         if theme == .general {
             return wordsByTheme.values.flatMap { $0 }
@@ -73,6 +83,8 @@ public enum WordCatalog {
         return wordsByTheme[theme] ?? []
     }
 
+    /// Chooses an unused word when possible, reusing the full pool when all candidates have been
+    /// drawn.
     public static func randomWord(
         for theme: WordTheme,
         excluding usedWords: Set<String> = []

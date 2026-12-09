@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The profile sheet for selecting and confirming a player avatar.
 struct AvatarSheetView: View {
     @Binding var selectedIcon: ProfileIcon
     @Environment(\.dismiss) private var dismiss

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The home profile control for editing the player name and choosing an avatar.
 struct AvatarUser: View {
     @Binding var username: String
     @Binding var selectedIcon: ProfileIcon

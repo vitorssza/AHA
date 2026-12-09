@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The session screen that presents the scheduled game for the current room phase and exposes
+/// rules, connection status, and exit controls.
 struct GameSessionView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showExitConfirmation: Bool = false
@@ -222,6 +224,7 @@ struct GameSessionView: View {
     }
 }
 
+/// Connects the current room roster and event callbacks to one Impostor game instance.
 private struct ImpostorGameContainer: View {
     @State private var viewModel: ImpostorViewModel
     let players: [Player]
@@ -281,6 +284,7 @@ private struct ImpostorGameContainer: View {
     }
 }
 
+/// Connects the current room roster and event callbacks to one Who Am I game instance.
 private struct QuemSouEuGameContainer: View {
     @State private var viewModel: QuemSouEuViewModel
     let players: [Player]
@@ -336,6 +340,7 @@ private struct QuemSouEuGameContainer: View {
     }
 }
 
+/// Connects the current room roster and event callbacks to one charades game instance.
 private struct MimicaGameContainer: View {
     @State private var viewModel: MimicaViewModel
     let players: [Player]

@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// A textured game backdrop with a sloping boundary between the dark upper area and white lower
+/// area.
 struct GameBackground: View {
     var leftSplitRatio: CGFloat = 0.53
     var rightSplitRatio: CGFloat = 0.45
@@ -45,7 +47,9 @@ struct GameBackground: View {
     }
 }
 
+/// Supplies the shared backdrop for game screens.
 extension View {
+    /// Places the shared textured, split-color game background behind this view.
     func gameBackground() -> some View {
         ZStack {
             GameBackground()

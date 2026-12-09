@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The identity, appearance, word visibility, and highlight state of one player’s Who Am I
+/// card.
 struct WhoAmICardItem: Identifiable, Equatable {
     let id: UUID
     let displayName: String
@@ -17,6 +19,7 @@ struct WhoAmICardItem: Identifiable, Equatable {
     var isHighlighted: Bool = false
 }
 
+/// A paged collection of the players’ identity cards for a Who Am I round.
 struct WhoAmICard: View {
     let items: [WhoAmICardItem]
 
@@ -158,6 +161,8 @@ struct WhoAmICard: View {
     }
 }
 
+/// The individual player card that displays an identity or hides the word according to its
+/// presentation state.
 private struct WhoAmIPageCard: View {
     let items: [WhoAmICardItem]
     let pageIndicator: String

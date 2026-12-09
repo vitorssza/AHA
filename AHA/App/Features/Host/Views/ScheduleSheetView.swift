@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The editor for choosing a slot’s game, round count, and theme or removing an existing entry.
 struct ScheduleSheetView: View {
     @Environment(\.dismiss) private var dismiss
     

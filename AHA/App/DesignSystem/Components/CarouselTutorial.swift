@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// The paged introduction and instructions for a game, with a completion action for leaving the
+/// tutorial.
 struct CarouselTutorial: View {
     let carousel: [TutorialGames]
     var onClose: () -> Void = {}

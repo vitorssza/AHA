@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A schedule editor control for choosing the word category used by a game.
 struct ConfigTheme: View {
     @Binding var selectedTheme: String
     private let themes: [String] = (

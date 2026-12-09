@@ -6,6 +6,9 @@
 //
 import Foundation
 
+    /// A destination in the home navigation stack.
+    ///
+    /// A catalog detail route carries the selected game’s presentation data.
     enum AppRouter: Hashable {
         case home
         case catalog

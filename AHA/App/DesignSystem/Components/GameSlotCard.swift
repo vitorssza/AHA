@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// A numbered schedule slot that shows its configured game or offers an empty slot for editing.
 struct GameSlotCard: View{
     let num: Int
     var scheduledGame: GameSchedule? = nil

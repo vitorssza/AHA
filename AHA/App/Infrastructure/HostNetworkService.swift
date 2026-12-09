@@ -8,6 +8,7 @@
 import Foundation
 import Network
 
+/// A send failure caused by a missing host connection or an unknown peer ID.
 public enum NetworkServiceError: LocalizedError, Sendable {
     case peerNotFound, notConnectedToHost
     
@@ -21,6 +22,10 @@ public enum NetworkServiceError: LocalizedError, Sendable {
     }
 }
 
+/// Advertises a Bonjour room, accepts incoming peers, and delivers envelopes to one or more
+/// connections.
+///
+/// Connection UUIDs identify sockets independently of player identities.
 @MainActor
 public final class HostNetworkService {
     public private(set) var isHosting: Bool = false
@@ -41,6 +46,7 @@ public final class HostNetworkService {
     
     public init() {}
     
+    /// Starts a listener and advertises the room with optional host avatar and color metadata.
     public func startHosting(
         roomName: String,
         hostIconRaw: String? = nil,
@@ -74,6 +80,7 @@ public final class HostNetworkService {
         newListener.start(queue: listenerQueue)
     }
     
+    /// Cancels peer connections and the listener, then updates the hosting state.
     public func stopHosting() {
         connections.values.forEach {
             $0.cancel()
@@ -89,6 +96,9 @@ public final class HostNetworkService {
         }
     }
     
+    /// Sends to one peer.
+    ///
+    /// Throws if the peer ID is unknown or the transport fails.
     public func send(_ envelope: NetworkEnvelope, to peerID: UUID) async throws {
         guard let peer = connections[peerID] else {
             throw NetworkServiceError.peerNotFound
@@ -96,6 +106,9 @@ public final class HostNetworkService {
         try await peer.send(envelope)
     }
     
+    /// Sends concurrently to all connections except the optional excluded peer.
+    ///
+    /// Individual send failures are ignored.
     public func broadcast(_ envelope: NetworkEnvelope, excluding excludedPeerID: UUID? = nil) async {
         let targets = connections.filter { $0.key != excludedPeerID }.map(\.value)
         await withTaskGroup(of: Void.self) { group in
@@ -107,6 +120,7 @@ public final class HostNetworkService {
         }
     }
     
+    /// Closes the peer’s socket and reports the removal to the room owner.
     public func disconnectPeer(_ peerID: UUID) {
         removePeer(peerID, cancelSocket: true)
     }

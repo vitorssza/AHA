@@ -9,6 +9,9 @@ import Foundation
 import Observation
 import SwiftUI
 
+/// Deals words to players on the host and derives identity cards for each device.
+///
+/// A local reveal flag controls whether the player sees their own assignment.
 @Observable
 @MainActor
 final class QuemSouEuViewModel {
@@ -63,16 +66,20 @@ final class QuemSouEuViewModel {
         self.onFinishGame = onFinishGame
     }
 
+    /// Starts the first round on the host and publishes its initial state.
     func startGame() {
         guard isHost else { return }
         startNewRound(round: 1)
     }
 
+    /// Asks the host to resend its current round snapshot when called on a guest.
     func requestState() {
         guard !isHost else { return }
         sendAction(.requestState)
     }
 
+    /// Requests the initial snapshot up to ten times at half-second intervals, stopping when state
+    /// arrives or the task is cancelled.
     func requestStateWhileNil() async {
         guard !isHost else { return }
         for _ in 0..<10 {
@@ -82,10 +89,13 @@ final class QuemSouEuViewModel {
         }
     }
 
+    /// Updates the roster used to display cards while preserving the current deal and turn order.
     func updatePlayers(_ newPlayers: [Player]) {
         self.players = newPlayers
     }
 
+    /// Moves the host’s active turn forward, wraps at the end of the turn order, and broadcasts the
+    /// updated round.
     func nextTurn() {
         guard isHost, var current = state, !current.turnOrder.isEmpty else { return }
         current.activeTurnIndex = (current.activeTurnIndex + 1) % current.turnOrder.count
@@ -93,6 +103,8 @@ final class QuemSouEuViewModel {
         broadcast(current)
     }
 
+    /// Starts the next round on the host or invokes the game completion callback after the final
+    /// round.
     func nextRoundOrFinish() {
         guard isHost else { return }
         if isLastRound {
@@ -102,6 +114,8 @@ final class QuemSouEuViewModel {
         }
     }
 
+    /// Processes a state request or snapshot, also accepting a directly encoded round model from
+    /// the earlier message format.
     func handleReceivedEvent(_ data: Data) {
         if let action = try? JSONDecoder().decode(QuemSouEuNetworkAction.self, from: data) {
             switch action {

@@ -7,6 +7,8 @@
 
 import Foundation
 
+/// The room’s progress from the lobby through a zero-based schedule index to the end of the
+/// session.
 public enum SessionPhase: Codable, Hashable, Sendable {
     case lobby
     case playing(gameIndex: Int)

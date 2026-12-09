@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// The opening tutorial page that introduces the selected game before its instructions.
 struct CarouselFirstView: View {
     var gameTitle: String = "JOGO DO IMPOSTOR"
 

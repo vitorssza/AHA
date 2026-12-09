@@ -7,7 +7,13 @@
 
 import Foundation
 
+/// The outer message exchanged by peers.
+///
+/// Its kind determines how to interpret the payload, while its ID, sender, and timestamp
+/// describe the transmission.
 public nonisolated struct NetworkEnvelope: Codable, Sendable, Identifiable {
+    /// The room or game operation carried by an envelope, used by the recipient to select a payload
+    /// handler.
     public enum MessageKind: String, Codable, Sendable {
         case joinRequest, roomSnapshot, scheduleUpdated, sessionStarted
         case gameEvent, nextGame, sessionEnded, playerLeft
@@ -33,6 +39,8 @@ public nonisolated struct NetworkEnvelope: Codable, Sendable, Identifiable {
         self.payload = payload
     }
     
+    /// Encodes a structured value into the payload of a new envelope using the supplied JSON
+    /// encoder.
     public static func make<T: Encodable>(
         senderID: UUID,
         kind: MessageKind,
@@ -42,6 +50,9 @@ public nonisolated struct NetworkEnvelope: Codable, Sendable, Identifiable {
         NetworkEnvelope(senderID: senderID, kind: kind, payload: try encoder.encode(content))
     }
     
+    /// Decodes the payload as the requested type.
+    ///
+    /// Throws if the payload does not match that type.
     public func decode<T: Decodable>(
         _ type: T.Type,
         decoder: JSONDecoder = JSONDecoder()) throws -> T {
