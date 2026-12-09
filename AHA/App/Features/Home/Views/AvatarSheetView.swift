@@ -26,9 +26,10 @@ struct AvatarSheetView: View {
                 backgroundColor: Color("ButtonColor"),
                 foregroundColor: .white,
                 fontStyle: .title3,
-                isFullWidth: false,
+                isFullWidth: true,
                 action: { dismiss() }
             )
+            .padding(.horizontal, 85)
             .padding(.top)
         }
     }

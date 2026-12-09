@@ -51,11 +51,16 @@ struct CarouselTutorial: View {
                         Image(listas.image)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxWidth: 250)
+                            .frame(maxWidth: 250, maxHeight: 250)
                             .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.top, 50)
+                        
+                        Spacer()
                         
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 64)
+                    .padding(.horizontal, 24)
                     .tag(index + 1)
                 }
             }
@@ -77,9 +82,10 @@ struct CarouselTutorial: View {
                     backgroundColor: Color(.button),
                     foregroundColor: .white,
                     fontStyle: .title3,
-                    isFullWidth: false,
+                    isFullWidth: true,
                     action: onClose
                 )
+                .padding(.horizontal, 85)
             }
             .padding(.bottom, 24)
         }

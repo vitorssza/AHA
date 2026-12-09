@@ -89,7 +89,7 @@ struct ImpostorView: View {
                     viewModel.requestVote()
                 }
                 .disabled(hasRequestedVote)
-                .padding(.horizontal, 48)
+                .padding(.horizontal, 85)
             }
             .padding(.bottom, 24)
         }
@@ -197,7 +197,7 @@ private struct ImpostorResultView: View {
                 ) {
                     viewModel.nextRoundOrFinish()
                 }
-                .padding(.horizontal, 40)
+                .padding(.horizontal, 85)
                 .padding(.bottom, 24)
             } else {
                 Text("Aguarde o Host avançar...")

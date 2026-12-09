@@ -116,10 +116,11 @@ struct HostRoomSettingView: View {
                         backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
                         foregroundColor: .white,
                         fontStyle: .title3,
-                        isFullWidth: false
+                        isFullWidth: true
                     ) {
                         viewModel.startSession()
                     }
+                    .padding(.horizontal, 85)
                     .disabled(!canStart)
                 }
             }

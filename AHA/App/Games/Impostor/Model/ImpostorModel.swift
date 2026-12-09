@@ -35,7 +35,7 @@ enum ImpostorModel {
            
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
-            title: "Dê pistas sem entregar o seu papel",
+            title: "Dê pistas sem se entregar",
             description: "Na sua vez, faça uma pergunta que te ajude identificar o impostor entre o grupo.",
             image:"caminho"),
         

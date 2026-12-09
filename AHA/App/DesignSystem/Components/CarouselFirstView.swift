@@ -47,7 +47,6 @@ struct CarouselFirstView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 64)
-            .padding(.leading, 8)
             .padding(.horizontal, 24)
         }
     }

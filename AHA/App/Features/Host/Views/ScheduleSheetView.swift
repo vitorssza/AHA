@@ -58,7 +58,7 @@ struct ScheduleSheetView: View {
                     backgroundColor: Color(.button),
                     foregroundColor: .white,
                     fontStyle: .title3,
-                    isFullWidth: false
+                    isFullWidth: true
                 ) {
                     let scheduleItem = GameSchedule(
                         id: existingGame ?? UUID(),
@@ -69,6 +69,7 @@ struct ScheduleSheetView: View {
                     onAdd(scheduleItem)
                     dismiss()
                 }
+                .padding(.horizontal, 85)
 
                 if existingGame != nil, let onDelete {
                     Button(role: .destructive) {
