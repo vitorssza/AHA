@@ -5,7 +5,6 @@
 //  Created by Juan Gabriel Borsacchi Marques on 07/12/26.
 //
 
-
 import SwiftUI
 
 struct GameSessionView: View {
@@ -140,10 +139,12 @@ struct GameSessionView: View {
                     .padding(.top, 8)
                 }
             }
-            .fullScreenCover(isPresented: $showRules) {
+            .sheet(isPresented: $showRules) {
                 CarouselTutorial(carousel: tutorialSteps(for: schedule.idGame)) {
                     showRules = false
                 }
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
             }
             .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
                 Button("Cancelar", role: .cancel) {}

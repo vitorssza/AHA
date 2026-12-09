@@ -20,7 +20,7 @@ struct GameData {
         gameType: "Jogo de Blefe",
         gameName: "Impostor",
         gameDescription: "Confie nas pistas.\nDesconfie de todos.",
-        gameCardImg: "ImpostorCard",
+        gameCardImg: "ImpostorIcon",
         backgroundColor: .cardPink,
 
         introductionTitle: "Uma palavra. Um impostor.",
@@ -53,11 +53,11 @@ struct GameData {
 
         gameType: "Jogo do Adivinha",
 
-        gameName: "Quem sou eu?",
+        gameName: "Quem\nsou eu?",
 
-        gameDescription: "Descubra quem são\nas pessoas.",
+        gameDescription: "Descubra sua identidade.",
 
-        gameCardImg: "WhoAmICard",
+        gameCardImg: "WhoAmIIcon",
 
         backgroundColor: .cardPurple,
 
@@ -92,17 +92,17 @@ struct GameData {
 
         gameType: "Jogo do Adivinha",
 
-        gameName: "Jogo da mímica",
+        gameName: "Mímica",
 
-        gameDescription: "Confie nas pistas.\nDesconfie de todos.",
+        gameDescription: "Faça os outros adivinharem.",
 
-        gameCardImg: "MimicCard",
+        gameCardImg: "MimicIcon",
 
         backgroundColor: .cardBlue,
 
         introductionTitle: "Uma palavra. Muitos gestos.",
 
-        introductionDescription: "Descubra a palavra secreta interpretando-a com gestos e movimentos, sem usar a voz.",
+        introductionDescription: "Faça gestos e movimentos sem falar para que os outros adivinhem!",
 
         steps: [
             GameStep(

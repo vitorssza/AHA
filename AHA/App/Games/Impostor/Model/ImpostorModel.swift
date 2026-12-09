@@ -30,7 +30,7 @@ enum ImpostorModel {
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
             title: "Veja a sua palavra",
-            description: "Todos recebem a mesma palavra, menos o impostor,que não sabe qual é.",
+            description: "Todos recebem a mesma palavra, menos o impostor, que não sabe qual é.",
             image:"codigo"),
            
         TutorialGames(
