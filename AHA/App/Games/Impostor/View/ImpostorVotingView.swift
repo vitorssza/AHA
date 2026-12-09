@@ -22,8 +22,8 @@ struct ImpostorVotingView: View {
     private var remainingVotesText: String {
         switch remainingVotes {
         case 0: return "Todos votaram!"
-        case 1: return "Falta 1 pessoa votar"
-        default: return "Faltam \(remainingVotes) pessoas votarem"
+        case 1: return "Falta 1 jogador votar"
+        default: return "Faltam \(remainingVotes) jogadores votarem"
         }
     }
 
@@ -87,7 +87,7 @@ struct ImpostorVotingView: View {
                     .foregroundStyle(.white)
 
                     Text("Toque em uma pessoa para votar.\nVocê confirma antes de enviar.")
-                        .font(.sourGummy(.subheadline))
+                        .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
@@ -148,7 +148,7 @@ struct ImpostorVotingView: View {
                         showVoteConfirmation = true
                     }
                     .disabled(selectedPlayerID == nil || hasConfirmed)
-                    .padding(.horizontal, 36)
+                    .padding(.horizontal, 85)
                 }
                 .padding(.bottom, 16)
             }

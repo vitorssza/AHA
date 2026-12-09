@@ -67,5 +67,5 @@ struct AvatarUser: View {
 }
 
 #Preview {
-    AvatarUser(username: .constant(""), selectedIcon: .constant(.bunny))
+    AvatarUser(username: .constant(""), selectedIcon: .constant(.dog))
 }

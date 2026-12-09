@@ -145,7 +145,7 @@ struct GuestSearchRoomView: View {
     let vm = GuestViewModel(discoveredRooms: mockRooms)
     return GuestSearchRoomView(
         playerName: "Juan",
-        selectedIcon: .bunny,
+        selectedIcon: .dog,
         viewModel: vm,
         autoStartBrowsing: false
     )

@@ -92,12 +92,12 @@ struct ImpostorCard: View {
             .font(.sourGummy(.title))
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.black)
+            .foregroundStyle(.button)
             .padding(.horizontal, 32)
             .padding(.vertical, 12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(.black, lineWidth: 2.5)
+                    .stroke(.button, lineWidth: 2.5)
             )
             .rotationEffect(.degrees(-6))
     }

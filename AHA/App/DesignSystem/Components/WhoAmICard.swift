@@ -25,8 +25,8 @@ struct WhoAmICard: View {
     @State private var isRevealed: Bool = false
 
     private var pages: [[WhoAmICardItem]] {
-        stride(from: 0, to: items.count, by: 4).map {
-            Array(items[$0..<min($0 + 4, items.count)])
+        stride(from: 0, to: items.count, by: 3).map {
+            Array(items[$0..<min($0 + 3, items.count)])
         }
     }
 
@@ -58,7 +58,7 @@ struct WhoAmICard: View {
         }
         .padding(.horizontal, 28)
         .padding(.bottom, 16)
-        .frame(height: 500)
+        .frame(height: 400)
     }
 
     private var coverCard: some View {
@@ -67,8 +67,7 @@ struct WhoAmICard: View {
                 Text("CONFIDENCIAL")
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
-                    .padding(.top, 14)
-                    .padding(.bottom, 10)
+                    .padding(.top)
 
                 Rectangle()
                     .fill(.black)
@@ -98,7 +97,7 @@ struct WhoAmICard: View {
                 Text("TOQUE PARA REVELAR PALAVRAS")
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
-                    .padding(.vertical, 12)
+                    .padding(.bottom, 10)
             }
             .padding(.horizontal, 18)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -256,7 +255,9 @@ private struct WhoAmIPageCard: View {
         WhoAmICardItem(id: UUID(), displayName: "Vitor", avatarSymbol: "RavenIcon", backgroundColor: .purple, word: "Pato Donald"),
         WhoAmICardItem(id: UUID(), displayName: "Você", avatarSymbol: "AligatorIcon", backgroundColor: .green, word: "", isWordHidden: true),
         WhoAmICardItem(id: UUID(), displayName: "Ana", avatarSymbol: "PigeonIcon", backgroundColor: .teal, word: "Shrek"),
-        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Mario")
+        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Mario"),
+        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Zelda"),
+        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Luigi")
     ]
 
     ZStack {
