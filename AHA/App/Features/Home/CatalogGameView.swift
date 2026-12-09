@@ -38,6 +38,7 @@ struct CatalogGameView: View {
                             .foregroundStyle(.white)
 
                         Text(game.introductionDescription)
+                            .font(.callout)
                             .foregroundStyle(.secondary)
                     }
 

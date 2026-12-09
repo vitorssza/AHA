@@ -17,7 +17,7 @@ struct GameCard: View {
     
     var body: some View {
         Button(action: action){
-            HStack(){
+            HStack(spacing: 0){
                 VStack(alignment: .leading, spacing: 2){
                     Text(gameType)
                         .font(.footnote)
@@ -26,14 +26,19 @@ struct GameCard: View {
                     Text(gameName)
                         .font(.largeTitle)
                         .fontWeight(.bold)
+                        .lineHeight(.multiple(factor: 0.95))
                     Text(gameDescription)
                         .font(.callout)
                         .multilineTextAlignment(.leading)
+                        .padding(.top)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 18)
                 .foregroundStyle(.white)
                 Image(gameCardImg)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 180, height: 200, alignment: .bottomTrailing)
             }
             .frame(maxWidth: .infinity, minHeight: 170, maxHeight: 170)
             .background(Color(backgroundColor))
@@ -50,18 +55,18 @@ struct GameCard: View {
              gameType: "Jogo de Blefe",
              gameName: "Impostor",
              gameDescription: "Confie nas pistas. \nDeconfie dos outros.",
-             gameCardImg: "ImpostorCard",
+             gameCardImg: "ImpostorIcon",
              backgroundColor: .pink)
     GameCard(action: {},
              gameType: "Jogo de advinha",
              gameName: "Quem sou eu?",
              gameDescription: "Descubra quem é você.",
-             gameCardImg: "ImpostorCard",
+             gameCardImg: "WhoAmIIcon",
              backgroundColor: .pink)
     GameCard(action: {},
              gameType: "Jogo de Advinha",
              gameName: "Mimica",
              gameDescription: "Descubra quem são as pessoas.",
-             gameCardImg: "ImpostorCard",
+             gameCardImg: "MimicIcon",
              backgroundColor: .pink)
 }
