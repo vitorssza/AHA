@@ -29,7 +29,7 @@ struct CarouselFirstView: View {
                     .foregroundStyle(.black)
                     .padding(.bottom, 8)
 
-                Text("Chegou a hora de conhecer as regras do jogo. Leia com cuidado e se prepare\npara partida.")
+                Text("Chegou a hora de conhecer\nas regras do jogo. Leia\ncom cuidado e se prepare\npara partida.")
                     .font(.body)
                     .fontWeight(.medium)
                     .foregroundStyle(.black)
