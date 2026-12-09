@@ -7,7 +7,10 @@
 
 import Foundation
 
-/// The built-in catalog entries displayed by the home feature.
+/// GameData provides information for our game catalog.
+///
+/// Each ``GameInfo`` entry contains the title, artwork, and description shown on a catalog card. When a player selects the card, the detail screen uses the same entry to display the introduction, instructions, and gameplay tip.
+///
 struct GameData {
     
     static let allGames: [GameInfo] = [

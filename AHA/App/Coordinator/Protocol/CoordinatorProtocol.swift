@@ -7,8 +7,8 @@
 
 import Foundation
 
-/// The navigation operations a coordinator provides for pushing routes, going back, and
-/// returning to the root.
+/// The navigation operations a coordinator provides for pushing routes, going back, and returning to the root.
+
 protocol CoordinatorProtocol{
     associatedtype Route : Hashable
     
