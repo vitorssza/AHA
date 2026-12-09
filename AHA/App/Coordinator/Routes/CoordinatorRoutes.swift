@@ -6,9 +6,14 @@
 //
 import Foundation
 
-    /// A destination in the home navigation stack.
-    ///
-    /// A catalog detail route carries the selected game’s presentation data.
+/// A destination in the app’s home navigation stack.
+///
+/// `CoordinatorPath` stores these routes in navigation order. When a route
+/// is pushed, `HomeView` presents its corresponding screen.
+///
+/// The routes identify a screen by themselves. The `catalogGame(_:)` route
+/// also carries the selected `GameInfo` so the detail screen can display
+/// that game’s rules and instructions.
     enum AppRouter: Hashable {
         case home
         case catalog

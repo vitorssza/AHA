@@ -7,16 +7,16 @@
 
 import SwiftUI
 
-/// One titled, illustrated instruction on a game’s catalog detail page.
+/// A single instruction in a game's catalog guide.
+///
+/// The title names the action, the description explains it to the player, and the icon identifies it visually.
 struct GameStep: Hashable {
     let title: String
     let description: String
     let icon: String
 }
 
-/// The card and detail-page content for a catalog game.
-///
-/// The catalog route carries this value when the player selects a game.
+/// The catalog card displays the game's category, name, short description, artwork, and background color. When a player selects the card, the catalog route carries this same value to the detail screen, which presents the introduction, the ordered instructions, and a gameplay tip.
 struct GameInfo: Hashable {
 
     let gameType: String
@@ -24,11 +24,8 @@ struct GameInfo: Hashable {
     let gameDescription: String
     let gameCardImg: String
     let backgroundColor: Color
-
     let introductionTitle: String
     let introductionDescription: String
-
     let steps: [GameStep]
-
     let tip: String
 }
