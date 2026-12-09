@@ -23,6 +23,7 @@ final class GuestViewModel {
             events.forEach { onGameEvent($0) }
         }
     }
+    var onReconnected: (() -> Void)?
 
     var isInRoom: Bool { room != nil }
     var localPlayerID: UUID? { pendingPlayer?.id }
@@ -66,7 +67,8 @@ final class GuestViewModel {
     func reconnectIfNeeded() {
         guard let targetRoom = lastTargetRoom,
               pendingPlayer != nil,
-              connectionState != .ready else { return }
+              connectionState != .ready,
+              connectionState != .preparing else { return }
         networkService.connect(to: targetRoom)
     }
 
@@ -125,7 +127,10 @@ final class GuestViewModel {
             self.connectionState = state
 
             if state == .ready {
-                Task { await self.sendJoinRequest() }
+                Task {
+                    await self.sendJoinRequest()
+                    self.onReconnected?()
+                }
             } else if case .failed = state {
                 Task {
                     try? await Task.sleep(for: .seconds(1))

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct QuemSouEuView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: QuemSouEuViewModel
     var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
     @State private var showTutorial = true
@@ -74,10 +75,19 @@ struct QuemSouEuView: View {
                     viewModel.nextRoundOrFinish()
                 }
             }
-            .onAppear {
+            .task {
                 onTutorialVisibilityChanged?(showTutorial)
-                if viewModel.state == nil {
-                    viewModel.startGame()
+                if viewModel.isHost {
+                    if viewModel.state == nil {
+                        viewModel.startGame()
+                    }
+                } else {
+                    await viewModel.requestStateWhileNil()
+                }
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active && !viewModel.isHost {
+                    viewModel.requestState()
                 }
             }
             .onChange(of: showTutorial) { _, isVisible in

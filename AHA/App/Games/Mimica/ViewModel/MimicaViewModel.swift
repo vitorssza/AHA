@@ -13,7 +13,7 @@ import Observation
 final class MimicaViewModel {
     private(set) var state: MimicaGameState?
 
-    let players: [Player]
+    private(set) var players: [Player]
     let localPlayerID: UUID
     let isHost: Bool
     let totalRounds: Int
@@ -61,12 +61,25 @@ final class MimicaViewModel {
         startNewRound(round: 1)
     }
 
+    func requestState() {
+        guard !isHost else { return }
+        sendAction(.requestState)
+    }
+
     func requestStateWhileNil() async {
         guard !isHost else { return }
         for _ in 0..<10 {
             guard state == nil, !Task.isCancelled else { return }
             sendAction(.requestState)
             try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    func updatePlayers(_ newPlayers: [Player]) {
+        self.players = newPlayers
+        guard isHost, let currentMimicID = state?.mimicPlayerID else { return }
+        if !newPlayers.isEmpty && !newPlayers.contains(where: { $0.id == currentMimicID }) {
+            startNewRound(round: currentRound)
         }
     }
 

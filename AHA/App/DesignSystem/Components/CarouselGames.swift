@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CarouselGames: View {
     @Binding var selectedGame: GameID
+    @State private var isAnimating: Bool = false
     
     private let games = GameID.allCases
     
@@ -35,20 +36,27 @@ struct CarouselGames: View {
         .overlay {
             HStack {
                 arrowButton(arrow: "LeftCarousel", isVisible: currentIndex > 0) {
-                    withAnimation(.snappy) {
-                        selectedGame = games[currentIndex - 1]
-                    }
+                    move(by: -1)
                 }
                 
                 Spacer()
                 
                 arrowButton(arrow: "RightCarousel", isVisible: currentIndex < games.count - 1) {
-                    withAnimation(.snappy) {
-                        selectedGame = games[currentIndex + 1]
-                    }
+                    move(by: 1)
                 }
             }
             .padding(.horizontal, 12)
+        }
+    }
+
+    private func move(by offset: Int) {
+        let targetIndex = currentIndex + offset
+        guard !isAnimating, games.indices.contains(targetIndex) else { return }
+        isAnimating = true
+        selectedGame = games[targetIndex]
+        Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            isAnimating = false
         }
     }
     

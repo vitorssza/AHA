@@ -41,7 +41,14 @@ final class HostViewModel {
     private let networkService: HostNetworkService
     private let hostPlayer: Player
     private var peerToPlayerID: [UUID: UUID] = [:]
+    private var pendingDisconnectTasks: [UUID: Task<Void, Never>] = [:]
+    let minPlayers = 2
     private let maxPlayers = 8
+    private let disconnectGraceSeconds: UInt64 = 30
+
+    var canStartSession: Bool {
+        !room.schedule.isEmpty && room.players.count >= minPlayers
+    }
     
     init(
         hostName: String,
@@ -80,13 +87,35 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
-    private func removePlayer(forPeerID peerID: UUID) {
+    private func removePlayer(forPeerID peerID: UUID, immediate: Bool = false) {
         guard let playerID = peerToPlayerID.removeValue(forKey: peerID) else {
             return
         }
-        room.players.removeAll() { $0.id == playerID }
+
+        if immediate || room.phase == .lobby {
+            pendingDisconnectTasks.removeValue(forKey: playerID)?.cancel()
+            room.disconnectedPlayerIDs.remove(playerID)
+            room.players.removeAll { $0.id == playerID }
+            Task {
+                await broadcastRoom()
+            }
+            return
+        }
+
+        room.disconnectedPlayerIDs.insert(playerID)
         Task {
-            await broadcastRoom() }
+            await broadcastRoom()
+        }
+
+        pendingDisconnectTasks[playerID]?.cancel()
+        pendingDisconnectTasks[playerID] = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(self?.disconnectGraceSeconds ?? 30))
+            guard let self, !Task.isCancelled else { return }
+            self.pendingDisconnectTasks.removeValue(forKey: playerID)
+            self.room.disconnectedPlayerIDs.remove(playerID)
+            self.room.players.removeAll { $0.id == playerID }
+            await self.broadcastRoom()
+        }
     }
     
     private func handleEnvelope(from peerID: UUID, envelope: NetworkEnvelope) {
@@ -99,7 +128,7 @@ final class HostViewModel {
             registerGuest(incomingPlayer: &incomingPlayer, peerID: peerID)
             
         case .playerLeft:
-            removePlayer(forPeerID: peerID)
+            removePlayer(forPeerID: peerID, immediate: true)
 
         case .gameEvent:
             onGameEvent?(envelope.payload)
@@ -119,7 +148,7 @@ final class HostViewModel {
         }
         
         networkService.onPeerDisconnected = { [weak self] peerID in
-            self?.removePlayer(forPeerID: peerID)
+            self?.removePlayer(forPeerID: peerID, immediate: false)
         }
         
         networkService.onError = { [weak self] message in
@@ -143,8 +172,10 @@ final class HostViewModel {
     }
     
     func closeRoom() {
-        let service =  networkService
+        let service = networkService
         let hostID = hostPlayer.id
+        pendingDisconnectTasks.values.forEach { $0.cancel() }
+        pendingDisconnectTasks.removeAll()
         peerToPlayerID.removeAll()
         isHosting = false
         Task {
@@ -180,7 +211,7 @@ final class HostViewModel {
     }
 
     func startSession() {
-        guard !room.schedule.isEmpty else { return }
+        guard canStartSession else { return }
         room.phase = .playing(gameIndex: 0)
         Task {
             await broadcastRoom()
@@ -210,6 +241,9 @@ final class HostViewModel {
     }
 
     func playAgain() {
+        pendingDisconnectTasks.values.forEach { $0.cancel() }
+        pendingDisconnectTasks.removeAll()
+        room.disconnectedPlayerIDs.removeAll()
         room.phase = .lobby
         Task {
             await broadcastRoom()
@@ -230,6 +264,8 @@ final class HostViewModel {
 
         // CAMINHO 1: Já estava na sala (mesmo player.id) -> mantém o nome antigo se veio vazio
         if let existingIndex = room.players.firstIndex(where: { $0.id == incomingPlayer.id }) {
+            pendingDisconnectTasks.removeValue(forKey: incomingPlayer.id)?.cancel()
+            room.disconnectedPlayerIDs.remove(incomingPlayer.id)
             peerToPlayerID[peerID] = incomingPlayer.id
             incomingPlayer.isHost = false
             incomingPlayer.assignedColor = room.players[existingIndex].assignedColor
@@ -242,6 +278,8 @@ final class HostViewModel {
         // CAMINHO 2: Já estava na sala (mesmo peerID) -> mantém o nome antigo se veio vazio
         if let existingPlayerID = peerToPlayerID[peerID],
            let index = room.players.firstIndex(where: { $0.id == existingPlayerID }) {
+            pendingDisconnectTasks.removeValue(forKey: existingPlayerID)?.cancel()
+            room.disconnectedPlayerIDs.remove(existingPlayerID)
             incomingPlayer.isHost = false
             incomingPlayer.assignedColor = room.players[index].assignedColor
             incomingPlayer.name = trimmedName.isEmpty ? room.players[index].name : trimmedName
