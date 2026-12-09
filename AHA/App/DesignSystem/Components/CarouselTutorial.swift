@@ -10,23 +10,23 @@ import SwiftUI
 struct CarouselTutorial: View {
     let carousel: [TutorialGames]
     var onClose: () -> Void = {}
-
+    
     @State private var currentPage: Int = 0
-
+    
     init(carousel: [TutorialGames], onClose: @escaping () -> Void = {}) {
         self.carousel = carousel
         self.onClose = onClose
     }
-
+    
     var body: some View {
         ZStack {
             Color("BackgroundColor")
                 .ignoresSafeArea()
-
+            
             TabView(selection: $currentPage) {
                 CarouselFirstView(gameTitle: carousel.first?.jogonome ?? "")
                     .tag(0)
-
+                
                 ForEach(Array(carousel.enumerated()), id: \.element.id) { index, listas in
                     VStack(alignment: .leading) {
                         Text(listas.jogonome)
@@ -35,33 +35,31 @@ struct CarouselTutorial: View {
                             .foregroundStyle(.button)
                             .textCase(.uppercase)
                             .padding(.bottom, 10)
-
+                        
                         Text(listas.title)
                             .font(.custom("Sour Gummy", size: 50))
                             .fontWeight(.semibold)
                             .foregroundStyle(.white)
                             .padding(.bottom, 8)
-
+                        
                         Text(listas.description)
                             .font(.body)
                             .fontWeight(.medium)
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.leading)
-                            .padding(.bottom)
-
+                        
                         Image(listas.image)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxWidth: 250)
+                            .frame(maxWidth: 250, maxHeight: 250)
                             .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.bottom)
-                            .padding(.top, 30)
-
+                            .padding(.top, 50)
+                        
                         Spacer()
+                        
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 64)
-                    .padding(.leading, 8)
                     .padding(.horizontal, 24)
                     .tag(index + 1)
                 }
@@ -78,15 +76,16 @@ struct CarouselTutorial: View {
                             .frame(width: 8, height: 8)
                     }
                 }
-
+                
                 CustomButton(
                     title: "Sair do tutorial",
                     backgroundColor: Color(.button),
                     foregroundColor: .white,
                     fontStyle: .title3,
-                    isFullWidth: false,
+                    isFullWidth: true,
                     action: onClose
                 )
+                .padding(.horizontal, 85)
             }
             .padding(.bottom, 24)
         }
@@ -95,4 +94,12 @@ struct CarouselTutorial: View {
 
 #Preview {
     CarouselTutorial(carousel: ImpostorModel.tutorialSteps)
+}
+
+#Preview {
+    CarouselTutorial(carousel: MimicaModel.tutorialSteps)
+}
+
+#Preview {
+    CarouselTutorial(carousel: QuemSouModel.tutorialSteps)
 }

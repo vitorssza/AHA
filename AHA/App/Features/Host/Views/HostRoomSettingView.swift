@@ -121,14 +121,17 @@ struct HostRoomSettingView: View {
                 
                 let canStart = !viewModel.schedule.isEmpty
 
-                CustomButton(
-                    title: "Iniciar jogo",
-                    backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
-                    foregroundColor: .white,
-                    fontStyle: .title3,
-                    isFullWidth: false
-                ) {
-                    viewModel.startSession()
+                    CustomButton(
+                        title: "Iniciar jogo",
+                        backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
+                        foregroundColor: .white,
+                        fontStyle: .title3,
+                        isFullWidth: true
+                    ) {
+                        viewModel.startSession()
+                    }
+                    .padding(.horizontal, 85)
+                    .disabled(!canStart)
                 }
                 .disabled(!canStart)
             }

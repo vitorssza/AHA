@@ -38,21 +38,27 @@ struct AvatarUser: View {
                 .font(.sourGummy(.callout))
                 .foregroundStyle(.black)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(minWidth: 8)
+                .padding(.bottom, 2)
                 
-                Button {
-                    isNameFocused = true
-                } label: {
-                    Image(systemName: "pencil.line")
-                        .foregroundStyle(.black)
+                if username.isEmpty {
+                    Button {
+                        isNameFocused = true
+                    } label: {
+                        Image(systemName: "pencil.line")
+                            .foregroundStyle(.black)
+                    }
+                    
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
             .contentShape(Rectangle())
             .onTapGesture {
                 isNameFocused = true
             }
         }
-        .padding(12)
+        .padding()
         .frame(width: 230, height: 270)
         .background(Color.white)
         .clipped()

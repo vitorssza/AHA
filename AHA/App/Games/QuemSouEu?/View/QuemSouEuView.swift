@@ -55,7 +55,7 @@ struct QuemSouEuView: View {
                     ) {
                         showAdvanceConfirmation = true
                     }
-                    .padding(.horizontal, 28)
+                    .padding(.horizontal, 85)
                     .padding(.bottom, 24)
                 } else {
                     Text("Ao final da rodada o Host irá avançar")
