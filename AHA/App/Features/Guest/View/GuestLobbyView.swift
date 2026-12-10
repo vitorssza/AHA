@@ -82,6 +82,11 @@ struct GuestLobbyView: View {
                 viewModel.reconnectIfNeeded()
             }
         }
+        .onChange(of: viewModel.isInRoom) { _, inRoom in
+            if !inRoom {
+                coordinator.pop()
+            }
+        }
         .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
             Button("Cancelar", role: .cancel) {}
             Button("Sair", role: .destructive) {
