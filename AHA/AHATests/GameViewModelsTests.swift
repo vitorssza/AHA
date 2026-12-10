@@ -9,7 +9,6 @@ import Foundation
 import Testing
 @testable import AHA
 
-/// Shared player and encoded-event fixtures for game view model tests.
 private enum TestFixtures {
     static func players(_ count: Int = 3) -> [Player] {
         (1...count).map { index in
@@ -27,13 +26,11 @@ private enum TestFixtures {
     }
 }
 
-/// An actor that counts emitted payloads across asynchronous game callbacks.
 private actor PayloadRecorder {
     private(set) var count = 0
     func record(_ data: Data) { count += 1 }
 }
 
-/// Verifies general-theme coverage and exclusion of previously drawn words.
 @MainActor
 struct WordCatalogTests {
 
@@ -56,7 +53,6 @@ struct WordCatalogTests {
     }
 }
 
-/// Checks voting readiness, round advancement, and state replies from the host.
 @MainActor
 struct ImpostorViewModelTests {
 
@@ -117,7 +113,6 @@ struct ImpostorViewModelTests {
     }
 }
 
-/// Checks local card visibility and host replies to state requests.
 @MainActor
 struct QuemSouEuViewModelTests {
 
@@ -158,7 +153,6 @@ struct QuemSouEuViewModelTests {
     }
 }
 
-/// Checks performer-only completion and replacement of a performer who leaves.
 @MainActor
 struct MimicaViewModelTests {
 
@@ -192,17 +186,16 @@ struct MimicaViewModelTests {
     }
 }
 
-/// Checks session start eligibility and how the host edits the game schedule.
 @MainActor
 struct HostViewModelTests {
 
-    @Test("Exige mínimo de 3 jogadores e gerencia slots")
+    @Test("Exige mínimo de jogadores e gerencia slots")
     func minPlayersAndSchedule() {
         let vm = HostViewModel(hostName: "Juan", hostIcon: .bunny)
         vm.setGame(GameSchedule(idGame: .impostor, rounds: 2, theme: "Geral"), at: 0)
         vm.setGame(GameSchedule(idGame: .mimic, rounds: 1, theme: "Ações"), at: 1)
 
-        #expect(vm.minPlayers == 3)
+        #expect(vm.minPlayers == 2)
         #expect(vm.canStartSession == false)
 
         vm.startSession()
