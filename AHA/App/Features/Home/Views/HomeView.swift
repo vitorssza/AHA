@@ -91,8 +91,8 @@ struct HomeView: View {
             
             .navigationDestination(for: AppRouter.self) { route in
                 switch route {
-                case .home:
-                    HomeView()
+//                case .home:
+//                    HomeView()
 
                 case .createRoom:
                     HostRoomSettingView(
@@ -112,20 +112,20 @@ struct HomeView: View {
                 case .catalogGame(let game):
                     CatalogGameView(game: game)
                     
-                case .whoamiGame:
-                    EmptyView()
-                    
-                case .mimicGame:
-                    EmptyView()
-                    
-                case .impostorGame:
-                    EmptyView()
-
-                case .gameSession:
-                    GameSessionView()
-
-                case .playAgain:
-                    PlayAgainView()
+//                case .whoamiGame:
+//                    EmptyView()
+//                    
+//                case .mimicGame:
+//                    EmptyView()
+//                    
+//                case .impostorGame:
+//                    EmptyView()
+//
+//                case .gameSession:
+//                    GameSessionView()
+//
+//                case .playAgain:
+//                    PlayAgainView()
                 }
             }
             
