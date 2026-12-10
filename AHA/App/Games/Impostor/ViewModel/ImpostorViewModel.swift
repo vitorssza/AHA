@@ -79,7 +79,7 @@ final class ImpostorViewModel {
     /// arrives or the task is cancelled.
     func requestStateWhileNil() async {
         guard !isHost else { return }
-        for _ in 0..<10 {
+        for _ in 0..<60 {
             guard state == nil, !Task.isCancelled else { return }
             sendAction(.requestState)
             try? await Task.sleep(for: .milliseconds(500))
