@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The waiting room where guests see the roster, leave the room, or enter the session started
-/// by the host.
+/// The waiting room where guests see the roster, leave the room, or enter the session started by the host.
 struct GuestLobbyView: View {
     @Environment(CoordinatorPath.self) private var coordinator
     @Environment(\.scenePhase) private var scenePhase
@@ -26,7 +25,6 @@ struct GuestLobbyView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 16) {
-                // Topo: botão voltar + nome da sala + contagem
                 ZStack(alignment: .topLeading) {
                     Button {
                         showExitConfirmation = true
@@ -56,7 +54,6 @@ struct GuestLobbyView: View {
 
                 Spacer()
 
-                // Grade em colmeia/anel com as cores vindas do Host
                 CardArrangement(
                     isInRoom: true,
                     selectedIcon: .constant(.dog),

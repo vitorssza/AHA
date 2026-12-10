@@ -60,7 +60,7 @@ struct GameSlotCard: View{
             .frame(maxWidth: .infinity)
         }
     }
-
+    
     private func slotAssetName(for gameID: GameID) -> String {
         switch gameID {
         case .whoAmI: return "QuemSouEuSlot"

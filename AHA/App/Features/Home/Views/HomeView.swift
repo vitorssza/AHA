@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The entry screen for choosing a profile, browsing the catalog, hosting a room, or finding a
-/// host.
+/// The entry screen for choosing a profile, browsing the catalog, hosting a room, or finding a host.
 struct HomeView: View {
     
     @State private var coordinator = CoordinatorPath()
@@ -91,15 +90,13 @@ struct HomeView: View {
             
             .navigationDestination(for: AppRouter.self) { route in
                 switch route {
-//                case .home:
-//                    HomeView()
-
+                    
                 case .createRoom:
                     HostRoomSettingView(
                         username: username,
                         selectedIcon: selectedIcon
                     )
-
+                    
                 case .searchRoom:
                     GuestSearchRoomView(
                         playerName: username,
@@ -108,24 +105,10 @@ struct HomeView: View {
                     
                 case .catalog:
                     CatalogView()
-
+                    
                 case .catalogGame(let game):
                     CatalogGameView(game: game)
                     
-//                case .whoamiGame:
-//                    EmptyView()
-//                    
-//                case .mimicGame:
-//                    EmptyView()
-//                    
-//                case .impostorGame:
-//                    EmptyView()
-//
-//                case .gameSession:
-//                    GameSessionView()
-//
-//                case .playAgain:
-//                    PlayAgainView()
                 }
             }
             

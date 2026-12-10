@@ -9,20 +9,20 @@ import SwiftUI
 
 /// The detail page for one catalog game, including its introduction, instructions, and tip.
 struct CatalogGameView: View {
-
+    
     @Environment(CoordinatorPath.self) private var coordinator
-
+    
     let game: GameInfo
-
+    
     var body: some View {
-
+        
         ZStack {
             Color("BackgroundColor")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
-
+            
             ScrollView {
-
+                
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 20){
                         GameCard(
@@ -33,17 +33,17 @@ struct CatalogGameView: View {
                             gameCardImg: game.gameCardImg,
                             backgroundColor: game.backgroundColor
                         )
-
+                        
                         Text(game.introductionTitle)
                             .font(.sourGummy(.title3))
                             .foregroundStyle(.white)
-
+                        
                         Text(game.introductionDescription)
                             .font(.callout)
                             .foregroundStyle(.secondary)
                     }
-
-
+                    
+                    
                     Text("PASSO A PASSO")
                         .font(.caption)
                         .tracking(2)
@@ -51,7 +51,7 @@ struct CatalogGameView: View {
                     
                     VStack(spacing: 18){
                         ForEach(game.steps.indices, id: \.self) { index in
-
+                            
                             GameStepRow(
                                 number: index + 1,
                                 title: game.steps[index].title,
@@ -77,14 +77,14 @@ struct CatalogGameView: View {
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
             }
-
+            
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     coordinator.pop()
                 } label: {
                     Image(systemName: "chevron.left")
                         .foregroundStyle(.white)
-                        
+                    
                 }
                 .buttonStyle(.plain)
             }

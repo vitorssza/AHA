@@ -15,8 +15,7 @@ private nonisolated struct MessageTestNetwork: Codable, Equatable, Sendable {
     let text: String
 }
 
-/// Tests for Bonjour configuration, envelope encoding, connection errors, and host–guest lobby
-/// communication.
+/// Tests for Bonjour configuration, envelope encoding, connection errors, and host–guest lobby communication.
 @MainActor
 struct NetworkTests {
     

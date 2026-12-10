@@ -18,7 +18,7 @@ private enum NoiseGenerator {
         
         let mono = CIFilter.colorMonochrome()
         mono.inputImage = noise.outputImage
-        mono.color = CIColor(red: 138/255, green: 138/255, blue: 138/255) // #8A8A8A
+        mono.color = CIColor(red: 138/255, green: 138/255, blue: 138/255)
         mono.intensity = 1.0
         
         let rect = CGRect(x: 0, y: 0, width: 256, height: 256)
@@ -33,8 +33,7 @@ private enum NoiseGenerator {
 
 /// Adds a tiled grain overlay to SwiftUI views.
 extension View {
-    /// Overlays a cached, tiled noise texture at the requested opacity while preserving touch
-    /// handling.
+    /// Overlays a cached, tiled noise texture at the requested opacity while preserving touch handling.
     func noise(opacity: Double = 0.15) -> some View {
         self.overlay {
             if let noise = NoiseGenerator.texture {

@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The session screen that presents the scheduled game for the current room phase and exposes
-/// rules, connection status, and exit controls.
+/// The session screen that presents the scheduled game for the current room phase and exposes rules, connection status, and exit controls.
 struct GameSessionView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showExitConfirmation: Bool = false
@@ -52,7 +51,7 @@ struct GameSessionView: View {
         self.onExitSession = onExitSession
         self.onSceneBecameActive = onSceneBecameActive
     }
-
+    
     private var connectionBannerText: String? {
         if !isHost && isReconnecting {
             return "Reconectando..."
@@ -67,125 +66,125 @@ struct GameSessionView: View {
     var body: some View {
         Group {
             switch room.phase {
-        case .lobby:
-            ZStack {
-                Color("BackgroundColor")
-                    .noise(opacity: 0.1)
-                    .ignoresSafeArea()
-                ProgressView()
-                    .tint(.white)
-            }
-            
-        case .playing(let index) where room.schedule.indices.contains(index):
-            let schedule = room.schedule[index]
-            let theme = WordTheme(rawValue: schedule.theme) ?? .general
-            
-            Group {
-                switch schedule.idGame {
-                case .impostor:
-                    ImpostorGameContainer(
-                        players: room.players,
-                        localPlayerID: localPlayerID,
-                        isHost: isHost,
-                        totalRounds: schedule.rounds,
-                        theme: theme,
-                        sendEvent: sendEvent,
-                        onRegisterEventHandler: onRegisterEventHandler,
-                        onRegisterReconnectHandler: onRegisterReconnectHandler,
-                        onNextGame: onNextGame,
-                        onExitSession: onExitSession,
-                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
-                    )
-                    
-                case .whoAmI:
-                    QuemSouEuGameContainer(
-                        players: room.players,
-                        localPlayerID: localPlayerID,
-                        isHost: isHost,
-                        totalRounds: schedule.rounds,
-                        theme: theme,
-                        sendEvent: sendEvent,
-                        onRegisterEventHandler: onRegisterEventHandler,
-                        onRegisterReconnectHandler: onRegisterReconnectHandler,
-                        onNextGame: onNextGame,
-                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
-                    )
-                    
-                case .mimic:
-                    MimicaGameContainer(
-                        players: room.players,
-                        localPlayerID: localPlayerID,
-                        isHost: isHost,
-                        totalRounds: schedule.rounds,
-                        theme: theme,
-                        sendEvent: sendEvent,
-                        onRegisterEventHandler: onRegisterEventHandler,
-                        onRegisterReconnectHandler: onRegisterReconnectHandler,
-                        onNextGame: onNextGame,
-                        onTutorialVisibilityChanged: { isShowingTutorial = $0 }
-                    )
+            case .lobby:
+                ZStack {
+                    Color("BackgroundColor")
+                        .noise(opacity: 0.1)
+                        .ignoresSafeArea()
+                    ProgressView()
+                        .tint(.white)
                 }
-            }
-            .id(schedule.id)
-            .onChange(of: schedule.id) { _, _ in
-                isShowingTutorial = true
-            }
-            .overlay(alignment: .topLeading) {
-                if !isShowingTutorial {
-                    Button {
-                        showExitConfirmation = true
-                    } label: {
-                        Text("Sair")
-                            .font(.sourGummy(.callout))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(Color(.button))
-                            .clipShape(Capsule())
+                
+            case .playing(let index) where room.schedule.indices.contains(index):
+                let schedule = room.schedule[index]
+                let theme = WordTheme(rawValue: schedule.theme) ?? .general
+                
+                Group {
+                    switch schedule.idGame {
+                    case .impostor:
+                        ImpostorGameContainer(
+                            players: room.players,
+                            localPlayerID: localPlayerID,
+                            isHost: isHost,
+                            totalRounds: schedule.rounds,
+                            theme: theme,
+                            sendEvent: sendEvent,
+                            onRegisterEventHandler: onRegisterEventHandler,
+                            onRegisterReconnectHandler: onRegisterReconnectHandler,
+                            onNextGame: onNextGame,
+                            onExitSession: onExitSession,
+                            onTutorialVisibilityChanged: { isShowingTutorial = $0 }
+                        )
+                        
+                    case .whoAmI:
+                        QuemSouEuGameContainer(
+                            players: room.players,
+                            localPlayerID: localPlayerID,
+                            isHost: isHost,
+                            totalRounds: schedule.rounds,
+                            theme: theme,
+                            sendEvent: sendEvent,
+                            onRegisterEventHandler: onRegisterEventHandler,
+                            onRegisterReconnectHandler: onRegisterReconnectHandler,
+                            onNextGame: onNextGame,
+                            onTutorialVisibilityChanged: { isShowingTutorial = $0 }
+                        )
+                        
+                    case .mimic:
+                        MimicaGameContainer(
+                            players: room.players,
+                            localPlayerID: localPlayerID,
+                            isHost: isHost,
+                            totalRounds: schedule.rounds,
+                            theme: theme,
+                            sendEvent: sendEvent,
+                            onRegisterEventHandler: onRegisterEventHandler,
+                            onRegisterReconnectHandler: onRegisterReconnectHandler,
+                            onNextGame: onNextGame,
+                            onTutorialVisibilityChanged: { isShowingTutorial = $0 }
+                        )
                     }
-                    .padding(.leading, 20)
-                    .padding(.top, 8)
                 }
-            }
-            .overlay(alignment: .topTrailing) {
-                if !isShowingTutorial {
-                    Button {
-                        showRules = true
-                    } label: {
-                        Image(systemName: "questionmark")
-                            .font(.sourGummy(.callout))
-                            .fontWeight(.bold)
-                            .foregroundStyle(.white)
-                            .frame(width: 36, height: 36)
-                            .background(Color(.button))
-                            .clipShape(Circle())
+                .id(schedule.id)
+                .onChange(of: schedule.id) { _, _ in
+                    isShowingTutorial = true
+                }
+                .overlay(alignment: .topLeading) {
+                    if !isShowingTutorial {
+                        Button {
+                            showExitConfirmation = true
+                        } label: {
+                            Text("Sair")
+                                .font(.sourGummy(.callout))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 18)
+                                .padding(.vertical, 8)
+                                .background(Color(.button))
+                                .clipShape(Capsule())
+                        }
+                        .padding(.leading, 20)
+                        .padding(.top, 8)
                     }
-                    .accessibilityLabel("Regras")
-                    .padding(.trailing, 20)
-                    .padding(.top, 8)
                 }
-            }
-            .sheet(isPresented: $showRules) {
-                CarouselTutorial(carousel: tutorialSteps(for: schedule.idGame)) {
-                    showRules = false
+                .overlay(alignment: .topTrailing) {
+                    if !isShowingTutorial {
+                        Button {
+                            showRules = true
+                        } label: {
+                            Image(systemName: "questionmark")
+                                .font(.sourGummy(.callout))
+                                .fontWeight(.bold)
+                                .foregroundStyle(.white)
+                                .frame(width: 36, height: 36)
+                                .background(Color(.button))
+                                .clipShape(Circle())
+                        }
+                        .accessibilityLabel("Regras")
+                        .padding(.trailing, 20)
+                        .padding(.top, 8)
+                    }
                 }
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
-            }
-            .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
-                Button("Cancelar", role: .cancel) {}
-                Button("Sair", role: .destructive) {
-                    onExitSession()
+                .sheet(isPresented: $showRules) {
+                    CarouselTutorial(carousel: tutorialSteps(for: schedule.idGame)) {
+                        showRules = false
+                    }
+                    .presentationDetents([.large])
+                    .presentationDragIndicator(.visible)
                 }
+                .alert("Tem certeza que deseja sair?", isPresented: $showExitConfirmation) {
+                    Button("Cancelar", role: .cancel) {}
+                    Button("Sair", role: .destructive) {
+                        onExitSession()
+                    }
+                }
+                
+            case .playing, .finished:
+                PlayAgainView(
+                    isHost: isHost,
+                    onPlayAgain: onPlayAgain,
+                    onExitSession: onExitSession
+                )
             }
-            
-        case .playing, .finished:
-            PlayAgainView(
-                isHost: isHost,
-                onPlayAgain: onPlayAgain,
-                onExitSession: onExitSession
-            )
-        }
         }
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
@@ -211,7 +210,7 @@ struct GameSessionView: View {
             }
         }
     }
-
+    
     private func tutorialSteps(for gameID: GameID) -> [TutorialGames] {
         switch gameID {
         case .impostor:

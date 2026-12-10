@@ -18,7 +18,7 @@ struct GameStep: Hashable {
 
 /// The catalog card displays the game's category, name, short description, artwork, and background color. When a player selects the card, the catalog route carries this same value to the detail screen, which presents the introduction, the ordered instructions, and a gameplay tip.
 struct GameInfo: Hashable {
-
+    
     let gameType: String
     let gameName: String
     let gameDescription: String

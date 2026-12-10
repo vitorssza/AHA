@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// An arrangement of avatar cards for selecting a profile icon or showing the players already
-/// in a room.
+/// An arrangement of avatar cards for selecting a profile icon or showing the players already in a room.
 struct CardArrangement: View {
     let isInRoom: Bool
     @Binding var selectedIcon: ProfileIcon
@@ -68,8 +67,8 @@ struct CardArrangement: View {
                     ForEach(Array(row.enumerated()), id: \.element.id) { colIndex, player in
                         let yOffset: CGFloat = {
                             guard row.count == 3, colIndex == 1 else { return 0 }
-                            if rowIndex == 0 { return -35 } // Arco para cima
-                            if rowIndex == 2 { return 35 }  // Arco invertido
+                            if rowIndex == 0 { return -35 }
+                            if rowIndex == 2 { return 35 }
                             return 0
                         }()
                         VStack(spacing: 8) {

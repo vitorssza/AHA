@@ -43,7 +43,6 @@ struct MimicoPerson: View {
                     }
                 }
                 .padding(.horizontal)
-            
         }
     }
 }

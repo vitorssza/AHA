@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The host’s lobby for reviewing players, configuring scheduled games, and starting the
-/// session.
+/// The host’s lobby for reviewing players, configuring scheduled games, and starting the session.
 struct HostRoomSettingView: View {
     
     /// The schedule position selected for editing in the host’s lobby.
@@ -131,7 +130,7 @@ struct HostRoomSettingView: View {
                     .foregroundStyle(.white)
                 
                 let canStart = viewModel.canStartSession
-
+                
                 CustomButton(
                     title: "Iniciar jogo",
                     backgroundColor: canStart ? Color(.button) : Color(white: 0.18),

@@ -15,28 +15,28 @@ struct ListRoom: View {
     var onJoin: () -> Void = {}
     
     var body: some View {
-            HStack(alignment: .center, spacing: 12) {
-                CardIcon(
-                    iconName: icon.rawValue,
-                    backgroundColor: backgroundColor,
-                    size: 69
-                )
-                Text("Sala de \n" + roomName)
-                    .font(.sourGummy(.title3))
-                    .foregroundStyle(.black)
-                Spacer()
-                CustomButton(
-                    title: "Entrar",
-                    backgroundColor: Color("ButtonColor"),
-                    foregroundColor: .white,
-                    fontStyle: .callout,
-                    isFullWidth: false,
-                    action: onJoin
-                )
-            }
-            .padding()
-            .background(.backgroundListItem)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+        HStack(alignment: .center, spacing: 12) {
+            CardIcon(
+                iconName: icon.rawValue,
+                backgroundColor: backgroundColor,
+                size: 69
+            )
+            Text("Sala de \n" + roomName)
+                .font(.sourGummy(.title3))
+                .foregroundStyle(.black)
+            Spacer()
+            CustomButton(
+                title: "Entrar",
+                backgroundColor: Color("ButtonColor"),
+                foregroundColor: .white,
+                fontStyle: .callout,
+                isFullWidth: false,
+                action: onJoin
+            )
+        }
+        .padding()
+        .background(.backgroundListItem)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 #Preview {

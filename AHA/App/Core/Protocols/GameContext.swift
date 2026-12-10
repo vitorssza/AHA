@@ -20,11 +20,11 @@ public struct GameContext: Sendable {
     public let onNextGame: @MainActor @Sendable () -> Void
     
     public init(
-    localPlayer: Player,
-    allPlayers: [Player],
-    isHost: Bool,
-    sendEvent: @escaping @Sendable (Data) async throws -> Void,
-    onNextGame: @escaping @MainActor @Sendable () -> Void
+        localPlayer: Player,
+        allPlayers: [Player],
+        isHost: Bool,
+        sendEvent: @escaping @Sendable (Data) async throws -> Void,
+        onNextGame: @escaping @MainActor @Sendable () -> Void
     ) {
         self.localPlayer = localPlayer
         self.allPlayers = allPlayers

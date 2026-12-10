@@ -22,8 +22,7 @@ final class CoordinatorPath{
         path.append(route)
     }
     
-    /// func pop removes the current destination when the navigation stack contains a route with removeLast.
-    /// we used it for back buttons.
+    /// func pop removes the current destination when the navigation stack contains a route with removeLast. We used it for back buttons.
     func pop(){
         if !path.isEmpty{
             path.removeLast()

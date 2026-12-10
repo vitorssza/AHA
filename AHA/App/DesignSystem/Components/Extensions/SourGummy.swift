@@ -5,7 +5,6 @@
 //  Created by Juan Gabriel Borsacchi Marques on 30/11/26.
 //
 
-
 import SwiftUI
 
 /// Maps semantic text styles to scalable Sour Gummy fonts.
@@ -40,8 +39,7 @@ extension Font {
         }
     }
     
-    /// Returns the Sour Gummy face and base size for a semantic text style, respecting Dynamic
-    /// Type.
+    /// Returns the Sour Gummy face and base size for a semantic text style, respecting Dynamic Type.
     static func sourGummy(
         _ style: Font.TextStyle,
         weight: SourGummyWeight? = nil

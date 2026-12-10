@@ -26,7 +26,6 @@ struct GuestSearchRoomView: View {
             
             
             VStack(spacing: 24) {
-                // Topo: botão voltar + título
                 VStack(alignment: .center, spacing: 16) {
                     Text("Salas")
                         .font(.sourGummy(.title2))
@@ -61,7 +60,6 @@ struct GuestSearchRoomView: View {
                 }
                 .padding(.top, 8)
                 
-                // Lista de salas encontradas pelo Bonjour
                 ScrollView {
                     if viewModel.discoveredRooms.isEmpty {
                         VStack(spacing: 12) {

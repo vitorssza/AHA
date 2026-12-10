@@ -22,8 +22,7 @@ public enum NetworkServiceError: LocalizedError, Sendable {
     }
 }
 
-/// Advertises a Bonjour room, accepts incoming peers, and delivers envelopes to one or more
-/// connections.
+/// Advertises a Bonjour room, accepts incoming peers, and delivers envelopes to one or more connections.
 ///
 /// Connection UUIDs identify sockets independently of player identities.
 @MainActor
@@ -54,11 +53,11 @@ public final class HostNetworkService {
     ) throws {
         stopHosting()
         let newListener = try NWListener(using: NetworkConfiguration.makeParameters())
-
+        
         var txtRecord = NWTXTRecord()
         if let hostIconRaw { txtRecord["icon"] = hostIconRaw }
         if let hostColorRaw { txtRecord["color"] = hostColorRaw }
-
+        
         newListener.service = NWListener.Service(
             name: roomName,
             type: NetworkConfiguration.bonjourServiceType,
