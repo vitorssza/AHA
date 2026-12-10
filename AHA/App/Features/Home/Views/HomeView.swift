@@ -78,7 +78,7 @@ struct HomeView: View {
                 }
             }
             .background {
-                Image("backgroundHomeView")
+                Image("BackgroundHomeView")
                     .resizable()
                     .scaledToFill()
                     .noise(opacity: 0.12)
