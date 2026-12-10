@@ -45,7 +45,7 @@ final class HostViewModel {
     private let hostPlayer: Player
     private var peerToPlayerID: [UUID: UUID] = [:]
     private var pendingDisconnectTasks: [UUID: Task<Void, Never>] = [:]
-    let minPlayers = 2
+    let minPlayers = 3
     private let maxPlayers = 8
     private let disconnectGraceSeconds: UInt64 = 30
     
