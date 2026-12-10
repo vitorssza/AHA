@@ -25,7 +25,7 @@ struct AvatarSheetView: View {
             
             CustomButton(
                 title: "Confirmar",
-                backgroundColor: Color("ButtonColor"),
+                backgroundColor: Color("colorButtonPrimary"),
                 foregroundColor: .white,
                 fontStyle: .title3,
                 isFullWidth: true,

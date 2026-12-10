@@ -23,7 +23,7 @@ struct CarouselGames: View {
             ForEach(games, id: \.self) { game in
                 Color.clear
                     .overlay {
-                        Image("\(game.rawValue)Carousel")
+                        Image("\(game.rawValue)")
                             .resizable()
                             .scaledToFit()
                     }
@@ -36,13 +36,13 @@ struct CarouselGames: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay {
             HStack {
-                arrowButton(arrow: "LeftCarousel", isVisible: currentIndex > 0) {
+                arrowButton(arrow: "iconLeftCarousel", isVisible: currentIndex > 0) {
                     move(by: -1)
                 }
                 
                 Spacer()
                 
-                arrowButton(arrow: "RightCarousel", isVisible: currentIndex < games.count - 1) {
+                arrowButton(arrow: "iconRightCarousel", isVisible: currentIndex < games.count - 1) {
                     move(by: 1)
                 }
             }

@@ -111,7 +111,7 @@ struct MimicaView: View {
             
             CustomButton(
                 title: viewModel.isLastRound ? "Finalizar" : "Próxima rodada",
-                backgroundColor: Color(.button),
+                backgroundColor: Color(.colorButtonPrimary),
                 foregroundColor: .white,
                 fontStyle: .title3,
                 isFullWidth: true
@@ -138,8 +138,8 @@ struct MimicaView: View {
 }
 
 #Preview("Mímico") {
-    let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .pink)
-    let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .yellow)
+    let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .playerPink)
+    let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .playerYellow)
     
     let vm = MimicaViewModel(
         players: [p1, p2],

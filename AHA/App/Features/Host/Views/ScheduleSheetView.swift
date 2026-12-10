@@ -56,7 +56,7 @@ struct ScheduleSheetView: View {
             VStack(spacing: 12) {
                 CustomButton(
                     title: existingGame == nil ? "Adicionar Jogo" : "Salvar Alterações",
-                    backgroundColor: Color(.button),
+                    backgroundColor: Color(.colorButtonPrimary),
                     foregroundColor: .white,
                     fontStyle: .title3,
                     isFullWidth: true
@@ -79,7 +79,7 @@ struct ScheduleSheetView: View {
                     } label: {
                         Label("Remover Jogo", systemImage: "trash")
                             .font(.sourGummy(.callout))
-                            .foregroundStyle(.button)
+                            .foregroundStyle(.colorButtonPrimary)
                             .padding(.horizontal, 36)
                             .padding(.vertical, 12)
                             .background(Color(.systemGray5))

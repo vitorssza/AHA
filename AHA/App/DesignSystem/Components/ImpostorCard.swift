@@ -15,7 +15,7 @@ enum SecretCardState: Equatable {
 /// A revealable card for showing the local player’s secret word or impostor clue.
 struct ImpostorCard: View {
     let state: SecretCardState
-    var textColor: Color = .button
+    var textColor: Color = .colorButtonPrimary
     var revealedHeader: String = "PALAVRA SECRETA:"
     @State private var isRevealed: Bool = false
     
@@ -85,7 +85,7 @@ struct ImpostorCard: View {
             )
         }
         .padding()
-        .background(.backgroundListItem)
+        .background(.colorCards)
         .clipShape(RoundedRectangle(cornerRadius: 26))
     }
     
@@ -94,12 +94,12 @@ struct ImpostorCard: View {
             .font(.sourGummy(.title))
             .fontWeight(.bold)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.button)
+            .foregroundStyle(.colorButtonPrimary)
             .padding(.horizontal, 32)
             .padding(.vertical, 12)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(.button, lineWidth: 2.5)
+                    .stroke(.colorButtonPrimary, lineWidth: 2.5)
             )
             .rotationEffect(.degrees(-6))
     }
@@ -116,12 +116,12 @@ struct ImpostorCard: View {
                 Text(word.uppercased())
                     .font(.sourGummy(.largeTitle))
                     .fontWeight(.bold)
-                    .foregroundStyle(.button)
+                    .foregroundStyle(.colorButtonPrimary)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.5)
                 
                 Rectangle()
-                    .fill(.button)
+                    .fill(.colorButtonPrimary)
                     .frame(width: 48, height: 2)
             }
             
@@ -146,7 +146,7 @@ struct ImpostorCard: View {
 #Preview("Palavra Sorteada:") {
     let entry = WordCatalog.randomEntry(for: .general)
     ZStack {
-        Color("BackgroundColor").ignoresSafeArea()
+        Color("colorBackground").ignoresSafeArea()
         ImpostorCard(state: .word(entry.word))
             .padding(24)
     }
@@ -155,7 +155,7 @@ struct ImpostorCard: View {
 #Preview("Impostor") {
     let entry = WordCatalog.randomEntry(for: .general)
     ZStack {
-        Color("BackgroundColor").ignoresSafeArea()
+        Color("colorBackground").ignoresSafeArea()
         ImpostorCard(state: .impostor(hint: entry.actualTheme.rawValue))
             .padding(24)
     }

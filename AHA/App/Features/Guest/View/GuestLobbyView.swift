@@ -20,7 +20,7 @@ struct GuestLobbyView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundColor")
+            Color("colorBackground")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
 
@@ -126,14 +126,14 @@ struct GuestLobbyView: View {
     let mockRoom = Room(
         roomName: "Sala de(a)\nPedro Teruel",
         players: [
-            Player(name: "Jogador 1", avatarSymbol: ProfileIcon.dog.rawValue, isHost: true, assignedColor: .yellow),
-            Player(name: "Jogador 2", avatarSymbol: ProfileIcon.pigeon.rawValue, assignedColor: .teal),
-            Player(name: "Jogador 3", avatarSymbol: ProfileIcon.elephant.rawValue, assignedColor: .skyBlue),
-            Player(name: "Jogador 4", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .purple),
-            Player(name: "Jogador 5", avatarSymbol: ProfileIcon.aligator.rawValue, assignedColor: .green),
-            Player(name: "Jogador 6", avatarSymbol: ProfileIcon.bunny.rawValue, assignedColor: .pink),
-            Player(name: "Jogador 7", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .coral),
-            Player(name: "Jogador 8", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .orange)
+            Player(name: "Jogador 1", avatarSymbol: ProfileIcon.dog.rawValue, isHost: true, assignedColor: .playerYellow),
+            Player(name: "Jogador 2", avatarSymbol: ProfileIcon.pigeon.rawValue, assignedColor: .playerTeal),
+            Player(name: "Jogador 3", avatarSymbol: ProfileIcon.elephant.rawValue, assignedColor: .playerSkyBlue),
+            Player(name: "Jogador 4", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .playerPurple),
+            Player(name: "Jogador 5", avatarSymbol: ProfileIcon.aligator.rawValue, assignedColor: .playerGreen),
+            Player(name: "Jogador 6", avatarSymbol: ProfileIcon.bunny.rawValue, assignedColor: .playerPink),
+            Player(name: "Jogador 7", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .playerCoral),
+            Player(name: "Jogador 8", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .playerOrange)
         ]
     )
 

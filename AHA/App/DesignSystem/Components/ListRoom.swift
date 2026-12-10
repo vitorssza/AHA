@@ -27,7 +27,7 @@ struct ListRoom: View {
             Spacer()
             CustomButton(
                 title: "Entrar",
-                backgroundColor: Color("ButtonColor"),
+                backgroundColor: Color("colorButtonPrimary"),
                 foregroundColor: .white,
                 fontStyle: .callout,
                 isFullWidth: false,
@@ -35,17 +35,17 @@ struct ListRoom: View {
             )
         }
         .padding()
-        .background(.backgroundListItem)
+        .background(.colorCards)
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 #Preview {
     ZStack {
-        Color("BackgroundColor")
+        Color("colorBackground")
             .ignoresSafeArea()
         VStack(spacing: 12) {
-            ListRoom(roomName: "Pedro Teruel", icon: .dog, backgroundColor: RoomColor.yellow.color)
-            ListRoom(roomName: "Juan", icon: .pigeon, backgroundColor: RoomColor.teal.color)
+            ListRoom(roomName: "Pedro Teruel", icon: .dog, backgroundColor: RoomColor.playerYellow.color)
+            ListRoom(roomName: "Juan", icon: .pigeon, backgroundColor: RoomColor.playerTeal.color)
         }
         .padding()
     }

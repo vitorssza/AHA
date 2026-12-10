@@ -17,7 +17,7 @@ struct CatalogGameView: View {
     var body: some View {
         
         ZStack {
-            Color("BackgroundColor")
+            Color("colorBackground")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
             

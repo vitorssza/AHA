@@ -68,7 +68,7 @@ struct GameSessionView: View {
             switch room.phase {
             case .lobby:
                 ZStack {
-                    Color("BackgroundColor")
+                    Color("colorBackground")
                         .noise(opacity: 0.1)
                         .ignoresSafeArea()
                     ProgressView()
@@ -139,7 +139,7 @@ struct GameSessionView: View {
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 18)
                                 .padding(.vertical, 8)
-                                .background(Color(.button))
+                                .background(Color(.colorButtonPrimary))
                                 .clipShape(Capsule())
                         }
                         .padding(.leading, 20)
@@ -156,7 +156,7 @@ struct GameSessionView: View {
                                 .fontWeight(.bold)
                                 .foregroundStyle(.white)
                                 .frame(width: 36, height: 36)
-                                .background(Color(.button))
+                                .background(Color(.colorButtonPrimary))
                                 .clipShape(Circle())
                         }
                         .accessibilityLabel("Regras")

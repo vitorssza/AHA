@@ -33,7 +33,7 @@ struct CardIcon: View {
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title3)
-                        .foregroundStyle(.white, Color("ButtonColor"))
+                        .foregroundStyle(.white, Color("colorButtonPrimary"))
                         .offset(x: 6, y: -6)
                 }
             }

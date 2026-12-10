@@ -45,7 +45,7 @@ struct ImpostorVotingView: View {
     
     var body: some View {
         ZStack {
-            Color("BackgroundColor")
+            Color("colorBackground")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
             
@@ -59,7 +59,7 @@ struct ImpostorVotingView: View {
                             .foregroundStyle(.white)
                             .padding(.horizontal, 18)
                             .padding(.vertical, 8)
-                            .background(Color(.button))
+                            .background(Color(.colorButtonPrimary))
                             .clipShape(Capsule())
                     }
                     Spacer()
@@ -71,7 +71,7 @@ struct ImpostorVotingView: View {
                             .fontWeight(.bold)
                             .foregroundStyle(.white)
                             .frame(width: 36, height: 36)
-                            .background(Color(.button))
+                            .background(Color(.colorButtonPrimary))
                             .clipShape(Circle())
                     }
                     .accessibilityLabel("Regras")
@@ -124,7 +124,7 @@ struct ImpostorVotingView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 18))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 18)
-                                        .stroke(isSelected ? Color(.button) : .white.opacity(0.12), lineWidth: isSelected ? 2.5 : 1)
+                                        .stroke(isSelected ? Color(.colorButtonPrimary) : .white.opacity(0.12), lineWidth: isSelected ? 2.5 : 1)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -140,7 +140,7 @@ struct ImpostorVotingView: View {
                     
                     CustomButton(
                         title: hasConfirmed ? "Voto enviado!" : "Confirmar",
-                        backgroundColor: selectedPlayerID != nil && !hasConfirmed ? Color(.button) : Color(white: 0.25),
+                        backgroundColor: selectedPlayerID != nil && !hasConfirmed ? Color(.colorButtonPrimary) : Color(white: 0.25),
                         foregroundColor: .white,
                         fontStyle: .title3,
                         isFullWidth: true

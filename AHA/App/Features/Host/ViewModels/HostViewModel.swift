@@ -317,7 +317,7 @@ final class HostViewModel {
         
         let usedColors = Set(room.players.compactMap(\.assignedColor))
         let availableColors = RoomColor.allCases.filter { !usedColors.contains($0) }
-        let availableColor = availableColors.randomElement() ?? .pink
+        let availableColor = availableColors.randomElement() ?? .playerPink
         
         incomingPlayer.name = trimmedName.isEmpty ? nextDefaultGuestName() : trimmedName
         incomingPlayer.isHost = false

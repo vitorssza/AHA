@@ -14,7 +14,7 @@ struct SplashScreenView: View {
     
     var body: some View {
         ZStack {
-            Color("BackgroundColor").ignoresSafeArea()
+            Color("colorBackground").ignoresSafeArea()
             
             if let player {
                 PlayerLayerView(player: player)

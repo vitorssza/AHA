@@ -86,7 +86,7 @@ struct MimicaGuesserView: View {
         mimicPlayer: Player(
             name: "Pedro",
             avatarSymbol: ProfileIcon.dog.rawValue,
-            assignedColor: .yellow
+            assignedColor: .playerYellow
         ),
         isHost: false,
         isLastRound: false,

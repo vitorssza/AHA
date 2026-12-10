@@ -27,7 +27,7 @@ struct PlayAgainView: View {
                 if isHost {
                     CustomButton(
                         title: "Jogar novamente",
-                        backgroundColor: Color("ButtonColor"),
+                        backgroundColor: Color("colorButtonPrimary"),
                         foregroundColor: .white,
                         fontStyle: .title3,
                         isFullWidth: true,
