@@ -10,12 +10,12 @@ import SwiftUI
 /// The opening tutorial page that introduces the selected game before its instructions.
 struct CarouselFirstView: View {
     var gameTitle: String = "JOGO DO IMPOSTOR"
-
+    
     var body: some View {
         ZStack {
             Color.white
                 .ignoresSafeArea()
-
+            
             VStack(alignment: .leading) {
                 Text(gameTitle)
                     .font(.custom("Sour Gummy", size: 16))
@@ -23,27 +23,27 @@ struct CarouselFirstView: View {
                     .foregroundStyle(.button)
                     .textCase(.uppercase)
                     .padding(.bottom, 10)
-
+                
                 Text("Pare, Leia e Jogue")
                     .font(.custom("Sour Gummy", size: 50))
                     .fontWeight(.semibold)
                     .foregroundStyle(.black)
                     .padding(.bottom, 8)
-
+                
                 Text("Chegou a hora de conhecer\nas regras do jogo. Leia\ncom cuidado e se prepare\npara partida.")
                     .font(.body)
                     .fontWeight(.medium)
                     .foregroundStyle(.black)
                     .multilineTextAlignment(.leading)
                     .padding(.bottom, 40)
-
+                
                 Image("elefante")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: 250)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.bottom)
-
+                
                 Spacer()
             }
             .frame(maxWidth: .infinity, alignment: .leading)

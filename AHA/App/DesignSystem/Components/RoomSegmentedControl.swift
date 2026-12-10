@@ -52,7 +52,7 @@ struct RoomSegmentedControl: View{
 #Preview {
     @Previewable
     @State var selectedTab: RoomTab = .configure
-
+    
     RoomSegmentedControl(selectedTab: $selectedTab)
         .padding()
         .preferredColorScheme(.dark)

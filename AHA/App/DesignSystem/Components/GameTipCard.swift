@@ -9,19 +9,19 @@ import SwiftUI
 
 /// A highlighted tip on a game’s catalog detail page.
 struct GameTipCard: View {
-
+    
     let tip: String
     let color: Color
-
+    
     var body: some View {
-
+        
         VStack(alignment: .leading, spacing: 8) {
-
+            
             Text("DICA")
                 .font(.sourGummy(.headline))
                 .fontWeight(.bold)
                 .foregroundStyle(color)
-
+            
             Text(tip)
                 .font(.subheadline)
                 .foregroundStyle(.white)

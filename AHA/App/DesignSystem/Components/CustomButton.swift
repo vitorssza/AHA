@@ -1,5 +1,5 @@
 //
-//  Button.swift
+//  CustomButton.swift
 //  AHA
 //
 //  Created by Juan Gabriel Borsacchi Marques on 30/11/26.
@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// A configurable action button that displays a title using the supplied appearance and invokes
-/// its action when selected.
+/// A configurable action button that displays a title using the supplied appearance and invokes its action when selected.
 struct CustomButton: View {
     var title: String
     var backgroundColor: Color = Color("ButtonColor")

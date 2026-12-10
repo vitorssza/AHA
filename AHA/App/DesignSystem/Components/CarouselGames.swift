@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// A game picker that moves through the available game identifiers and updates the selected
-/// game.
+/// A game picker that moves through the available game identifiers and updates the selected game.
 struct CarouselGames: View {
     @Binding var selectedGame: GameID
     @State private var isAnimating: Bool = false
@@ -27,7 +26,7 @@ struct CarouselGames: View {
                         Image("\(game.rawValue)Carousel")
                             .resizable()
                             .scaledToFit()
-                              }
+                    }
                     .clipped()
                     .tag(game)
             }
@@ -50,7 +49,7 @@ struct CarouselGames: View {
             .padding(.horizontal, 12)
         }
     }
-
+    
     private func move(by offset: Int) {
         let targetIndex = currentIndex + offset
         guard !isAnimating, games.indices.contains(targetIndex) else { return }

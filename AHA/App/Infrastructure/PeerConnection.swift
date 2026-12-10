@@ -10,11 +10,9 @@ import Network
 
 /// One peer socket with its own connection UUID and dispatch queue.
 ///
-/// It sends framed JSON envelopes and reports decoded incoming messages and connection state
-/// changes.
+/// It sends framed JSON envelopes and reports decoded incoming messages and connection state changes.
 public nonisolated final class PeerConnection: @unchecked Sendable, Identifiable {
-    /// The application’s representation of a peer socket’s lifecycle, including diagnostic text for
-    /// waiting and failed states.
+    /// The application’s representation of a peer socket’s lifecycle, including diagnostic text for waiting and failed states.
     public enum State: Sendable, Equatable {
         case setup, preparing, ready, waiting(String), failed(String), cancelled
         

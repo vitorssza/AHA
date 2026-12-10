@@ -8,19 +8,18 @@
 
 import SwiftUI
 
-/// The ballot where a player chooses and confirms one suspect and sees how many votes are
-/// outstanding.
+/// The ballot where a player chooses and confirms one suspect and sees how many votes are outstanding.
 struct ImpostorVotingView: View {
     let players: [Player]
     let localPlayerID: UUID
     let votesCount: Int
     let onConfirmVote: (UUID) -> Void
     let onExit: () -> Void
-
+    
     private var remainingVotes: Int {
         max(0, players.count - votesCount)
     }
-
+    
     private var remainingVotesText: String {
         switch remainingVotes {
         case 0: return "Todos votaram!"
@@ -28,28 +27,28 @@ struct ImpostorVotingView: View {
         default: return "Faltam \(remainingVotes) jogadores votarem"
         }
     }
-
+    
     @State private var selectedPlayerID: UUID?
     @State private var hasConfirmed: Bool = false
     @State private var showExitConfirmation: Bool = false
     @State private var showVoteConfirmation: Bool = false
     @State private var showRules: Bool = false
-
+    
     private var selectedPlayer: Player? {
         players.first { $0.id == selectedPlayerID }
     }
-
+    
     private let columns = [
         GridItem(.flexible(), spacing: 14),
         GridItem(.flexible(), spacing: 14)
     ]
-
+    
     var body: some View {
         ZStack {
             Color("BackgroundColor")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
-
+            
             VStack(spacing: 16) {
                 HStack {
                     Button {
@@ -78,7 +77,7 @@ struct ImpostorVotingView: View {
                     .accessibilityLabel("Regras")
                 }
                 .padding(.top, 8)
-
+                
                 VStack(spacing: 8) {
                     VStack(spacing: -16) {
                         Text("QUEM É")
@@ -87,18 +86,18 @@ struct ImpostorVotingView: View {
                     .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
                     .fontWeight(.semibold)
                     .foregroundStyle(.white)
-
+                    
                     Text("Toque em uma pessoa para votar.\nVocê confirma antes de enviar.")
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
-
+                
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 14) {
                         ForEach(players) { player in
                             let isSelected = selectedPlayerID == player.id
-
+                            
                             Button {
                                 guard !hasConfirmed else { return }
                                 selectedPlayerID = player.id
@@ -109,12 +108,12 @@ struct ImpostorVotingView: View {
                                         backgroundColor: player.assignedColor?.color ?? .gray,
                                         size: 82
                                     )
-
+                                    
                                     Text(player.id == localPlayerID ? "\(player.name) (Você)" : player.name)
                                         .font(.sourGummy(.headline))
                                         .foregroundStyle(.white)
                                         .lineLimit(1)
-
+                                    
                                     Text(player.assignedColor?.displayName ?? "")
                                         .font(.sourGummy(.caption))
                                         .foregroundStyle(.white.opacity(0.65))
@@ -133,12 +132,12 @@ struct ImpostorVotingView: View {
                     }
                     .padding(.vertical, 4)
                 }
-
+                
                 VStack(spacing: 12) {
                     Text(remainingVotesText)
                         .font(.subheadline)
                         .foregroundStyle(.white)
-
+                    
                     CustomButton(
                         title: hasConfirmed ? "Voto enviado!" : "Confirmar",
                         backgroundColor: selectedPlayerID != nil && !hasConfirmed ? Color(.button) : Color(white: 0.25),

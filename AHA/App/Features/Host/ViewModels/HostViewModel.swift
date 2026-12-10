@@ -10,8 +10,7 @@ import Observation
 
 /// The owner of the room roster, schedule, and session phase on the host.
 ///
-/// It associates connections with players and broadcasts a new room snapshot when shared state
-/// changes.
+/// It associates connections with players and broadcasts a new room snapshot when shared state changes.
 @Observable
 @MainActor
 final class HostViewModel {
@@ -32,11 +31,11 @@ final class HostViewModel {
     var schedule: [GameSchedule] {
         room.schedule
     }
-
+    
     var hostID: UUID {
         hostPlayer.id
     }
-
+    
     var isSessionActive: Bool {
         if case .lobby = room.phase { return false }
         return true
@@ -49,7 +48,7 @@ final class HostViewModel {
     let minPlayers = 2
     private let maxPlayers = 8
     private let disconnectGraceSeconds: UInt64 = 30
-
+    
     /// Whether the room has at least two players and a nonempty schedule.
     var canStartSession: Bool {
         !room.schedule.isEmpty && room.players.count >= minPlayers
@@ -79,7 +78,7 @@ final class HostViewModel {
         self.networkService = networkService ?? HostNetworkService()
         bindNetworkCallbacks()
     }
-
+    
     private func broadcastRoom() async {
         guard let envelope = try? NetworkEnvelope.make(
             senderID: hostPlayer.id,
@@ -99,7 +98,7 @@ final class HostViewModel {
         guard let playerID = peerToPlayerID.removeValue(forKey: peerID) else {
             return
         }
-
+        
         if immediate || room.phase == .lobby {
             pendingDisconnectTasks.removeValue(forKey: playerID)?.cancel()
             room.disconnectedPlayerIDs.remove(playerID)
@@ -112,12 +111,12 @@ final class HostViewModel {
             }
             return
         }
-
+        
         room.disconnectedPlayerIDs.insert(playerID)
         Task {
             await broadcastRoom()
         }
-
+        
         pendingDisconnectTasks[playerID]?.cancel()
         pendingDisconnectTasks[playerID] = Task { [weak self] in
             try? await Task.sleep(for: .seconds(self?.disconnectGraceSeconds ?? 30))
@@ -143,10 +142,10 @@ final class HostViewModel {
             
         case .playerLeft:
             removePlayer(forPeerID: peerID, immediate: true)
-
+            
         case .gameEvent:
             onGameEvent?(envelope.payload)
-
+            
         default:
             break
         }
@@ -208,8 +207,7 @@ final class HostViewModel {
         }
     }
     
-    /// Replaces an existing slot or appends an entry when fewer than three slots are occupied, then
-    /// publishes the schedule.
+    /// Replaces an existing slot or appends an entry when fewer than three slots are occupied, then publishes the schedule.
     func setGame(_ game: GameSchedule, at slotIndex: Int) {
         if room.schedule.indices.contains(slotIndex) {
             room.schedule[slotIndex] = game
@@ -221,7 +219,7 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
-
+    
     /// Removes the indicated slot and publishes the resulting schedule if the index exists.
     func removeGame(at slotIndex: Int) {
         guard room.schedule.indices.contains(slotIndex) else { return }
@@ -230,9 +228,8 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
-
-    /// Moves the room to the first scheduled game once the minimum roster and schedule requirements
-    /// are met.
+    
+    /// Moves the room to the first scheduled game once the minimum roster and schedule requirements are met.
     func startSession() {
         guard canStartSession else { return }
         room.phase = .playing(gameIndex: 0)
@@ -249,9 +246,8 @@ final class HostViewModel {
         }
         return "Jogador \(number)"
     }
-
-    /// Advances the schedule index, marking the session finished when the current entry was the
-    /// last.
+    
+    /// Advances the schedule index, marking the session finished when the current entry was the last.
     func advanceToNextGame() {
         guard case .playing(let currentIndex) = room.phase else { return }
         let nextIndex = currentIndex + 1
@@ -264,9 +260,8 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
-
-    /// Returns the room to the lobby with its roster and schedule, clearing pending disconnect
-    /// timers and markers.
+    
+    /// Returns the room to the lobby with its roster and schedule, clearing pending disconnect timers and markers.
     func playAgain() {
         pendingDisconnectTasks.values.forEach { $0.cancel() }
         pendingDisconnectTasks.removeAll()
@@ -276,7 +271,7 @@ final class HostViewModel {
             await broadcastRoom()
         }
     }
-
+    
     /// Wraps the current game’s payload in an envelope and broadcasts it to connected guests.
     func sendGameEvent(_ data: Data) async {
         let envelope = NetworkEnvelope(
@@ -287,12 +282,10 @@ final class HostViewModel {
         await networkService.broadcast(envelope)
     }
     
-    /// Reconciles a join with an existing player or peer before assigning a new guest a name,
-    /// color, and roster position.
+    /// Reconciles a join with an existing player or peer before assigning a new guest a name, color, and roster position.
     private func registerGuest(incomingPlayer: inout Player, peerID: UUID) {
         let trimmedName = incomingPlayer.name.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        // CAMINHO 1: Já estava na sala (mesmo player.id) -> mantém o nome antigo se veio vazio
+        
         if let existingIndex = room.players.firstIndex(where: { $0.id == incomingPlayer.id }) {
             pendingDisconnectTasks.removeValue(forKey: incomingPlayer.id)?.cancel()
             room.disconnectedPlayerIDs.remove(incomingPlayer.id)
@@ -304,8 +297,7 @@ final class HostViewModel {
             Task { await broadcastRoom() }
             return
         }
-
-        // CAMINHO 2: Já estava na sala (mesmo peerID) -> mantém o nome antigo se veio vazio
+        
         if let existingPlayerID = peerToPlayerID[peerID],
            let index = room.players.firstIndex(where: { $0.id == existingPlayerID }) {
             pendingDisconnectTasks.removeValue(forKey: existingPlayerID)?.cancel()
@@ -327,7 +319,6 @@ final class HostViewModel {
         let availableColors = RoomColor.allCases.filter { !usedColors.contains($0) }
         let availableColor = availableColors.randomElement() ?? .pink
         
-        // CAMINHO 3: Jogador novo -> se veio vazio, vira "Jogador 1", "Jogador 2", ...
         incomingPlayer.name = trimmedName.isEmpty ? nextDefaultGuestName() : trimmedName
         incomingPlayer.isHost = false
         incomingPlayer.assignedColor = availableColor

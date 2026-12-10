@@ -71,7 +71,7 @@ struct ScheduleSheetView: View {
                     dismiss()
                 }
                 .padding(.horizontal, 85)
-
+                
                 if existingGame != nil, let onDelete {
                     Button(role: .destructive) {
                         onDelete()
@@ -87,7 +87,7 @@ struct ScheduleSheetView: View {
                     }
                     .padding(.top, 4)
                 }
-
+                
             }
             .padding(.horizontal)
             .padding(.bottom)

@@ -19,11 +19,11 @@ struct CatalogView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 60){
-
+                
                 VStack(spacing: 30) {
-
+                    
                     ForEach(GameData.allGames, id: \.self) { game in
-
+                        
                         GameCard(
                             action: {
                                 coordinator.push(.catalogGame(game))
@@ -49,7 +49,7 @@ struct CatalogView: View {
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
             }
-
+            
             ToolbarItem(placement: .topBarLeading) {
                 Button(action: { coordinator.pop() }) {
                     Image(systemName: "chevron.left")

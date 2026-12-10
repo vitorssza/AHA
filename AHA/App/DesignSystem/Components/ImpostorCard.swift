@@ -6,8 +6,7 @@
 //
 
 import SwiftUI
-/// The information revealed by a secret card, either the word itself or the impostor’s theme
-/// hint.
+/// The information revealed by a secret card, either the word itself or the impostor’s theme hint.
 enum SecretCardState: Equatable {
     case word(String)
     case impostor(hint: String)
@@ -19,7 +18,7 @@ struct ImpostorCard: View {
     var textColor: Color = .button
     var revealedHeader: String = "PALAVRA SECRETA:"
     @State private var isRevealed: Bool = false
-
+    
     var body: some View {
         ZStack {
             cardFace(isFront: true)
@@ -29,7 +28,7 @@ struct ImpostorCard: View {
                     axis: (x: 0, y: 1, z: 0),
                     perspective: 0.5
                 )
-
+            
             cardFace(isFront: false)
                 .opacity(isRevealed ? 1 : 0)
                 .rotation3DEffect(
@@ -45,7 +44,7 @@ struct ImpostorCard: View {
             }
         }
     }
-
+    
     private func cardFace(isFront: Bool) -> some View {
         VStack {
             VStack {
@@ -53,25 +52,25 @@ struct ImpostorCard: View {
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
                     .padding(.top, 14)
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 Spacer()
-
+                
                 if isFront {
                     topSecretContent
                 } else {
                     revealedContent
                 }
-
+                
                 Spacer()
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 Text(isFront ? "TOQUE PARA REVELAR A PALAVRA" : "TOQUE PARA ESCONDER")
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
@@ -89,7 +88,7 @@ struct ImpostorCard: View {
         .background(.backgroundListItem)
         .clipShape(RoundedRectangle(cornerRadius: 26))
     }
-
+    
     private var topSecretContent: some View {
         Text("TOP\nSECRET")
             .font(.sourGummy(.title))
@@ -104,7 +103,7 @@ struct ImpostorCard: View {
             )
             .rotationEffect(.degrees(-6))
     }
-
+    
     @ViewBuilder
     private var revealedContent: some View {
         switch state {
@@ -120,12 +119,12 @@ struct ImpostorCard: View {
                     .foregroundStyle(.button)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.5)
-
+                
                 Rectangle()
                     .fill(.button)
                     .frame(width: 48, height: 2)
             }
-
+            
         case .impostor(let hint):
             VStack(spacing: 10) {
                 Text("IMPOSTOR")

@@ -20,11 +20,11 @@ public struct GameSchedule: Identifiable, Codable, Hashable, Sendable {
     public var theme: String
     
     public init(
-    id: UUID = UUID(),
-    idGame: GameID,
-    title: String? = nil,
-    rounds: Int = 1,
-    theme: String = "Geral"
+        id: UUID = UUID(),
+        idGame: GameID,
+        title: String? = nil,
+        rounds: Int = 1,
+        theme: String = "Geral"
     ) {
         self.id = id
         self.idGame = idGame

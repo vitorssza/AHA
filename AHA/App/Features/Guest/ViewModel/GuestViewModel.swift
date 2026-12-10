@@ -10,8 +10,7 @@ import Observation
 
 /// The guest’s local copy of the host’s room and connection state.
 ///
-/// It submits the player’s join request, applies room snapshots, and buffers game events until
-/// a game registers its handler.
+/// It submits the player’s join request, applies room snapshots, and buffers game events until a game registers its handler.
 @Observable
 @MainActor
 final class GuestViewModel {
@@ -31,23 +30,23 @@ final class GuestViewModel {
         }
     }
     var onReconnected: (() -> Void)?
-
+    
     var isInRoom: Bool { room != nil }
     var localPlayerID: UUID? { pendingPlayer?.id }
-
+    
     var isSessionActive: Bool {
         guard let room else { return false }
         if case .lobby = room.phase { return false }
         return true
     }
-
+    
     private let networkService: GuestNetworkService
     private let stableLocalID = UUID()
     private var pendingPlayer: Player?
     private var lastTargetRoom: DiscoveredRoom?
     private var pendingGameEvents: [Data] = []
     private var reconnectTask: Task<Void, Never>?
-
+    
     init(
         networkService: GuestNetworkService? = nil,
         discoveredRooms: [DiscoveredRoom] = [],
@@ -58,23 +57,23 @@ final class GuestViewModel {
         self.room = room
         bindNetworkCallbacks()
     }
-
+    
     /// Starts Bonjour discovery and publishes rooms as results arrive.
     func startSearching() {
         networkService.startBrowsing()
     }
-
+    
     /// Stops discovery and clears the current search results.
     func stopSearching() {
         networkService.stopBrowsing()
     }
-
+    
     /// Discards the current discovery results and starts a new browser.
     func refreshSearch() {
         networkService.stopBrowsing()
         networkService.startBrowsing()
     }
-
+    
     /// Attempts a connection when a target and pending player are available and the connection is
     /// neither preparing nor ready, restarting Bonjour discovery after 3s if needed.
     func reconnectIfNeeded() {
@@ -82,9 +81,9 @@ final class GuestViewModel {
               pendingPlayer != nil,
               connectionState != .ready,
               connectionState != .preparing else { return }
-
+        
         networkService.connect(to: targetRoom)
-
+        
         guard reconnectTask == nil else { return }
         reconnectTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
@@ -92,23 +91,23 @@ final class GuestViewModel {
             self.networkService.startBrowsing()
         }
     }
-
+    
     /// Prepares the guest identity and connects to the chosen endpoint.
     ///
     /// The join request is sent when the connection becomes ready.
     func joinRoom(_ targetRoom: DiscoveredRoom, playerName: String, icon: ProfileIcon) {
         let trimmedName = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
-
+        
         pendingPlayer = Player(
             id: stableLocalID,
             name: trimmedName,
             avatarSymbol: icon.rawValue,
             isHost: false
         )
-
+        
         networkService.connect(to: targetRoom)
     }
-
+    
     /// Wraps a game action in an envelope and sends it to the host.
     ///
     /// Transport errors propagate to the caller.
@@ -121,9 +120,8 @@ final class GuestViewModel {
         )
         try await networkService.sendToHost(envelope)
     }
-
-    /// Attempts to notify the host of the departure, disconnects, and discards the guest’s room
-    /// state and queued events.
+    
+    /// Attempts to notify the host of the departure, disconnects, and discards the guest’s room state and queued events.
     func leaveRoom() {
         reconnectTask?.cancel()
         reconnectTask = nil
@@ -141,13 +139,13 @@ final class GuestViewModel {
         } else {
             networkService.disconnect()
         }
-
+        
         room = nil
         pendingPlayer = nil
         lastTargetRoom = nil
         pendingGameEvents.removeAll()
     }
-
+    
     private func bindNetworkCallbacks() {
         networkService.onRoomsUpdated = { [weak self] rooms in
             guard let self else { return }
@@ -161,11 +159,11 @@ final class GuestViewModel {
                 self.networkService.connect(to: freshRoom)
             }
         }
-
+        
         networkService.onConnectionStateChanged = { [weak self] state in
             guard let self else { return }
             self.connectionState = state
-
+            
             if state == .ready {
                 self.reconnectTask?.cancel()
                 self.reconnectTask = nil
@@ -191,16 +189,16 @@ final class GuestViewModel {
                 self.room = nil
             }
         }
-
+        
         networkService.onMessageReceived = { [weak self] envelope in
             self?.handleEnvelope(envelope)
         }
-
+        
         networkService.onError = { [weak self] message in
             self?.errorMessage = message
         }
     }
-
+    
     private func sendJoinRequest() async {
         guard let player = pendingPlayer else { return }
         do {
@@ -214,7 +212,7 @@ final class GuestViewModel {
             errorMessage = "Não foi possível enviar o pedido de entrada."
         }
     }
-
+    
     private func handleEnvelope(_ envelope: NetworkEnvelope) {
         switch envelope.kind {
         case .roomSnapshot:

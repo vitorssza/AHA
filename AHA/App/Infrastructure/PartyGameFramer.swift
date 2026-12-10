@@ -8,8 +8,7 @@
 import Foundation
 import Network
 
-/// Preserves message boundaries on the TCP stream by prefixing every encoded envelope with its
-/// four-byte, big-endian length.
+/// Preserves message boundaries on the TCP stream by prefixing every encoded envelope with its four-byte, big-endian length.
 public nonisolated final class PartyGameFramer: NWProtocolFramerImplementation, Sendable {
     public static let label = "PartyGameFramer"
     public static let definition = NWProtocolFramer.Definition(implementation: PartyGameFramer.self)

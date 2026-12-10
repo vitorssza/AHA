@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The identity, appearance, word visibility, and highlight state of one player’s Who Am I
-/// card.
+/// The identity, appearance, word visibility, and highlight state of one player’s Who Am I card.
 struct WhoAmICardItem: Identifiable, Equatable {
     let id: UUID
     let displayName: String
@@ -22,17 +21,17 @@ struct WhoAmICardItem: Identifiable, Equatable {
 /// A paged collection of the players’ identity cards for a Who Am I round.
 struct WhoAmICard: View {
     let items: [WhoAmICardItem]
-
+    
     @State private var currentPage: Int = 0
     @State private var dragOffset: CGFloat = 0
     @State private var isRevealed: Bool = false
-
+    
     private var pages: [[WhoAmICardItem]] {
         stride(from: 0, to: items.count, by: 3).map {
             Array(items[$0..<min($0 + 3, items.count)])
         }
     }
-
+    
     var body: some View {
         ZStack {
             coverCard
@@ -43,7 +42,7 @@ struct WhoAmICard: View {
                     perspective: 0.5
                 )
                 .allowsHitTesting(!isRevealed)
-
+            
             pagesDeck
                 .opacity(isRevealed ? 1 : 0)
                 .rotation3DEffect(
@@ -63,7 +62,7 @@ struct WhoAmICard: View {
         .padding(.bottom, 16)
         .frame(height: 400)
     }
-
+    
     private var coverCard: some View {
         VStack {
             VStack {
@@ -71,13 +70,13 @@ struct WhoAmICard: View {
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
                     .padding(.top)
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 Spacer()
-
+                
                 Text("TOP\nSECRET")
                     .font(.sourGummy(.title))
                     .fontWeight(.bold)
@@ -90,13 +89,13 @@ struct WhoAmICard: View {
                             .stroke(.button, lineWidth: 2.5)
                     )
                     .rotationEffect(.degrees(-6))
-
+                
                 Spacer()
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 Text("TOQUE PARA REVELAR PALAVRAS")
                     .font(.sourGummy(.headline))
                     .foregroundStyle(.black)
@@ -114,13 +113,13 @@ struct WhoAmICard: View {
         .clipShape(RoundedRectangle(cornerRadius: 26))
         .shadow(color: .black.opacity(0.28), radius: 8, x: 0, y: 4)
     }
-
+    
     private var pagesDeck: some View {
         ZStack {
             ForEach(pages.indices, id: \.self) { index in
                 let isFront = (index == currentPage)
                 let progress = min(abs(dragOffset) / 140, 1)
-
+                
                 WhoAmIPageCard(
                     items: pages[index],
                     pageIndicator: "\(index + 1)/\(pages.count)",
@@ -147,7 +146,7 @@ struct WhoAmICard: View {
                         }
                         .onEnded { value in
                             guard pages.count > 1, isFront else { return }
-
+                            
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
                                 if abs(value.translation.width) > 90 {
                                     currentPage = (currentPage + 1) % pages.count
@@ -167,7 +166,7 @@ private struct WhoAmIPageCard: View {
     let items: [WhoAmICardItem]
     let pageIndicator: String
     let hasMorePages: Bool
-
+    
     var body: some View {
         VStack {
             VStack(spacing: 0) {
@@ -176,11 +175,11 @@ private struct WhoAmIPageCard: View {
                     .foregroundStyle(.black)
                     .padding(.top, 14)
                     .padding(.bottom, 10)
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 VStack(alignment: .leading, spacing: 18) {
                     ForEach(items) { item in
                         HStack(spacing: 14) {
@@ -189,12 +188,12 @@ private struct WhoAmIPageCard: View {
                                 backgroundColor: item.backgroundColor,
                                 size: 54
                             )
-
+                            
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(item.displayName)
                                     .font(.sourGummy(.headline))
                                     .foregroundStyle(item.isHighlighted ? .button : .black)
-
+                                
                                 if item.isWordHidden {
                                     Rectangle()
                                         .fill(.black)
@@ -205,19 +204,19 @@ private struct WhoAmIPageCard: View {
                                         .foregroundStyle(item.isHighlighted ? .button : .black)
                                 }
                             }
-
+                            
                             Spacer()
                         }
                     }
                 }
                 .padding(.vertical, 20)
-
+                
                 Spacer(minLength: 0)
-
+                
                 Rectangle()
                     .fill(.black)
                     .frame(height: 2)
-
+                
                 if hasMorePages {
                     VStack(spacing: 2) {
                         HStack(spacing: 6) {
@@ -227,7 +226,7 @@ private struct WhoAmIPageCard: View {
                         }
                         .font(.sourGummy(.headline))
                         .foregroundStyle(.black.opacity(0.75))
-
+                        
                         Text("TOQUE PARA ESCONDER")
                             .font(.sourGummy(.caption))
                             .foregroundStyle(.black.opacity(0.6))
@@ -264,7 +263,7 @@ private struct WhoAmIPageCard: View {
         WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Zelda"),
         WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Luigi")
     ]
-
+    
     ZStack {
         Color("BackgroundColor").ignoresSafeArea()
         WhoAmICard(items: mockItems)

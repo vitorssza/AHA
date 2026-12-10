@@ -29,7 +29,6 @@
       ],
     },
     { "kind": "folder", "path": "AHATests", "target-membership": [ "AHATests" ] },
-    { "kind": "folder", "path": "AHAUITests", "target-membership": [ "AHAUITests" ] },
     {
       "kind": "group",
       "name": "Products",

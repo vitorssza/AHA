@@ -11,7 +11,7 @@ import SwiftUI
 @main
 struct AHAApp: App {
     @State private var isLoading = true
-
+    
     var body: some Scene {
         WindowGroup {
             ZStack {

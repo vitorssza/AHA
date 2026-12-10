@@ -8,8 +8,7 @@
 import Foundation
 import Network
 
-/// A Bonjour search result carrying a host endpoint, display name, and optional advertised
-/// avatar and color.
+/// A Bonjour search result carrying a host endpoint, display name, and optional advertised avatar and color.
 ///
 /// Selecting it supplies the connection destination.
 public struct DiscoveredRoom: Identifiable, Hashable, Sendable {
@@ -38,8 +37,7 @@ public struct DiscoveredRoom: Identifiable, Hashable, Sendable {
 
 /// Discovers advertised rooms and manages the guest’s single connection to a host.
 ///
-/// Discovery stops once the connection is ready, and callbacks deliver decoded envelopes to the
-/// guest feature.
+/// Discovery stops once the connection is ready, and callbacks deliver decoded envelopes to the guest feature.
 @MainActor
 public final class GuestNetworkService {
     public private(set) var discoveredRooms: [DiscoveredRoom] = []

@@ -12,9 +12,9 @@ struct PlayAgainView: View {
     var isHost: Bool = true
     var onPlayAgain: () -> Void = {}
     var onExitSession: () -> Void = {}
-
+    
     @State private var showExitConfirmation: Bool = false
-
+    
     var body: some View {
         VStack(spacing: 48) {
             Spacer()
@@ -22,7 +22,7 @@ struct PlayAgainView: View {
                 .font(.sourGummy(.largeTitle))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-
+            
             VStack(spacing: 12) {
                 if isHost {
                     CustomButton(
@@ -41,7 +41,7 @@ struct PlayAgainView: View {
                         .foregroundStyle(.white.opacity(0.8))
                         .padding(.bottom, 8)
                 }
-
+                
                 CustomButton(
                     title: "Sair da sessão",
                     backgroundColor: .white,

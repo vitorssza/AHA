@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The paged introduction and instructions for a game, with a completion action for leaving the
-/// tutorial.
+/// The paged introduction and instructions for a game, with a completion action for leaving the tutorial.
 struct CarouselTutorial: View {
     let carousel: [TutorialGames]
     var onClose: () -> Void = {}
@@ -46,12 +45,6 @@ struct CarouselTutorial: View {
                         .font(.custom("Sour Gummy", size: 50))
                         .fontWeight(.semibold)
                         .foregroundStyle(.white)
-                        
-                        //                        Text(listas.title)
-                        //                            .font(.custom("Sour Gummy", size: 50))
-                        //                            .fontWeight(.semibold)
-                        //                            .foregroundStyle(.white)
-                        //                            .padding(.bottom, 8)
                         
                         Text(listas.description)
                             .font(.body)

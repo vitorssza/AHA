@@ -7,15 +7,14 @@
 
 import SwiftUI
 
-/// The charades screen that presents the tutorial and the local role, and lets the performer
-/// finish the round.
+/// The charades screen that presents the tutorial and the local role, and lets the performer finish the round.
 struct MimicaView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State var viewModel: MimicaViewModel
     var onTutorialVisibilityChanged: ((Bool) -> Void)? = nil
     @State private var showTutorial: Bool
     @State private var showAdvanceConfirmation = false
-
+    
     init(
         viewModel: MimicaViewModel,
         showTutorial: Bool = true,
@@ -25,7 +24,7 @@ struct MimicaView: View {
         self._showTutorial = State(initialValue: showTutorial)
         self.onTutorialVisibilityChanged = onTutorialVisibilityChanged
     }
-
+    
     var body: some View {
         Group {
             if showTutorial {
@@ -74,7 +73,7 @@ struct MimicaView: View {
             onTutorialVisibilityChanged?(isVisible)
         }
     }
-
+    
     private var mimicActorView: some View {
         VStack(spacing: 20) {
             VStack(spacing: 6) {
@@ -86,30 +85,30 @@ struct MimicaView: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(.white)
                 .padding(.top, 48)
-
+                
                 Text("RODADA \(viewModel.currentRound) DE \(viewModel.totalRounds)")
                     .font(.callout)
                     .foregroundStyle(.white.opacity(0.85))
             }
             .padding(.top, 20)
-
+            
             Spacer()
-
+            
             ImpostorCard(
                 state: .word(viewModel.currentWord),
                 revealedHeader: "SUA PALAVRA É:"
             )
             .padding(.horizontal, 24)
-
+            
             Text("Use gestos.\nNão vale falar!")
                 .font(.title3)
                 .fontWeight(.semibold)
                 .foregroundStyle(.black)
                 .multilineTextAlignment(.center)
                 .padding(.top, 8)
-
+            
             Spacer()
-
+            
             CustomButton(
                 title: viewModel.isLastRound ? "Finalizar" : "Próxima rodada",
                 backgroundColor: Color(.button),
@@ -123,8 +122,8 @@ struct MimicaView: View {
             .padding(.bottom, 24)
             .alert(
                 viewModel.isLastRound
-                    ? "Confirma que alguém acertou e deseja finalizar?"
-                    : "Confirma que alguém acertou e deseja ir para a próxima rodada?",
+                ? "Confirma que alguém acertou e deseja finalizar?"
+                : "Confirma que alguém acertou e deseja ir para a próxima rodada?",
                 isPresented: $showAdvanceConfirmation
             ) {
                 Button("Cancelar", role: .cancel) {}
@@ -141,7 +140,7 @@ struct MimicaView: View {
 #Preview("Mímico") {
     let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .pink)
     let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .yellow)
-
+    
     let vm = MimicaViewModel(
         players: [p1, p2],
         localPlayerID: p1.id,
@@ -159,6 +158,6 @@ struct MimicaView: View {
     if let data = try? JSONEncoder().encode(MimicaNetworkAction.syncState(forcedState)) {
         vm.handleReceivedEvent(data)
     }
-
+    
     return MimicaView(viewModel: vm, showTutorial: false)
 }

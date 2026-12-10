@@ -8,8 +8,7 @@
 import Foundation
 import Network
 
-/// The shared Bonjour service identifiers and TCP settings used by listeners, browsers, and
-/// connections.
+/// The shared Bonjour service identifiers and TCP settings used by listeners, browsers, and connections.
 public enum NetworkConfiguration: Sendable {
     public static let bonjourServiceType = "_partygame._tcp"
     public static let bonjourDomain = "local."

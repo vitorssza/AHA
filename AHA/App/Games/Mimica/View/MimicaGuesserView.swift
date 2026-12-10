@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// The audience’s charades screen, showing the performer and theme while players guess the
-/// word.
+/// The audience’s charades screen, showing the performer and theme while players guess the word.
 struct MimicaGuesserView: View {
     let currentRound: Int
     let totalRounds: Int
@@ -17,7 +16,7 @@ struct MimicaGuesserView: View {
     let isHost: Bool
     let isLastRound: Bool
     let onNextRound: () -> Void
-
+    
     var body: some View {
         VStack(spacing: 20) {
             VStack(spacing: 6) {
@@ -28,7 +27,7 @@ struct MimicaGuesserView: View {
                 .font(.custom("Sour Gummy", size: 40, relativeTo: .largeTitle))
                 .fontWeight(.semibold)
                 .foregroundStyle(.white)
-
+                
                 Text("RODADA \(currentRound) DE \(totalRounds)")
                     .font(.callout)
                     .foregroundStyle(.white.opacity(0.85))
@@ -36,7 +35,7 @@ struct MimicaGuesserView: View {
             .padding(.top, 52)
             
             Spacer()
-
+            
             VStack(spacing: 16) {
                 VStack (spacing: 24) {
                     if let mimicPlayer {
@@ -52,14 +51,13 @@ struct MimicaGuesserView: View {
                         )
                     }
                 }
-                //.padding(.top, 90)
                 .padding(.bottom, 40)
                 
                 Text("Tema: \(themeHint)")
                     .font(.sourGummy(.title2))
                     .fontWeight(.semibold)
                     .foregroundStyle(.black)
-
+                
                 Text("Observe os gestos e tente\nadivinhar a palavra!")
                     .font(.sourGummy(.title3))
                     .fontWeight(.medium)
@@ -67,13 +65,13 @@ struct MimicaGuesserView: View {
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, 24)
-
+            
             Spacer()
-
-                Text("Aguarde quem faz a mimica terminar...")
-                    .font(.sourGummy(.callout))
-                    .foregroundStyle(.black.opacity(0.75))
-                    .padding(.bottom, 24)
+            
+            Text("Aguarde quem faz a mimica terminar...")
+                .font(.sourGummy(.callout))
+                .foregroundStyle(.black.opacity(0.75))
+                .padding(.bottom, 24)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .gameBackground()

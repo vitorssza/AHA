@@ -27,8 +27,7 @@ public final class GameRegistry {
         modules[id]
     }
     
-    /// Registered modules in GameID declaration order, skipping identifiers with no registered
-    /// module.
+    /// Registered modules in GameID declaration order, skipping identifiers with no registered module.
     public var avaiableGames: [any GameModule] {
         GameID.allCases.compactMap { modules[$0] }
     }

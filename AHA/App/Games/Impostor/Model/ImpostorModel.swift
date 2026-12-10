@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// The shared snapshot of an Impostor round, including the secret, assigned roles, voting
-/// readiness, and each voter’s chosen target.
+/// The shared snapshot of an Impostor round, including the secret, assigned roles, voting readiness, and each voter’s chosen target.
 public struct ImpostorGameState: Codable, Equatable, Sendable {
     public var round: Int
     public var totalRounds: Int
@@ -21,8 +20,7 @@ public struct ImpostorGameState: Codable, Equatable, Sendable {
     public var votes: [UUID: UUID] = [:]
 }
 
-/// A game-event payload that requests the current round, synchronizes it, signals readiness, or
-/// submits a vote.
+/// A game-event payload that requests the current round, synchronizes it, signals readiness, or submits a vote.
 public enum ImpostorNetworkAction: Codable, Sendable {
     case syncState(ImpostorGameState)
     case requestVote(playerID: UUID)
@@ -30,8 +28,7 @@ public enum ImpostorNetworkAction: Codable, Sendable {
     case requestState
 }
 
-/// The tutorial steps that introduce the secret word, discussion, and voting phases of
-/// Impostor.
+/// The tutorial steps that introduce the secret word, discussion, and voting phases of Impostor.
 enum ImpostorModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(
@@ -39,7 +36,7 @@ enum ImpostorModel {
             title: "Veja a sua palavra",
             description: "Todos recebem a mesma palavra, menos o impostor, que não sabe qual é.",
             image:"codigo"),
-           
+        
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
             title: "Dê pistas sem se entregar",
