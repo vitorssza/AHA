@@ -191,7 +191,7 @@ struct HostViewModelTests {
         vm.setGame(GameSchedule(idGame: .impostor, rounds: 2, theme: "Geral"), at: 0)
         vm.setGame(GameSchedule(idGame: .mimic, rounds: 1, theme: "Ações"), at: 1)
         
-        #expect(vm.minPlayers == 2)
+        #expect(vm.minPlayers == 3)
         #expect(vm.canStartSession == false)
         
         vm.startSession()

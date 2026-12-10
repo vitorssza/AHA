@@ -13,6 +13,7 @@ struct HomeView: View {
     @State private var coordinator = CoordinatorPath()
     @State private var username: String = ""
     @State private var selectedIcon: ProfileIcon = .dog
+    @State private var isKeyboardVisible: Bool = false
     
     var body: some View {
         NavigationStack(path: $coordinator.path){
@@ -31,6 +32,7 @@ struct HomeView: View {
                 .multilineTextAlignment(.center)
                 
                 AvatarUser(username: $username, selectedIcon: $selectedIcon)
+                    .offset(y: isKeyboardVisible ? -60 : 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
@@ -63,6 +65,17 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, 85)
                 .padding(.bottom, 24)
+            }
+            .ignoresSafeArea(.keyboard, edges: .bottom)
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+                withAnimation(.easeOut(duration: 0.25)) {
+                    isKeyboardVisible = true
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                withAnimation(.easeOut(duration: 0.25)) {
+                    isKeyboardVisible = false
+                }
             }
             .background {
                 Image("backgroundHomeView")
