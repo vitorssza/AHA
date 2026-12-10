@@ -11,7 +11,7 @@ import Foundation
 ///
 /// Multiple entries can refer to the same kind within one session.
 public enum GameID: String, Codable, CaseIterable, Hashable, Sendable {
-    case whoAmI = "Jogo Quem Sou Eu?"
-    case impostor = "Jogo Do Impostor"
-    case mimic = "Jogo Da Mimica"
+    case whoAmI = "cardWhoAmI"
+    case impostor = "cardImpostor"
+    case mimic = "cardMimic"
 }

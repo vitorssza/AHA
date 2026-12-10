@@ -9,28 +9,28 @@ import SwiftUI
 
 /// A player’s assigned palette color, with a serializable asset name and a Portuguese display label.
 public enum RoomColor: String, CaseIterable, Codable, Hashable, Sendable {
-    case pink = "Pink"
-    case purple = "Purple"
-    case coral = "Coral"
-    case orange = "Orange"
-    case green = "Green"
-    case yellow = "Yellow"
-    case teal = "Teal"
-    case skyBlue = "SkyBlue"
+    case playerPink = "colorAccentPrimary"
+    case playerPurple = "colorPlayerPurple"
+    case playerCoral = "colorPlayerCoral"
+    case playerOrange = "colorPlayerOrange"
+    case playerGreen = "colorPlayerGreen"
+    case playerYellow = "colorPlayerYellow"
+    case playerTeal = "colorPlayerTeal"
+    case playerSkyBlue = "colorPlayerBlue"
     var color: Color {
         Color(rawValue)
     }
     
     var displayName: String {
         switch self {
-        case .pink:    return "Rosa"
-        case .purple:  return "Roxo"
-        case .coral:   return "Coral"
-        case .orange:  return "Laranja"
-        case .green:   return "Verde"
-        case .yellow:  return "Amarelo"
-        case .teal:    return "Turquesa"
-        case .skyBlue: return "Azul"
+        case .playerPink:    return "Rosa"
+        case .playerPurple:  return "Roxo"
+        case .playerCoral:   return "Coral"
+        case .playerOrange:  return "Laranja"
+        case .playerGreen:   return "Verde"
+        case .playerYellow:  return "Amarelo"
+        case .playerTeal:    return "Turquesa"
+        case .playerSkyBlue: return "Azul"
         }
     }
 }

@@ -83,7 +83,7 @@ struct ImpostorView: View {
                         
                         CustomButton(
                             title: hasRequestedVote ? "AGUARDANDO..." : "IR PARA VOTAÇÃO",
-                            backgroundColor: hasRequestedVote ? Color(white: 0.35) : Color(.button),
+                            backgroundColor: hasRequestedVote ? Color(white: 0.35) : Color(.colorButtonPrimary),
                             foregroundColor: .white,
                             fontStyle: .title3,
                             isFullWidth: true
@@ -203,7 +203,7 @@ private struct ImpostorResultView: View {
             if viewModel.isHost {
                 CustomButton(
                     title: viewModel.isLastRound ? "Próximo jogo" : "Próxima rodada",
-                    backgroundColor: Color(.button),
+                    backgroundColor: Color(.colorButtonPrimary),
                     foregroundColor: .white,
                     fontStyle: .title3,
                     isFullWidth: true
@@ -221,7 +221,7 @@ private struct ImpostorResultView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
-            Color("BackgroundColor")
+            Color("colorBackground")
                 .noise(opacity: 0.1)
                 .ignoresSafeArea()
         }
@@ -229,9 +229,9 @@ private struct ImpostorResultView: View {
 }
 
 #Preview {
-    let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .pink)
-    let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .yellow)
-    let p3 = Player(name: "Vitor", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .purple)
+    let p1 = Player(name: "Juan", avatarSymbol: ProfileIcon.bunny.rawValue, isHost: true, assignedColor: .playerPink)
+    let p2 = Player(name: "Pedro", avatarSymbol: ProfileIcon.dog.rawValue, assignedColor: .playerYellow)
+    let p3 = Player(name: "Vitor", avatarSymbol: ProfileIcon.raven.rawValue, assignedColor: .playerPurple)
     
     let vm = ImpostorViewModel(
         players: [p1, p2, p3],

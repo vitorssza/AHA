@@ -17,7 +17,7 @@ struct GameSlotCard: View{
         VStack(spacing: 28){
             Text("Jogo \(num)")
                 .font(.sourGummy(.callout))
-                .foregroundStyle(Color(.button))
+                .foregroundStyle(Color(.colorButtonPrimary))
             Button(action: action) {
                 RoundedRectangle(cornerRadius: 16)
                     .fill(scheduledGame == nil ? .black : .clear)
@@ -63,9 +63,9 @@ struct GameSlotCard: View{
     
     private func slotAssetName(for gameID: GameID) -> String {
         switch gameID {
-        case .whoAmI: return "QuemSouEuSlot"
-        case .impostor: return "ImpostorSlot"
-        case .mimic: return "MimicaSlot"
+        case .whoAmI: return "cardSlotWhoAmI"
+        case .impostor: return "cardSlotImpostor"
+        case .mimic: return "cardSlotMimic"
         }
     }
 }

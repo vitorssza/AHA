@@ -56,18 +56,18 @@ struct GameCard: View {
              gameType: "Jogo de Blefe",
              gameName: "Impostor",
              gameDescription: "Confie nas pistas. \nDeconfie dos outros.",
-             gameCardImg: "ImpostorIcon",
+             gameCardImg: "iconImpostor",
              backgroundColor: .pink)
     GameCard(action: {},
              gameType: "Jogo de advinha",
              gameName: "Quem sou eu?",
              gameDescription: "Descubra quem é você.",
-             gameCardImg: "WhoAmIIcon",
+             gameCardImg: "iconWhoAmI",
              backgroundColor: .pink)
     GameCard(action: {},
              gameType: "Jogo de Advinha",
              gameName: "Mimica",
              gameDescription: "Descubra quem são as pessoas.",
-             gameCardImg: "MimicIcon",
+             gameCardImg: "iconMimic",
              backgroundColor: .pink)
 }

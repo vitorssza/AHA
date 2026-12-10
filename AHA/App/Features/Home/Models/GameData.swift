@@ -24,8 +24,8 @@ struct GameData {
         gameType: "Jogo de Blefe",
         gameName: "Impostor",
         gameDescription: "Confie nas pistas.\nDesconfie de todos.",
-        gameCardImg: "ImpostorIcon",
-        backgroundColor: .cardPink,
+        gameCardImg: "iconImpostor",
+        backgroundColor: .colorCatalogPink,
         
         introductionTitle: "Uma palavra. Um impostor.",
         introductionDescription: "Descubra quem é o impostor sem revelar a palavra secreta.",
@@ -61,9 +61,9 @@ struct GameData {
         
         gameDescription: "Descubra sua identidade.",
         
-        gameCardImg: "WhoAmIIcon",
+        gameCardImg: "iconWhoAmI",
         
-        backgroundColor: .cardPurple,
+        backgroundColor: .colorCatalogPurple,
         
         introductionTitle: "Uma palavra. Muitas perguntas.",
         
@@ -100,9 +100,9 @@ struct GameData {
         
         gameDescription: "Faça os outros adivinharem.",
         
-        gameCardImg: "MimicIcon",
+        gameCardImg: "iconMimic",
         
-        backgroundColor: .cardBlue,
+        backgroundColor: .colorCatalogBlue,
         
         introductionTitle: "Uma palavra. Muitos gestos.",
         

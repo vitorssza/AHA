@@ -28,20 +28,20 @@ enum MimicaModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
-            title: "Descubra sua palavra",
-            description: "Veja a sua palavra. Não deixe os outros jogadores descubram antes da hora!",
-            image: "codigo"),
+            title: "Descubra\nsua palavra",
+            description: "Veja a sua palavra. Não deixe que os outros jogadores descubram antes da hora!",
+            image: "tutorialAsterisk"),
         
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
-            title: "Faça a mímica",
-            description: "Use gestos para dar pistas. Atenção: falar, escrever ou apontar objetos está proibido!",
-            image:"mimica"),
+            title: "Faça\na mímica",
+            description: "Use gestos para dar pistas.\nAtenção: falar, escrever ou apontar objetos está proibido!",
+            image:"tutorialHands"),
         
         TutorialGames(
             jogonome: "JOGO DA MIMÍCA",
-            title: "Adivinhe e descubra",
+            title: "Adivinhe\ne descubra",
             description: "Outros jogadores tentam descobrir, quem acertar ganha.",
-            image:"dialogo"),
+            image:"tutorialDialogue"),
     ]
 }

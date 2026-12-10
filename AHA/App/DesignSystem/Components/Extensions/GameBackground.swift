@@ -30,7 +30,7 @@ struct GameBackground: View {
                     path.addLine(to: CGPoint(x: 0, y: yLeft))
                     path.closeSubpath()
                 }
-                .fill(Color("BackgroundColor"))
+                .fill(Color("colorBackground"))
                 
                 Path { path in
                     path.move(to: CGPoint(x: 0, y: yLeft + lineOffset))

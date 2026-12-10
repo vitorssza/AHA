@@ -10,7 +10,7 @@ import SwiftUI
 /// A configurable action button that displays a title using the supplied appearance and invokes its action when selected.
 struct CustomButton: View {
     var title: String
-    var backgroundColor: Color = Color("ButtonColor")
+    var backgroundColor: Color = Color("colorButtonPrimary")
     var foregroundColor: Color = .white
     var fontStyle: Font.TextStyle = .callout
     var isFullWidth: Bool = false
@@ -31,5 +31,5 @@ struct CustomButton: View {
 }
 
 #Preview {
-    CustomButton(title: "Entrar", backgroundColor: Color("ButtonColor"), foregroundColor: .white, fontStyle: .callout, isFullWidth: false, action: {})
+    CustomButton(title: "Entrar", backgroundColor: Color("colorButtonPrimary"), foregroundColor: .white, fontStyle: .callout, isFullWidth: false, action: {})
 }

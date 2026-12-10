@@ -40,7 +40,7 @@ struct HostRoomSettingView: View {
     
     var body: some View {
         ZStack {
-            Color("BackgroundColor").noise(opacity: 0.1)
+            Color("colorBackground").noise(opacity: 0.1)
                 .ignoresSafeArea()
             
             ScrollView {
@@ -104,7 +104,7 @@ struct HostRoomSettingView: View {
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 18)
                                 .padding(.vertical, 8)
-                                .background(Color(.button))
+                                .background(Color(.colorButtonPrimary))
                                 .clipShape(Capsule())
                         }
                     }
@@ -133,7 +133,7 @@ struct HostRoomSettingView: View {
                 
                 CustomButton(
                     title: "Iniciar jogo",
-                    backgroundColor: canStart ? Color(.button) : Color(white: 0.18),
+                    backgroundColor: canStart ? Color(.colorButtonPrimary) : Color(white: 0.18),
                     foregroundColor: .white,
                     fontStyle: .title3,
                     isFullWidth: true

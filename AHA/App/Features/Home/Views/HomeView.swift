@@ -46,7 +46,7 @@ struct HomeView: View {
                 VStack(spacing: 16) {
                     CustomButton(
                         title: "Criar Sala",
-                        backgroundColor: Color("ButtonColor"),
+                        backgroundColor: Color("colorButtonPrimary"),
                         foregroundColor: .white,
                         fontStyle: .title3,
                         isFullWidth: true,
@@ -65,7 +65,7 @@ struct HomeView: View {
                 .padding(.bottom, 24)
             }
             .background {
-                Image("TelaInicial")
+                Image("backgroundHomeView")
                     .resizable()
                     .scaledToFill()
                     .noise(opacity: 0.12)
@@ -80,7 +80,7 @@ struct HomeView: View {
                             .font(.subheadline)
                             .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
-                            .background(Color.button)
+                            .background(Color.colorButtonPrimary)
                             .clipShape(Circle())
                     }
                     .buttonStyle(.plain)

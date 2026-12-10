@@ -81,12 +81,12 @@ struct WhoAmICard: View {
                     .font(.sourGummy(.title))
                     .fontWeight(.bold)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(.button)
+                    .foregroundStyle(.colorButtonPrimary)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 12)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(.button, lineWidth: 2.5)
+                            .stroke(.colorButtonPrimary, lineWidth: 2.5)
                     )
                     .rotationEffect(.degrees(-6))
                 
@@ -109,7 +109,7 @@ struct WhoAmICard: View {
             )
         }
         .padding(10)
-        .background(.backgroundListItem)
+        .background(.colorCards)
         .clipShape(RoundedRectangle(cornerRadius: 26))
         .shadow(color: .black.opacity(0.28), radius: 8, x: 0, y: 4)
     }
@@ -192,7 +192,7 @@ private struct WhoAmIPageCard: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(item.displayName)
                                     .font(.sourGummy(.headline))
-                                    .foregroundStyle(item.isHighlighted ? .button : .black)
+                                    .foregroundStyle(item.isHighlighted ? .colorButtonPrimary : .black)
                                 
                                 if item.isWordHidden {
                                     Rectangle()
@@ -201,7 +201,7 @@ private struct WhoAmIPageCard: View {
                                 } else {
                                     Text(item.word)
                                         .font(.sourGummy(.subheadline))
-                                        .foregroundStyle(item.isHighlighted ? .button : .black)
+                                        .foregroundStyle(item.isHighlighted ? .colorButtonPrimary : .black)
                                 }
                             }
                             
@@ -247,25 +247,9 @@ private struct WhoAmIPageCard: View {
             )
         }
         .padding(10)
-        .background(.backgroundListItem)
+        .background(.colorCards)
         .clipShape(RoundedRectangle(cornerRadius: 26))
     }
 }
 
-#Preview("Quem Sou Eu - 6 Jogadores") {
-    let mockItems: [WhoAmICardItem] = [
-        WhoAmICardItem(id: UUID(), displayName: "Joice", avatarSymbol: "BunnyIcon", backgroundColor: .pink, word: "Ursinho Pooh", isHighlighted: true),
-        WhoAmICardItem(id: UUID(), displayName: "Juan", avatarSymbol: "DogIcon", backgroundColor: .yellow, word: "Cebolinha"),
-        WhoAmICardItem(id: UUID(), displayName: "Vitor", avatarSymbol: "RavenIcon", backgroundColor: .purple, word: "Pato Donald"),
-        WhoAmICardItem(id: UUID(), displayName: "Você", avatarSymbol: "AligatorIcon", backgroundColor: .green, word: "", isWordHidden: true),
-        WhoAmICardItem(id: UUID(), displayName: "Ana", avatarSymbol: "PigeonIcon", backgroundColor: .teal, word: "Shrek"),
-        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Mario"),
-        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Zelda"),
-        WhoAmICardItem(id: UUID(), displayName: "Lucas", avatarSymbol: "ElephantIcon", backgroundColor: .skyBlue, word: "Luigi")
-    ]
-    
-    ZStack {
-        Color("BackgroundColor").ignoresSafeArea()
-        WhoAmICard(items: mockItems)
-    }
-}
+

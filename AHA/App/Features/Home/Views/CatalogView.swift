@@ -15,7 +15,7 @@ struct CatalogView: View {
     var body: some View {
         
         ZStack{
-            Color("BackgroundColor").noise(opacity: 0.1)
+            Color("colorBackground").noise(opacity: 0.1)
                 .ignoresSafeArea()
             
             VStack(spacing: 60){

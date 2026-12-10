@@ -1,5 +1,5 @@
 //
-//  RulesScreen.swift
+//  CarouselTutorial.swift
 //  AHA
 //
 //  Created by Joice Cardoso on 02/12/26.
@@ -21,11 +21,11 @@ struct CarouselTutorial: View {
     
     var body: some View {
         ZStack {
-            Color("BackgroundColor")
+            Color("colorBackground")
                 .ignoresSafeArea()
             
             TabView(selection: $currentPage) {
-                CarouselFirstView(gameTitle: carousel.first?.jogonome ?? "")
+                CarouselFirst(gameTitle: carousel.first?.jogonome ?? "")
                     .tag(0)
                 
                 ForEach(Array(carousel.enumerated()), id: \.element.id) { index, listas in
@@ -33,11 +33,11 @@ struct CarouselTutorial: View {
                         Text(listas.jogonome)
                             .font(.custom("Sour Gummy", size: 16))
                             .fontWeight(.medium)
-                            .foregroundStyle(.button)
+                            .foregroundStyle(.colorButtonPrimary)
                             .textCase(.uppercase)
                             .padding(.bottom, 10)
                         
-                        VStack(alignment: .leading, spacing: -60) {
+                        VStack(alignment: .leading, spacing: -15) {
                             ForEach(listas.title.components(separatedBy: "\n"), id: \.self) { line in
                                 Text(line)
                             }
@@ -46,16 +46,18 @@ struct CarouselTutorial: View {
                         .fontWeight(.semibold)
                         .foregroundStyle(.white)
                         
+                        
                         Text(listas.description)
                             .font(.body)
                             .fontWeight(.medium)
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.leading)
+                            .padding(.trailing, 30)
                         
                         Image(listas.image)
                             .resizable()
                             .scaledToFit()
-                            .frame(maxWidth: 250, maxHeight: 250)
+                            .frame(maxWidth: 300, maxHeight: 300)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.top, 50)
                         
@@ -76,14 +78,14 @@ struct CarouselTutorial: View {
                 HStack(spacing: 8) {
                     ForEach(0..<(carousel.count + 1), id: \.self) { index in
                         Circle()
-                            .fill(currentPage == index ? Color(.button) : Color(uiColor: .lightGray))
+                            .fill(currentPage == index ? Color(.colorButtonPrimary) : Color(uiColor: .lightGray))
                             .frame(width: 8, height: 8)
                     }
                 }
                 
                 CustomButton(
                     title: "Sair do tutorial",
-                    backgroundColor: Color(.button),
+                    backgroundColor: Color(.colorButtonPrimary),
                     foregroundColor: .white,
                     fontStyle: .title3,
                     isFullWidth: true,

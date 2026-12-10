@@ -33,20 +33,20 @@ enum ImpostorModel {
     static let tutorialSteps: [TutorialGames] = [
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
-            title: "Veja a sua palavra",
-            description: "Todos recebem a mesma palavra, menos o impostor, que não sabe qual é.",
-            image:"codigo"),
+            title: "Veja a sua\npalavra",
+            description: "Todos recebem a mesma\npalavra, menos o impostor, que\nnão sabe qual é.",
+            image:"tutorialAsterisk"),
         
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
-            title: "Dê pistas sem se entregar",
-            description: "Na sua vez, faça uma pergunta que te ajude identificar o impostor entre o grupo.",
-            image:"caminho"),
+            title: "Dê pistas sem\nse entregar",
+            description: "Na sua vez, faça uma pergunta que\nte ajude a identificar o impostor\nentre o grupo.",
+            image:"tutorialPath"),
         
         TutorialGames(
             jogonome: "JOGO DO IMPOSTOR",
-            title: "Conversem e votem",
-            description: "Debatam as suspeitas e votem em quem parece ser o impostor.",
-            image:"dialogo")
+            title: "Conversem\ne votem",
+            description: "Debatam as suspeitas e votem\nem quem parece ser o impostor.",
+            image:"tutorialDialogue")
     ]
 }
