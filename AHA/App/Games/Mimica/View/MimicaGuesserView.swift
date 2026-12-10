@@ -19,7 +19,7 @@ struct MimicaGuesserView: View {
     let onNextRound: () -> Void
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 20) {
             VStack(spacing: 6) {
                 VStack(spacing: -16) {
                     Text("JOGO DA")
@@ -33,7 +33,7 @@ struct MimicaGuesserView: View {
                     .font(.callout)
                     .foregroundStyle(.white.opacity(0.85))
             }
-            .padding(.top, 20)
+            .padding(.top, 52)
             
             Spacer()
 

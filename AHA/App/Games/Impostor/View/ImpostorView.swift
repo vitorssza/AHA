@@ -31,14 +31,14 @@ struct ImpostorView: View {
     @State private var showTutorial = true
     
     var body: some View {
-        
-        if showTutorial {
-            CarouselTutorial(carousel: ImpostorModel.tutorialSteps) {
-                withAnimation {
-                    showTutorial = false
+        Group {
+            if showTutorial {
+                CarouselTutorial(carousel: ImpostorModel.tutorialSteps) {
+                    withAnimation {
+                        showTutorial = false
+                    }
                 }
-            }
-        } else {
+            } else {
 
         
         VStack(spacing: 20) {
@@ -98,24 +98,6 @@ struct ImpostorView: View {
         }
             
         .gameBackground()
-        .task {
-            onTutorialVisibilityChanged?(showTutorial)
-            if viewModel.isHost {
-                if viewModel.state == nil {
-                    viewModel.startGame()
-                }
-            } else {
-                await viewModel.requestStateWhileNil()
-            }
-        }
-        .onChange(of: scenePhase) { _, newPhase in
-            if newPhase == .active && !viewModel.isHost {
-                viewModel.requestState()
-            }
-        }
-        .onChange(of: showTutorial) { _, isVisible in
-            onTutorialVisibilityChanged?(isVisible)
-        }
         .fullScreenCover(isPresented: Binding(
             get: { viewModel.state?.isVotingOpen ?? false },
             set: { _ in }
@@ -134,6 +116,25 @@ struct ImpostorView: View {
                 )
             }
         }
+        }
+        }
+        .task {
+            onTutorialVisibilityChanged?(showTutorial)
+            if viewModel.isHost {
+                if viewModel.state == nil {
+                    viewModel.startGame()
+                }
+            } else {
+                await viewModel.requestStateWhileNil()
+            }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active && !viewModel.isHost {
+                viewModel.requestState()
+            }
+        }
+        .onChange(of: showTutorial) { _, isVisible in
+            onTutorialVisibilityChanged?(isVisible)
         }
     }
 }

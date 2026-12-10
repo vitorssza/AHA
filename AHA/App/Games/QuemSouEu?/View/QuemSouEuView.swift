@@ -17,14 +17,14 @@ struct QuemSouEuView: View {
     @State private var showAdvanceConfirmation = false
     
     var body: some View {
-        
-        if showTutorial {
-            CarouselTutorial(carousel: QuemSouModel.tutorialSteps) {
-                withAnimation {
-                    showTutorial = false
+        Group {
+            if showTutorial {
+                CarouselTutorial(carousel: QuemSouModel.tutorialSteps) {
+                    withAnimation {
+                        showTutorial = false
+                    }
                 }
-            }
-        } else {
+            } else {
             VStack(spacing: 16) {
                 VStack(spacing: 6) {
                     VStack(spacing: -16) {
@@ -77,24 +77,25 @@ struct QuemSouEuView: View {
                     viewModel.nextRoundOrFinish()
                 }
             }
-            .task {
-                onTutorialVisibilityChanged?(showTutorial)
-                if viewModel.isHost {
-                    if viewModel.state == nil {
-                        viewModel.startGame()
-                    }
-                } else {
-                    await viewModel.requestStateWhileNil()
+        }
+        }
+        .task {
+            onTutorialVisibilityChanged?(showTutorial)
+            if viewModel.isHost {
+                if viewModel.state == nil {
+                    viewModel.startGame()
                 }
+            } else {
+                await viewModel.requestStateWhileNil()
             }
-            .onChange(of: scenePhase) { _, newPhase in
-                if newPhase == .active && !viewModel.isHost {
-                    viewModel.requestState()
-                }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active && !viewModel.isHost {
+                viewModel.requestState()
             }
-            .onChange(of: showTutorial) { _, isVisible in
-                onTutorialVisibilityChanged?(isVisible)
-            }
+        }
+        .onChange(of: showTutorial) { _, isVisible in
+            onTutorialVisibilityChanged?(isVisible)
         }
     }
 }

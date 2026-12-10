@@ -46,6 +46,7 @@ final class GuestViewModel {
     private var pendingPlayer: Player?
     private var lastTargetRoom: DiscoveredRoom?
     private var pendingGameEvents: [Data] = []
+    private var reconnectTask: Task<Void, Never>?
 
     init(
         networkService: GuestNetworkService? = nil,
@@ -75,13 +76,21 @@ final class GuestViewModel {
     }
 
     /// Attempts a connection when a target and pending player are available and the connection is
-    /// neither preparing nor ready.
+    /// neither preparing nor ready, restarting Bonjour discovery after 3s if needed.
     func reconnectIfNeeded() {
         guard let targetRoom = lastTargetRoom,
               pendingPlayer != nil,
               connectionState != .ready,
               connectionState != .preparing else { return }
+
         networkService.connect(to: targetRoom)
+
+        guard reconnectTask == nil else { return }
+        reconnectTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard let self, !Task.isCancelled, self.connectionState != .ready else { return }
+            self.networkService.startBrowsing()
+        }
     }
 
     /// Prepares the guest identity and connects to the chosen endpoint.
@@ -116,6 +125,8 @@ final class GuestViewModel {
     /// Attempts to notify the host of the departure, disconnects, and discards the guest’s room
     /// state and queued events.
     func leaveRoom() {
+        reconnectTask?.cancel()
+        reconnectTask = nil
         if let player = pendingPlayer {
             Task {
                 if let envelope = try? NetworkEnvelope.make(
@@ -139,7 +150,16 @@ final class GuestViewModel {
 
     private func bindNetworkCallbacks() {
         networkService.onRoomsUpdated = { [weak self] rooms in
-            self?.discoveredRooms = rooms
+            guard let self else { return }
+            self.discoveredRooms = rooms
+            if let target = self.lastTargetRoom,
+               self.pendingPlayer != nil,
+               self.connectionState != .ready,
+               self.connectionState != .preparing,
+               let freshRoom = rooms.first(where: { $0.name == target.name }) {
+                self.lastTargetRoom = freshRoom
+                self.networkService.connect(to: freshRoom)
+            }
         }
 
         networkService.onConnectionStateChanged = { [weak self] state in
@@ -147,6 +167,8 @@ final class GuestViewModel {
             self.connectionState = state
 
             if state == .ready {
+                self.reconnectTask?.cancel()
+                self.reconnectTask = nil
                 Task {
                     await self.sendJoinRequest()
                     self.onReconnected?()
@@ -156,7 +178,16 @@ final class GuestViewModel {
                     try? await Task.sleep(for: .seconds(1))
                     self.reconnectIfNeeded()
                 }
+            } else if case .waiting = state {
+                Task {
+                    try? await Task.sleep(for: .seconds(2))
+                    if case .waiting = self.connectionState {
+                        self.reconnectIfNeeded()
+                    }
+                }
             } else if state == .cancelled {
+                self.reconnectTask?.cancel()
+                self.reconnectTask = nil
                 self.room = nil
             }
         }
