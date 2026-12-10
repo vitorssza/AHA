@@ -104,6 +104,9 @@ final class HostViewModel {
             pendingDisconnectTasks.removeValue(forKey: playerID)?.cancel()
             room.disconnectedPlayerIDs.remove(playerID)
             room.players.removeAll { $0.id == playerID }
+            if case .playing = room.phase, room.players.count <= 1 {
+                room.phase = .finished
+            }
             Task {
                 await broadcastRoom()
             }
@@ -122,6 +125,9 @@ final class HostViewModel {
             self.pendingDisconnectTasks.removeValue(forKey: playerID)
             self.room.disconnectedPlayerIDs.remove(playerID)
             self.room.players.removeAll { $0.id == playerID }
+            if case .playing = self.room.phase, self.room.players.count <= 1 {
+                self.room.phase = .finished
+            }
             await self.broadcastRoom()
         }
     }
@@ -187,6 +193,8 @@ final class HostViewModel {
         pendingDisconnectTasks.values.forEach { $0.cancel() }
         pendingDisconnectTasks.removeAll()
         peerToPlayerID.removeAll()
+        room.disconnectedPlayerIDs.removeAll()
+        room.players = [hostPlayer]
         isHosting = false
         Task {
             if let envelope = try? NetworkEnvelope.make(
