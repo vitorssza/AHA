@@ -33,7 +33,6 @@ The `Coordinator` folder contains the navigation infrastructure.
 - `AppRouter` defines the available routes.
 - `CoordinatorPath` stores the navigation path and provides methods
   to push a route, return to the previous screen, or return to the root.
-- `CoordinatorProtocol` defines the coordinator's navigation operations.
 
 This centralizes navigation state and route definitions.
 

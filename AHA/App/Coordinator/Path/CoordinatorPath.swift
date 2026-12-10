@@ -13,7 +13,7 @@ import Observation
 ///
 /// The last route is the visible destination above the root.
 @Observable
-final class CoordinatorPath: CoordinatorProtocol{
+final class CoordinatorPath{
     
     var path: [AppRouter] = []
     
@@ -33,10 +33,5 @@ final class CoordinatorPath: CoordinatorProtocol{
     /// func popToRoot clears all pushed destinations and returns to the root screen with removeAll.
     func popToRoot(){
         path.removeAll()
-    }
-
-    /// func build resolves an app route to the coordinator’s route value.
-    func build(_ route: AppRouter) -> AppRouter {
-        route
     }
 }

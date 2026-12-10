@@ -15,14 +15,16 @@ import Foundation
 /// also carries the selected `GameInfo` so the detail screen can display
 /// that game’s rules and instructions.
     enum AppRouter: Hashable {
-        case home
+//        case home
         case catalog
         case createRoom
         case searchRoom
-        case impostorGame
-        case whoamiGame
-        case mimicGame
-        case gameSession
-        case playAgain
+//        case impostorGame
+//        case whoamiGame
+//        case mimicGame
+//        case gameSession
+//        case playAgain
         case catalogGame(GameInfo)
     }
+
+
