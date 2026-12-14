@@ -41,7 +41,16 @@ final class GuestViewModel {
     }
     
     private let networkService: GuestNetworkService
-    private let stableLocalID = UUID()
+    private let stableLocalID: UUID = {
+        let key = "aha.localPlayerID"
+        if let saved = UserDefaults.standard.string(forKey: key),
+           let uuid = UUID(uuidString: saved) {
+            return uuid
+        }
+        let newID = UUID()
+        UserDefaults.standard.set(newID.uuidString, forKey: key)
+        return newID
+    }()
     private var pendingPlayer: Player?
     private var lastTargetRoom: DiscoveredRoom?
     private var pendingGameEvents: [Data] = []
@@ -98,6 +107,7 @@ final class GuestViewModel {
     func joinRoom(_ targetRoom: DiscoveredRoom, playerName: String, icon: ProfileIcon) {
         let trimmedName = playerName.trimmingCharacters(in: .whitespacesAndNewlines)
         
+        lastTargetRoom = targetRoom
         pendingPlayer = Player(
             id: stableLocalID,
             name: trimmedName,
@@ -126,24 +136,29 @@ final class GuestViewModel {
         reconnectTask?.cancel()
         reconnectTask = nil
         if let player = pendingPlayer {
-            Task {
+            room = nil
+            pendingPlayer = nil
+            lastTargetRoom = nil
+            pendingGameEvents.removeAll()
+
+            Task { [weak self] in
                 if let envelope = try? NetworkEnvelope.make(
                     senderID: player.id,
                     kind: .playerLeft,
                     content: player.id
                 ) {
-                    try? await networkService.sendToHost(envelope)
+                    try? await self?.networkService.sendToHost(envelope)
                 }
-                networkService.disconnect()
+                guard let self, self.pendingPlayer == nil else { return }
+                self.networkService.disconnect()
             }
         } else {
+            room = nil
+            pendingPlayer = nil
+            lastTargetRoom = nil
+            pendingGameEvents.removeAll()
             networkService.disconnect()
         }
-        
-        room = nil
-        pendingPlayer = nil
-        lastTargetRoom = nil
-        pendingGameEvents.removeAll()
     }
     
     private func bindNetworkCallbacks() {

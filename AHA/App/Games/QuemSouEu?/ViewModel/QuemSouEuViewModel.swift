@@ -88,9 +88,21 @@ final class QuemSouEuViewModel {
         }
     }
     
-    /// Updates the roster used to display cards while preserving the current deal and turn order.
+    /// Updates the roster used to display cards and assigns a word to any returning/new player missing one.
     func updatePlayers(_ newPlayers: [Player]) {
         self.players = newPlayers
+        guard isHost, var current = state else { return }
+        var changed = false
+        for player in newPlayers where current.assignments[player.id] == nil {
+            let word = WordCatalog.randomWord(for: theme, excluding: usedWords)
+            usedWords.insert(word)
+            current.assignments[player.id] = word
+            changed = true
+        }
+        if changed {
+            self.state = current
+            broadcast(current)
+        }
     }
     
     /// Moves the host’s active turn forward, wraps at the end of the turn order, and broadcasts the updated round.
